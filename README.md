@@ -76,6 +76,6 @@ npx skills add VLK-STUDIO/tooling --list
 
 While the repository is private, GitHub installation requires your existing Git/GitHub/SSH access. The skill includes its supporting references and adapts to your project's vocabulary and decisions. It does not require the Oxc package or a particular application framework.
 
-The authored resources currently use UNLICENSED pending a license selection; see [ownership and dependency notices](docs/provenance.md).
+The authored rules, configurations and skills are licensed under [MIT](LICENSE). See [ownership and dependency notices](docs/provenance.md) for third-party terms.
 
 To work on this repository, read [CONTRIBUTING.md](CONTRIBUTING.md).

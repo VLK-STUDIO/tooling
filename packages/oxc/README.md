@@ -1,6 +1,6 @@
 # @vlkoss/oxc
 
-VLK Studio's Oxlint plugin and composable lint/formatter presets. Version 0.1.0 has not been published to npm yet. Authored resources currently use UNLICENSED pending a license selection.
+VLK Studio's Oxlint plugin and composable lint/formatter presets. Version 0.1.0 has not been published to npm yet. The authored code and presets are licensed under [MIT](LICENSE).
 
 ```sh
 pnpm add -D --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0

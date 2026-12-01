@@ -4,7 +4,7 @@ The private workspace root cannot be published. @vlkoss/oxc starts at 0.1.0 with
 
 Before the first public release:
 
-1. The owner selects a license for original VLK code and guidance. Add the approved license at root and in the package's shipped files, replace UNLICENSED, and update provenance notices. Public visibility alone is not a license grant.
+1. Verify that the MIT license and copyright notice are present at the repository root, in the npm tarball and in installed skills. Keep package license metadata and dependency notices consistent.
 2. Confirm control of the npm organization/scope vlkoss and permission to publish @vlkoss/oxc. The package lookup returned no existing package on 1 December 2026; that does not reserve the name or prove ownership.
 3. Run pnpm check:public-content and review both the packed contents and the reachable Git history before making the repository public. Repository visibility changes require separate authorization.
 4. Run the full checks on the intended release revision, review the actual packed contents, and authorize npm publication separately.

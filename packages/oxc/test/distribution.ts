@@ -37,11 +37,18 @@ try {
     run({ command: "tar", args: ["-xOf", archive, "package/package.json"], cwd: temporary }).stdout,
   ) as {
     name: string;
+    license: string;
     dependencies: Record<string, string>;
     peerDependencies: Record<string, string>;
     private?: boolean;
   };
   assert.equal(manifest.name, "@vlkoss/oxc");
+  assert.equal(manifest.license, "MIT");
+  assert(files.includes("package/LICENSE"));
+  assert.equal(
+    run({ command: "tar", args: ["-xOf", archive, "package/LICENSE"], cwd: temporary }).stdout,
+    readFileSync(join(root, "LICENSE"), "utf8"),
+  );
   assert.notEqual(manifest.private, true);
   assert.deepEqual(manifest.dependencies, { "@oxlint/plugins": "1.95.0" });
   assert.deepEqual(manifest.peerDependencies, { oxlint: "1.95.0", oxfmt: "0.80.0" });
@@ -55,7 +62,9 @@ try {
   }
   assert(
     files.every((file) =>
-      /^package\/(?:package\.json|README\.md|NOTICE\.md|dist\/[\w/-]+\.(?:js|d\.ts))$/.test(file),
+      /^package\/(?:package\.json|README\.md|NOTICE\.md|LICENSE|dist\/[\w/-]+\.(?:js|d\.ts))$/.test(
+        file,
+      ),
     ),
   );
   for (const manager of ["npm", "pnpm"] as const) {

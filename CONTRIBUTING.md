@@ -78,4 +78,4 @@ Use generic examples, public dependency links and relative repository references
 
 pnpm check:public-content reviews current repository files; tarball tests apply it to packed documentation and code as well. The check complements human review and does not remove material from earlier Git revisions or hosted caches. Review reachable history before changing repository visibility.
 
-Follow the [manual release guide](docs/releases.md) to choose a license, confirm npm scope ownership, verify packed contents and prepare a release. The root manifest is private; only designated packages are publishable. Publication and visibility changes are separate authorized actions, and publishing automation is not enabled.
+Follow the [manual release guide](docs/releases.md) to verify license notices, confirm npm scope ownership, verify packed contents and prepare a release. The root manifest is private; only designated packages are publishable. Publication and visibility changes are separate authorized actions, and publishing automation is not enabled.

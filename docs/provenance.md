@@ -8,7 +8,7 @@ The npm package ships built JavaScript, declarations and package documentation. 
 
 Oxlint, @oxlint/plugins, Oxfmt and the other development tools retain their own package license and notice metadata. Oxc dependencies use MIT licenses. Effect belongs to the development test harness and is not a runtime dependency of the published lint plugin. Install any optional framework or design skills from their original public publisher under the publisher's terms.
 
-The authored resources currently have no selected public license. UNLICENSED in the package manifest records that status; it does not grant redistribution rights. The maintainers must choose a license and include it in the repository and package before an open-source release.
+The authored rules, configurations, test harness and engineering guidance are licensed under [MIT](../LICENSE), copyright 2026 VLK Studio. The npm package and skill collection include copies of that license so the notice travels with their distributions. Third-party dependencies retain their own terms.
 
 ## Public contents
 
