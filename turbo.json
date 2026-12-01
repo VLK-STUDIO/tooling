@@ -1,0 +1,18 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": ["tsconfig.base.json"],
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
+    "typecheck": { "dependsOn": ["^build"], "outputs": [] },
+    "test": { "dependsOn": ["build"], "cache": false },
+    "//#typecheck:root": { "dependsOn": ["@vlkoss/oxc#build"], "cache": false },
+    "//#lint": { "dependsOn": ["@vlkoss/oxc#build"], "cache": false },
+    "//#lint:fix": { "dependsOn": ["@vlkoss/oxc#build"], "cache": false },
+    "//#format": { "dependsOn": ["//#lint:fix"], "cache": false },
+    "//#format:check": { "dependsOn": ["@vlkoss/oxc#build"], "cache": false },
+    "//#check:boundaries": { "cache": false },
+    "//#check:public-content": { "cache": false },
+    "//#test:distribution": { "dependsOn": ["@vlkoss/oxc#build"], "cache": false },
+    "//#test:skills": { "cache": false }
+  }
+}

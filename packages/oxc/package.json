@@ -1,0 +1,65 @@
+{
+  "name": "@vlkoss/oxc",
+  "version": "0.1.0",
+  "description": "VLK Studio Oxlint rules and composable Oxc lint and formatting presets",
+  "homepage": "https://github.com/VLK-STUDIO/tooling#readme",
+  "bugs": {
+    "url": "https://github.com/VLK-STUDIO/tooling/issues"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VLK-STUDIO/tooling.git",
+    "directory": "packages/oxc"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "NOTICE.md"
+  ],
+  "type": "module",
+  "exports": {
+    "./plugin": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./lint-config": {
+      "types": "./dist/lint-config.d.ts",
+      "import": "./dist/lint-config.js"
+    },
+    "./formatter-config": {
+      "types": "./dist/formatter-config.d.ts",
+      "import": "./dist/formatter-config.js"
+    },
+    "./react-config": {
+      "types": "./dist/react-config.d.ts",
+      "import": "./dist/react-config.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true });\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:distribution": "node test/distribution.ts",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "1.95.0"
+  },
+  "devDependencies": {
+    "effect": "4.1.7",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0"
+  },
+  "engines": {
+    "node": ">=26.13.0 <27"
+  }
+}

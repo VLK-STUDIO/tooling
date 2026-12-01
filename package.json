@@ -1,0 +1,38 @@
+{
+  "name": "vlk-studio-tooling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck typecheck:root",
+    "typecheck:root": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings .",
+    "lint:agent": "oxlint --deny-warnings --format agent .",
+    "lint:json": "oxlint --deny-warnings --format json .",
+    "lint:fix": "oxlint --deny-warnings --fix .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "fix": "turbo run format --continue=always",
+    "test": "turbo run test",
+    "check:boundaries": "turbo boundaries",
+    "test:distribution": "pnpm --filter @vlkoss/oxc test:distribution",
+    "test:skills": "node scripts/test-skills.ts",
+    "check": "turbo run typecheck typecheck:root test lint format:check check:boundaries check:public-content test:distribution test:skills --continue=dependencies-successful",
+    "check:public-content": "node scripts/check-public-content.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@vlkoss/oxc": "workspace:*",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "skills": "1.9.1",
+    "turbo": "2.11.13",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=26.13.0 <27"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

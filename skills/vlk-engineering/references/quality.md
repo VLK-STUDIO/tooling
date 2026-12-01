@@ -1,0 +1,18 @@
+# Quality conventions
+
+For projects adopting the VLK Oxc preset, the deterministic checks are correctness errors, no explicit any, max one function parameter, braces, a 700-physical-line ceiling, imports first, and the four VLK rules: no-else, no-comments, justified-suppressions and single-parameter-signatures. Blank/comment lines count; the usual final newline adds no line. The signature rule complements native checks and ignores an explicit TypeScript this parameter.
+
+Export placement, responsibility names, module cohesion, tuple workarounds and primarily reserving useEffect for external synchronization are guidance, not additional lint rules. Tests, callbacks and adapters have no blanket exemption. Required third-party signatures can receive a specific local exception.
+
+Use an exact named rule and a nonempty explanation after --. For no-else and no-comments, use only disable-next-line or disable-line; file-wide allowances are rejected. A complete interoperability fixture may justify a named file-wide metric exception. Unused suppressions remain errors. For example:
+
+```ts
+// oxlint-disable-next-line max-params -- Array.sort requires separate left and right inputs.
+const compare = (left: number, right: number) => left - right;
+```
+
+Ordinary JS/TS/JSX/JSDoc comments fail by default. Retain essential invisible external guarantees or security reasoning with a specifically explained local exception, or express the invariant in names/types/code. Strings and URLs are values. Recognized lint machine directives, shebangs and exact `@__PURE__`/`#__PURE__` block markers before call/new expressions have narrow allowances. Type-check bypass comments are not automatically allowed. --fix never deletes comments.
+
+Keep lint and format on the same locally pinned Oxc tools and discovered configuration in CLI and editor. Safe lint fixes precede formatting; formatting still runs after unresolved lint errors, while the combined command retains failure. Avoid competing ESLint/Prettier runners and save hooks. Formatter ignores belong to the adopting project, with paths relative to its local wrapper config.
+
+Run types, lint, formatting, declared package boundaries and relevant behavioral checks. Prefer real CLI/configuration and distributed-consumer checks for tool changes. Report unrun checks and limits precisely; do not turn dated successful results into claims about the current change. Add focused evidence when a rule needs adjustment instead of disabling it for green output.
