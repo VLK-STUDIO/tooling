@@ -1,6 +1,6 @@
 # Validation
 
-Verified on 1 December 2026 with Node 26.13.0 on macOS arm64, pnpm 12.23.0 and npm 12.2.2. The pinned tooling cohort is listed in the [README](../README.md). Version-sensitive plugin and configuration behavior is checked against installed types and actual binaries.
+Verified on 1 December 2026 with Node 26.13.0 on macOS arm64, pnpm 12.23.0 and npm 12.2.2. The pinned tooling cohort is listed in the [contributor guide](../CONTRIBUTING.md). Version-sensitive plugin and configuration behavior is checked against installed types and actual binaries.
 
 ## Checks
 

@@ -1,6 +1,6 @@
 # VLK tooling contributor guidance
 
-Read README.md and docs/provenance.md, then the local [VLK engineering skill](skills/vlk-engineering/SKILL.md) and relevant references. Preserve the adopting project's intent and keep all distributed guidance independent of other projects.
+Read README.md, CONTRIBUTING.md and docs/provenance.md, then the local [VLK engineering skill](skills/vlk-engineering/SKILL.md) and relevant references. Preserve the adopting project's intent and keep all distributed guidance independent of other projects.
 
 Keep npm APIs in packages/ with explicit built exports and dependency ownership. Keep portable skills in skills/<name>/SKILL.md, outside npm packages and .agents installations. Do not vendor dependency-owned or third-party skills without established provenance and redistribution rights.
 

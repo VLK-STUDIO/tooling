@@ -1,12 +1,12 @@
 # @vlkoss/oxc
 
-VLK Studio's Oxlint plugin and composable lint/formatter presets. Version 0.1.0 is prepared locally; it has not been published. Original-code licensing must be decided before public release (the current manifest is UNLICENSED).
+VLK Studio's Oxlint plugin and composable lint/formatter presets. Version 0.1.0 has not been published to npm yet. Authored resources currently use UNLICENSED pending a license selection.
 
 ```sh
 pnpm add -D --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
-That registry command becomes available after publication. For local evaluation, build and pack this package, then install its tarball alongside the exact tools.
+That registry command becomes available after publication. To evaluate an unreleased version, install a prepared package tarball alongside the exact tools.
 
 ## Configuration
 

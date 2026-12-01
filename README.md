@@ -1,26 +1,29 @@
 # VLK Studio tooling
 
-Reusable VLK engineering guidance and Oxc tooling. This pnpm/Turborepo workspace starts with one npm package and one independently installable skill. It has no application stack or publishing automation.
+Reusable lint rules, formatting presets and engineering taste for your projects. Install the Oxc package for automated checks, the engineering skill for agent guidance, or both.
 
-| Location               | Purpose                                                                          |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| packages/oxc           | @vlkoss/oxc: built plugin, lint preset, formatter preset and opt-in React preset |
-| skills/vlk-engineering | Portable engineering skill with focused quality, backend and frontend references |
-| scripts                | Skill distribution verification                                                  |
-| docs                   | Editor setup, provenance, validation and manual release instructions             |
+## Oxc rules and configuration
 
-## Use the Oxc package
+[@vlkoss/oxc](packages/oxc/README.md) combines four custom Oxlint rules with native correctness checks and composable formatting presets:
 
-The following registry command is for after the first npm release. Version 0.1.0 is locally prepared and **not published**:
+| Rule                            | Preference                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
+| vlk/no-else                     | Early exits; every else or else-if needs a justified local exception                 |
+| vlk/no-comments                 | Express intent in code; retain essential comments through justified local exceptions |
+| vlk/justified-suppressions      | Exact rule names and a nonempty reason; comment/else exceptions stay local           |
+| vlk/single-parameter-signatures | Zero or one parameter in TypeScript method, call and construct signatures            |
+
+The lint preset also requires braces, limits functions to one parameter and files to 700 physical lines, rejects explicit any, keeps imports first and reports unused suppressions. The formatter baseline uses two spaces and LF. Your project owns generated-file ignores and local overrides.
+
+The npm package is not published yet. After the first release, install it with its compatible Oxc tools:
 
 ```sh
 pnpm add -D --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
-Create local discoverable wrappers. Oxlint supports imported config objects in TypeScript; Oxfmt uses object composition, not JSON inheritance.
+Create oxlint.config.ts in your project:
 
 ```ts
-// oxlint.config.ts
 import { defineConfig } from "oxlint";
 import vlk from "@vlkoss/oxc/lint-config";
 
@@ -30,8 +33,9 @@ export default defineConfig({
 });
 ```
 
+Create oxfmt.config.ts alongside it:
+
 ```ts
-// oxfmt.config.ts
 import { defineConfig } from "oxfmt";
 import vlk from "@vlkoss/oxc/formatter-config";
 
@@ -41,47 +45,37 @@ export default defineConfig({
 });
 ```
 
-Use oxlint and oxfmt from the project's local dependencies. The wrappers resolve the package without pointing at this monorepo's source. Set normal local rules/overrides in the Oxlint wrapper and formatter options after the spread. Ignored paths are relative to the wrapper directory. Generated routes, migrations, documentation and other exclusions are project choices; the distributed presets contain no ignores.
+Oxlint accepts imported config objects through extends. Oxfmt uses object composition. Paths in ignore patterns are relative to your local wrapper; the presets contain no ignores. Set local lint rules/overrides in the wrapper and formatter options after the spread.
 
-For React projects, import @vlkoss/oxc/react-config and use extends: [vlk, react]. It activates native React correctness checks and needs no React runtime dependency. Additional native React/hook rules can be configured locally. The base preset includes TypeScript/import/unicorn support and makes no React, Vue, browser or server assumptions.
+For React, import @vlkoss/oxc/react-config and use extends: [vlk, react]. It adds native React correctness checks without installing React. The base works without framework-specific settings. The plugin itself is exported at @vlkoss/oxc/plugin under the vlk rule namespace.
 
-The plugin is available at @vlkoss/oxc/plugin, with meta.name vlk. The preset explicitly registers that entry point under vlk. [The package guide](packages/oxc/README.md) covers rule names, aliases, exceptions and the enforcement map. Export ordering and useEffect preferences remain agent guidance.
-
-## Use the skill
-
-Local discovery and installation work now:
+Run the tools in your project:
 
 ```sh
-npx skills@1.9.1 add ./ --list
-npx skills@1.9.1 add ./ --skill vlk-engineering --agent codex
+pnpm exec oxlint --deny-warnings .
+pnpm exec oxfmt --check .
 ```
 
-Install the skill collection from GitHub:
+For fixes, run safe Oxlint fixes before formatting. A combined command should still format after unresolved lint errors and retain a failing exit status. See the [package guide](packages/oxc/README.md) for exceptions, aliases, structured diagnostics and editor configuration.
+
+The package supports Node >=26.13.0 <27 with Oxlint/@oxlint/plugins 1.95.0 and Oxfmt 0.80.0. Keep the Oxc cohort together when upgrading; plugin APIs are alpha.
+
+## Engineering skill
+
+[vlk-engineering](skills/vlk-engineering/SKILL.md) guides agents through cohesive modules, public boundaries, schema-first contracts, typed outcomes and honest validation. It also covers stale asynchronous results, retries, partial success and cleanup. Effect/backend and React/TanStack preferences apply only when your project chooses those stacks.
 
 ```sh
-npx skills add VLK-STUDIO/tooling
 npx skills add VLK-STUDIO/tooling --skill vlk-engineering
 ```
 
-Authenticated private GitHub installation and public skills.sh discovery are separate. This setup verifies local CLI discovery and installation with resources; it does not claim public indexing. There is no separate npm-like skills publishing command. skills/ is the canonical collection; .agents/skills is a consumer installation location and is ignored here.
-
-## Develop
-
-The validated cohort is Node 26.13.0, pnpm 12.23.0, Turbo 2.11.13, TypeScript 7.0.2, Vitest 5.1.2 with Vite 8.4.0, Oxlint/@oxlint/plugins 1.95.0 and Oxfmt 0.80.0. This repository and package declare Node >=26.13.0 <27; other runtimes are not claimed. These are tooling compatibility pins, not mandatory versions for every VLK application. Plugin APIs are alpha: upgrade Oxlint and @oxlint/plugins together and rerun distribution/editor tests. Effect 4.1.7 is confined to the test harness.
+Add --agent codex, or another supported agent, to choose an installation target. To inspect the available skills first:
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm build
-pnpm fix
-pnpm check
+npx skills add VLK-STUDIO/tooling --list
 ```
 
-Build first on a fresh checkout: root configs consume the same built package exports as external projects. pnpm check orchestrates that prerequisite automatically. pnpm fix performs safe lint fixes before formatting, still formats after unresolved lint errors, and retains a failing combined exit status. pnpm lint:agent and pnpm lint:json provide structured diagnostics. [Editor setup](docs/editor-setup.md) uses the same pinned binaries and configs.
+While the repository is private, GitHub installation requires your existing Git/GitHub/SSH access. The skill includes its supporting references and adapts to your project's vocabulary and decisions. It does not require the Oxc package or a particular application framework.
 
-pnpm check runs types, rule/CLI/LSP tests, lint, formatter checks, native Turbo boundaries, public-content checks, actual tarball consumers under npm and pnpm, and real skills CLI discovery/installation. These last tests need registry access; temporary consumers are created outside the repository and cleaned up. Root mutation/distribution checks are uncached. CI runs these same checks, with read-only permissions and no publishing step.
+The authored resources currently use UNLICENSED pending a license selection; see [ownership and dependency notices](docs/provenance.md).
 
-Public-content checks scan the current repository and packed package for workstation paths, credential files, unreviewed repository links and undeclared package references. Review earlier commits before making the repository public.
-
-Add future npm tooling as a real packages/<responsibility> workspace with explicit dependencies, exports, files and relevant tasks. Add a new skill only for a distinct capability. Local boundary tags and denial lists should reflect concrete new package authority/runtime relationships; this initial repository invents none.
-
-See [provenance](docs/provenance.md), [verification evidence](docs/validation.md) and [release prerequisites](docs/releases.md). Original-code licensing and npm organization ownership remain publication decisions.
+To work on this repository, read [CONTRIBUTING.md](CONTRIBUTING.md).

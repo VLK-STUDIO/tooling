@@ -1,0 +1,81 @@
+# Contributing to VLK Studio tooling
+
+This guide covers changes to the repository. The [README](README.md) explains how to consume the packages and skills. Read [AGENTS.md](AGENTS.md), the [engineering guidance](skills/vlk-engineering/SKILL.md) and the [ownership notices](docs/provenance.md) before making changes.
+
+## Set up the workspace
+
+```sh
+git clone https://github.com/VLK-STUDIO/tooling.git
+cd tooling
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+Use Node 26.13.0 and pnpm 12.23.0, as declared in package.json. Build once on a fresh checkout because the root Oxc wrappers import the built workspace package through the same exports as external consumers.
+
+The contributor toolchain is pinned:
+
+| Tool                            | Version         |
+| ------------------------------- | --------------- |
+| Turborepo                       | 2.11.13         |
+| TypeScript                      | 7.0.2           |
+| Vitest / Vite                   | 5.1.2 / 8.4.0   |
+| Oxlint / @oxlint/plugins        | 1.95.0 / 1.95.0 |
+| Oxfmt                           | 0.80.0          |
+| skills CLI                      | 1.9.1           |
+| Effect, for the LSP test helper | 4.1.7           |
+| @types/node                     | 26.6.11         |
+
+These pins support repository development and verification. Application frameworks are not workspace prerequisites. Keep save-exact behavior and the lockfile; do not import a broader application dependency catalog.
+
+## Make and verify a change
+
+```sh
+pnpm fix
+pnpm check
+```
+
+pnpm fix runs safe lint fixes before formatting. Formatting still runs after unresolved lint errors, and the combined command retains failure. Fix the root cause of diagnostics; keep exceptions exact, local where required and specifically explained.
+
+pnpm check orchestrates strict types, rule/CLI/LSP tests, lint, formatting, native package boundaries, public-content checks, tarball consumers and skills discovery/installation. It builds required exports first. The distribution checks install temporary consumers outside the repository and require registry access. CI runs the same checks without a publishing step.
+
+For focused feedback, use pnpm typecheck, pnpm test, pnpm test:distribution, pnpm test:skills or pnpm check:public-content. pnpm lint:agent and pnpm lint:json emit structured diagnostics. [Editor setup](docs/editor-setup.md) uses the same pinned binaries and configuration as the CLI.
+
+Root TypeScript scripts are compiled separately: Node's native type stripping executes them without checking their types. Report the checks you actually ran and their limits; actual LSP protocol tests do not establish a manual VS Code extension-host/save result. [Validation notes](docs/validation.md) describe existing coverage.
+
+## Repository layout
+
+| Location               | Responsibility                                                                   |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| packages/oxc           | Publishable plugin, lint/formatter presets, declarations and package-owned tests |
+| skills/vlk-engineering | Canonical skill entrypoint and focused supporting references                     |
+| scripts                | Repository public-content and skill-distribution checks                          |
+| docs                   | Editor setup, ownership, validation and manual release guidance                  |
+
+Keep npm tooling in packages/<responsibility> with explicit exports, dependency ownership, built JavaScript/declarations, a files allowlist and relevant tasks. Add packages only for concrete reusable capabilities. Agree on actual runtime/authority boundaries before adding Turbo tags or denial lists.
+
+Keep skills in skills/<name>/SKILL.md, outside npm packages. Each skill needs concise name/description frontmatter and self-contained relative references. Add a separate skill only for a distinct capability. .agents/skills is a consumer installation location and is ignored here.
+
+To inspect your local skill changes:
+
+```sh
+pnpm exec skills add ./ --list
+```
+
+pnpm test:skills also installs each selected skill into a temporary target and checks that its supporting resources travel intact.
+
+## Rules, presets and dependencies
+
+Preserve the documented rule behavior and suppression policy. For behavioral changes, add reproducible RuleTester and real CLI cases; for configuration/distribution changes, exercise built exports in clean npm/pnpm consumers. Editor changes need actual language-server checks. Safe fixes must preserve meaningful comments, and failures must not be hidden through blanket exemptions or weakened assertions.
+
+Read installed matching documentation/types before composing version-sensitive APIs. Start with node_modules/turbo/docs/README.md for Turbo tasks, and the matching Effect docs/source for the test helper. Upgrade Oxlint and @oxlint/plugins together, then verify the CLI, LSP and tarball paths. Keep React settings opt-in and Effect confined to the test harness.
+
+Prefer public declarations near the top while preserving initialization dependencies. Export ordering, responsibility names and module cohesion remain guidance rather than additional lint rules. See the [quality conventions](skills/vlk-engineering/references/quality.md) for the full distinction between enforcement and judgment.
+
+## Public contents and releases
+
+Use generic examples, public dependency links and relative repository references. Do not include other projects' names, checkpoints, paths, policies or private links. Do not vendor third-party skills or dependency content without established provenance and redistribution rights.
+
+pnpm check:public-content reviews current repository files; tarball tests apply it to packed documentation and code as well. The check complements human review and does not remove material from earlier Git revisions or hosted caches. Review reachable history before changing repository visibility.
+
+Follow the [manual release guide](docs/releases.md) to choose a license, confirm npm scope ownership, verify packed contents and prepare a release. The root manifest is private; only designated packages are publishable. Publication and visibility changes are separate authorized actions, and publishing automation is not enabled.
