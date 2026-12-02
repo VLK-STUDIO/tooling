@@ -1,11 +1,13 @@
 ---
 name: vlk-engineering
-description: Apply VLK engineering conventions when implementing or reviewing domain modules, public contracts, authorization flows, or frontend state in a VLK project.
+description: Apply VLK discipline when implementing or reviewing features, module contracts, agent interfaces, or product quality.
 ---
 
 # VLK engineering
 
 Read the adopting project's existing domain records and decisions before changing behavior. Use its vocabulary, authority boundaries, stack and accepted product choices. Distinguish confirmed policy, proposals and deferred capabilities; this skill does not authorize new policies or external actions. Use the project's existing documentation structure.
+
+Deliver excellent output for the agreed scope. Evaluate actual correctness, performance, design, usability, DX, and architectural quality wherever applicable. Passing checks establishes a baseline; completion requires reviewing and refining the delivered result. Scale the review method to the task while maintaining the quality bar.
 
 ## Ownership and interfaces
 
@@ -22,6 +24,16 @@ Prefer zero or one parameter; independently named inputs use one object. Do not 
 
 Read [quality conventions](references/quality.md) when applying lint, formatting, exceptions or validation. Separate mechanically enforced choices from judgment about cohesion, naming and the truth of an exception. Fix causes instead of weakening rules or manufacturing suppressions.
 
+Use installed `vlk-feedback` when important claims lack usable checks or observations, or when failures reveal a feedback gap. Autonomously strengthen justified local deterministic checks and retain confirmed learning in project records. A reusable tooling proposal needs a public reproducer and duplicate-issue search; submission follows the project's existing contribution authorization.
+
 Consult installed, matching library guidance before composing version-sensitive APIs. Revalidate dated dependency catalogs against the intended runtime and tested cohort; a reference project's versions are not a universal mandate. Record exactly which checks ran and what they prove. Unit, protocol and simulated editor checks do not prove production deployment, live provider integration or a manual editor-save flow.
 
 Read [asynchronous state guidance](references/asynchronous-state.md) when reviewing concurrent work, retries, partial success or delayed UI results. Read [backend guidance](references/backend.md) for Effect and schema-first services, and [frontend guidance](references/frontend.md) for React/TanStack projects. These are conditional preferences, not dependencies required by this skill or the lint package.
+
+## Product and agent experiences
+
+Treat agents as first-class app users. During meaningful feature design, assess human usage, agent usage, and coding-agent DX. Read [agent interfaces](references/agent-interfaces.md) for backend MCP decisions, browser WebMCP, shared behavior, and development interfaces. Assess MCP exposure when it improves agent discovery or use; preserve the shared authoritative domain path.
+
+Read [public discovery](references/public-discovery.md) for public-facing content, SEO, AEO/GEO, and Schema.org JSON-LD. Read [AI-native experiences](references/ai-native-experiences.md) when the product includes AI capabilities. Explore interaction models that make AI useful and distinctive, and evaluate the actual workflow.
+
+Use installed `vlk-council` autonomously when competing approaches, consequential uncertainty, or specialist evaluation benefits from independent perspectives. It owns the council workflow: alternative exploration or focused parallel evaluation, independent initial assessments, targeted critique, accountable synthesis, and verification. When unavailable, review the relevant perspectives directly and report the limit to independent evidence.

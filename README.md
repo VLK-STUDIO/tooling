@@ -1,6 +1,6 @@
 # VLK Studio tooling
 
-Reusable lint rules, formatting presets and engineering taste for your projects. Install [@vlkoss/oxc from npm](https://www.npmjs.com/package/@vlkoss/oxc) for automated checks, [vlk-engineering from skills.sh](https://skills.sh/vlk-studio/tooling/vlk-engineering) for agent guidance, or both.
+Reusable lint rules, formatting presets and engineering taste for your projects. Install [@vlkoss/oxc from npm](https://www.npmjs.com/package/@vlkoss/oxc) for automated checks, the [agent skills](#agent-skills) for development guidance, or both.
 
 ## Oxc rules and configuration
 
@@ -66,21 +66,32 @@ For fixes, run safe Oxlint fixes before formatting. A combined command should st
 
 The package supports Node >=26.13.0 <27 with Oxlint/@oxlint/plugins 1.95.0 and Oxfmt 0.80.0. Keep the Oxc cohort together when upgrading; plugin APIs are alpha.
 
-## Engineering skill
+## Agent skills
 
-[vlk-engineering](skills/vlk-engineering/SKILL.md) guides agents through cohesive modules, public boundaries, schema-first contracts, typed outcomes and honest validation. It also covers stale asynchronous results, retries, partial success and cleanup. Effect/backend and React/TanStack preferences apply only when your project chooses those stacks.
+| Skill                                                  | Responsibility                                                                                                                         |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [vlk-project-start](skills/vlk-project-start/SKILL.md) | A short guided setup selecting the project profile, stack, supporting skills, guidance, and initial feedback.                          |
+| [vlk-feedback](skills/vlk-feedback/SKILL.md)           | Working checks and observations that let agents evaluate correctness, performance, design, architecture, and their own output.         |
+| [vlk-engineering](skills/vlk-engineering/SKILL.md)     | Cohesive modules, public contracts, truthful outcomes, first-class agent interfaces, and excellent product delivery.                   |
+| [vlk-council](skills/vlk-council/SKILL.md)             | Same-model independent alternatives or parallel specialist evaluations, followed by critique, accountable synthesis, and verification. |
+
+Install the relevant skills from this repository, for example:
 
 ```sh
-npx skills add VLK-STUDIO/tooling --skill vlk-engineering
+npx skills add VLK-STUDIO/tooling --skill vlk-project-start vlk-feedback vlk-engineering vlk-council --agent codex
 ```
 
-Add --agent codex, or another supported agent, to choose an installation target. To inspect the available skills first:
+Choose another supported agent with --agent. To inspect the available skills first:
 
 ```sh
 npx skills add VLK-STUDIO/tooling --list
 ```
 
-The skill installs from this public repository and includes its supporting references. It adapts to your project's vocabulary and decisions and does not require the Oxc package or a particular application framework.
+Each skill includes its supporting references and adapts to the adopting project's vocabulary and decisions. The startup profiles prefer TypeScript/Node/pnpm, React/TanStack, UI SDK/Tailwind, Effect, PostgreSQL/Drizzle, Better Auth/Permix, and Railway with native IaC where relevant. Existing stack choices remain project-owned; application dependencies are optional and are not installed by the npm package. VLK lint and formatting are the TypeScript default, with exceptional departures requiring specific justification.
+
+The collection treats agents as first-class app users, covers public SEO/AEO/GEO and Schema.org JSON-LD, and encourages distinctive AI-native interaction design when products include AI. Passing checks is a baseline; agents review and refine actual output toward excellence for the agreed scope.
+
+The [supporting-skill catalog](skills/vlk-project-start/references/skill-catalog.md) selects publisher-maintained UI SDK, Emil Kowalski, and Matt Pocock skills by need, with ongoing discovery during development. These third-party collections are installed from their publishers.
 
 The authored rules, configurations and skills are licensed under [MIT](LICENSE). See [ownership and dependency notices](docs/provenance.md) for third-party terms.
 

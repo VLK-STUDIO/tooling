@@ -47,12 +47,12 @@ Root TypeScript scripts are compiled separately: Node's native type stripping ex
 
 ## Repository layout
 
-| Location               | Responsibility                                                                   |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| packages/oxc           | Publishable plugin, lint/formatter presets, declarations and package-owned tests |
-| skills/vlk-engineering | Canonical skill entrypoint and focused supporting references                     |
-| scripts                | Repository public-content and skill-distribution checks                          |
-| docs                   | Editor setup, ownership, validation and manual release guidance                  |
+| Location      | Responsibility                                                                                        |
+| ------------- | ----------------------------------------------------------------------------------------------------- |
+| packages/oxc  | Publishable plugin, lint/formatter presets, declarations and package-owned tests                      |
+| skills/<name> | Canonical project-start, feedback, engineering, and council skill entrypoints with focused references |
+| scripts       | Repository public-content and skill-distribution checks                                               |
+| docs          | Editor setup, ownership, validation and manual release guidance                                       |
 
 Keep npm tooling in packages/<responsibility> with explicit exports, dependency ownership, built JavaScript/declarations, a files allowlist and relevant tasks. Add packages only for concrete reusable capabilities. Agree on actual runtime/authority boundaries before adding Turbo tags or denial lists.
 
@@ -64,7 +64,7 @@ To inspect your local skill changes:
 pnpm exec skills add ./ --list
 ```
 
-pnpm test:skills also installs each selected skill into a temporary target and checks that its supporting resources travel intact.
+pnpm test:skills also installs each selected skill into a temporary target and checks that its supporting resources and license travel intact. References must resolve within each individual skill distribution, even when no companion skill is installed. Refer to companion skills by discoverable name and invocation conditions rather than sibling filesystem paths.
 
 ## Versioning
 

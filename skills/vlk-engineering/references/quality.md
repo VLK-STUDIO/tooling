@@ -1,6 +1,8 @@
 # Quality conventions
 
-For projects adopting the VLK Oxc preset, the deterministic checks are correctness errors, no explicit any, max one function parameter, braces, a 700-physical-line ceiling, imports first, and the four VLK rules: no-else, no-comments, justified-suppressions and single-parameter-signatures. Blank/comment lines count; the usual final newline adds no line. The signature rule complements native checks and ignores an explicit TypeScript this parameter.
+Adopt VLK lint and formatting presets as the default mechanical baseline for TypeScript. Omitting, replacing, or relaxing them is exceptional and needs a specific project or interoperability justification. Preserve accepted project decisions and record the reason for a departure; routine alternatives to these defaults should not be encouraged. Fix root causes before considering the smallest necessary exception.
+
+The VLK Oxc preset enforces correctness errors, no explicit any, max one function parameter, braces, a 700-physical-line ceiling, imports first, and the four VLK rules: no-else, no-comments, justified-suppressions and single-parameter-signatures. Blank/comment lines count; the usual final newline adds no line. The signature rule complements native checks and ignores an explicit TypeScript this parameter.
 
 Export placement, responsibility names, module cohesion, tuple workarounds and primarily reserving useEffect for external synchronization are guidance, not additional lint rules. Tests, callbacks and adapters have no blanket exemption. Required third-party signatures can receive a specific local exception.
 

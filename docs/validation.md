@@ -28,6 +28,14 @@ The native unicorn/no-abusive-eslint-disable rule rejects unnamed disables that 
 
 Parallel checks consume already-built output. Distribution tests use npm pack --ignore-scripts to avoid rewriting dist while other checks import it. Manual pnpm pack separately exercises prepack. The archive contains nine JavaScript files, nine declarations, package.json, README.md, NOTICE.md, CHANGELOG.md and LICENSE; source tests, source maps and installed skills are excluded.
 
+## Skill collection
+
+The project-start, feedback, engineering, and council skill changes were checked locally on 3 December 2026 with the contributor cohort above. The real skills CLI discovers all four and installs each selected skill into a temporary target, comparing its resources and license with the source. References are checked within each source and installed skill; a regression fixture rejects a reference into an existing companion folder. The skill-creator validator also accepts each skill's frontmatter.
+
+The public-content check admits only explicitly reviewed primary documentation hosts and the public Arena source repository. The council's MIT notice retains upstream authorship. Application dependencies and third-party skill collections remain outside the npm distribution.
+
+These checks establish structure and installation, not the reliability of agent decisions. Independent agent forward-testing was unavailable in this session. The preferred application integrations, real browser WebMCP host operation, live AI providers, and search indexing or rich-result appearance were not exercised by these repository checks. The new skill changes have local evidence; the earlier Ubuntu CI and published-release observations above remain dated evidence for that release.
+
 ## Limits
 
 Editor evidence comes from the actual language servers; a manual VS Code extension-host/save flow was not exercised. Local and Ubuntu CI results cover the stated toolchain; other platforms/runtime cohorts remain unverified. Public-content checks complement review and do not prove the absence of every possible secret or remove material from Git history.

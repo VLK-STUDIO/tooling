@@ -1,0 +1,53 @@
+# Preferred stack profiles
+
+Use these defaults for new projects. Keep an adopting project's accepted stack. Choose versions against current publisher guidance and installed APIs; a package's compatible runtime and dependency cohort constrain the choice. A preference earns a departure when concrete requirements justify it.
+
+## TypeScript foundation
+
+Prefer TypeScript, Node.js, and pnpm. Use strict type checking and explicit public interfaces. Adopt `@vlkoss/oxc` lint and formatting presets with their supported Oxc cohort; read the published package guide before configuring them. The package's declared Node support takes precedence over an arbitrary runtime pin.
+
+Departures from VLK lint and formatting defaults are exceptional. Record the actual interoperability or project requirement and the narrowest exception. Preserve meaningful comments through the preset's specifically justified local exceptions. Resolve diagnostics at their cause.
+
+## Web applications
+
+| Concern                          | Default                                 | Selection discipline                                                                                  |
+| -------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Framework                        | React and TanStack Start                | Use the project's routing and rendering needs to configure it.                                        |
+| Server state and forms           | TanStack Query and Form                 | Prefer them for their respective responsibilities.                                                    |
+| Additional frontend capabilities | The relevant TanStack suite             | Inspect DB, Table, Virtual, and other packages when a feature can benefit; install the useful subset. |
+| Component behavior               | UI SDK                                  | Use its components and compose its behaviors for human and agent interaction.                         |
+| Styling                          | Tailwind CSS and semantic design tokens | Use shadcn/ui as a styling reference while preserving UI SDK behavior and agent contracts.            |
+| Backend logic                    | Effect                                  | Prefer services/layers, schema-first contracts, typed failures, and scoped resources.                 |
+| Database                         | PostgreSQL on Railway                   | Configure resources for the actual storage and recovery requirements.                                 |
+| ORM                              | Drizzle with Effect integration         | Verify the selected driver's queries, transactions, and adapter compatibility.                        |
+| Authentication                   | Better Auth with Effect integration     | Preserve the supported Web/Promise boundary and verify the database adapter.                          |
+| Authorization                    | Permix with Effect integration          | Derive rules from the current actor/resource policy and keep actor state isolated.                    |
+| Hosting and supported resources  | Railway                                 | Prefer Railway wherever it supports the requirement; justify other infrastructure.                    |
+| Infrastructure as code           | Railway native TypeScript IaC           | Use its current project-level authoring and plan/apply workflow.                                      |
+
+Treat agents as first-class users during feature design. Assess useful backend MCP surfaces, browser WebMCP support through UI SDK, and coding-agent DX. Shared domain operations and permissions govern every interface.
+
+For public pages, plan SEO and AEO/GEO, including truthful Schema.org JSON-LD that matches visible content. For AI capabilities, explore interaction models that make AI a distinctive, useful part of the product. Select the relevant design, discovery, and AI implementation guidance.
+
+## Backend services
+
+Use the TypeScript foundation and Effect. Prefer PostgreSQL, Drizzle, Better Auth, and Permix when persistence, identity, and authorization are required; use their verified Effect integrations. Prefer Railway hosting and native IaC for supported services and resources.
+
+Choose HTTP, CLI, MCP tools/resources, or other entry points from consumers' workflows. An MCP surface should improve agent discovery or use. Give each interface the same authoritative domain path and typed outcomes.
+
+Use Effect for in-process work. Select a durable queue or workflow engine when persistence, retries, ordering, or restart recovery require one. Establish the required delivery and idempotency semantics before choosing the engine.
+
+## Libraries and CLIs
+
+Use the TypeScript foundation when it fits the target ecosystem. Define public exports, dependency ownership, and supported consumers. For npm packages, verify built JavaScript/declarations and clean tarball consumers. For CLIs, verify invocation, structured diagnostics, exit status, and cancellation.
+
+Add React, Effect, persistence, hosting, or other application dependencies only when the capability requires them. Other languages and runtimes follow the same feedback and agent-usability principles through their native tools.
+
+## Current integration sources
+
+- [TanStack Start](https://tanstack.com/start/latest/docs/framework/react/overview) and the relevant package documentation.
+- [UI SDK](https://ui-sdk.dev/llms.txt); prefer its installed framework docs and types.
+- [Effect](https://effect.website/docs), [Drizzle](https://orm.drizzle.team/docs/overview), [Better Auth's Effect integration](https://www.better-auth.com/docs/integrations/effect), and [Permix's Effect integration](https://permix.letstri.dev/docs/integrations/effect).
+- [Railway infrastructure as code](https://docs.railway.com/infrastructure-as-code).
+
+Verify the integration at the real boundary. A documented Effect HTTP handler does not establish that an authentication database adapter accepts an Effect-returning Drizzle client. Preserve resource ownership and transactional semantics when adapting supported APIs.

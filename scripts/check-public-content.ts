@@ -4,7 +4,11 @@ import { lstatSync, readFileSync } from "node:fs";
 import { isAbsolute, relative, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const publicRepositories = new Set(["vlk-studio/tooling", "oxc-project/oxc-vscode"]);
+const publicRepositories = new Set([
+  "vlk-studio/tooling",
+  "oxc-project/oxc-vscode",
+  "cursor/plugins",
+]);
 const publicHosts = new Set([
   "oxc.rs",
   "turborepo.dev",
@@ -14,6 +18,18 @@ const publicHosts = new Set([
   "www.npmjs.com",
   "unpkg.com",
   "changesets.dev",
+  "tanstack.com",
+  "ui-sdk.dev",
+  "effect.website",
+  "orm.drizzle.team",
+  "www.better-auth.com",
+  "permix.letstri.dev",
+  "docs.railway.com",
+  "modelcontextprotocol.io",
+  "developers.google.com",
+  "schema.org",
+  "validator.schema.org",
+  "search.google.com",
 ]);
 const publicPackages = new Set(["@vlkoss/oxc"]);
 const archive = process.argv[2];

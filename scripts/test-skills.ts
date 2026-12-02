@@ -1,8 +1,16 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve, sep, win32 } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const collection = join(root, "skills");
@@ -10,6 +18,7 @@ const cli = join(root, "node_modules/skills/bin/cli.mjs");
 const temporary = mkdtempSync(join(tmpdir(), "vlk-skills-"));
 
 try {
+  rejectCompanionReferences();
   const names = readdirSync(collection);
   const discovered = run(["add", root, "--list"]);
   for (const name of names) {
@@ -18,16 +27,30 @@ try {
     assert(entry.startsWith("---\nname: " + name + "\ndescription: "));
     assert(/^[a-z0-9-]{1,64}$/.test(name));
     assert(discovered.includes(name));
-    checkLinks(skill);
+    assert(statSync(join(skill, "LICENSE")).isFile());
+    checkLinks({ directory: skill, skillRoot: skill });
     run(["add", root, "--skill", name, "--agent", "codex", "--copy", "--yes"]);
     const installed = join(temporary, ".agents/skills", name);
     compare({ source: skill, installed });
+    checkLinks({ directory: installed, skillRoot: installed });
   }
   console.log(
-    "Skill frontmatter, relative links, real CLI discovery and copied resource installation passed.",
+    "Skill frontmatter, licenses, isolated references, real CLI discovery and copied resources passed.",
   );
 } finally {
   rmSync(temporary, { recursive: true, force: true });
+}
+
+function rejectCompanionReferences() {
+  const skill = join(temporary, "isolated-skill");
+  const companion = join(temporary, "companion");
+  mkdirSync(skill);
+  mkdirSync(companion);
+  writeFileSync(join(companion, "DETAILS.md"), "A resource owned by another skill.");
+  writeFileSync(join(skill, "SKILL.md"), "[Details](../companion/DETAILS.md)");
+  assert.throws(() => {
+    checkLinks({ directory: skill, skillRoot: skill });
+  }, assert.AssertionError);
 }
 
 function run(args: string[]) {
@@ -44,21 +67,28 @@ function run(args: string[]) {
   return result.stdout;
 }
 
-function checkLinks(directory: string) {
+function checkLinks({ directory, skillRoot }: { directory: string; skillRoot: string }) {
   for (const name of readdirSync(directory)) {
     const path = join(directory, name);
     if (statSync(path).isDirectory()) {
-      checkLinks(path);
+      checkLinks({ directory: path, skillRoot });
       continue;
     }
     const content = readFileSync(path, "utf8");
     assert(!content.includes("/Users/"));
     for (const match of content.matchAll(/\]\(([^)]+)\)/g)) {
       const target = match[1]!;
-      assert(!target.startsWith("/"));
-      if (!target.includes("://")) {
-        assert(statSync(resolve(directory, target)).isFile());
+      assert(!isAbsolute(target) && !win32.isAbsolute(target));
+      if (target.includes("://") || target.startsWith("#")) {
+        continue;
       }
+      const file = resolve(directory, target.split("#")[0]!);
+      const local = relative(skillRoot, file);
+      assert(
+        !isAbsolute(local) && local !== ".." && !local.startsWith(".." + sep),
+        "Reference escapes its skill distribution: " + path,
+      );
+      assert(statSync(file).isFile());
     }
   }
 }
