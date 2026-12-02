@@ -47,6 +47,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Check versioning is complete
         run: |
+          git branch --force main HEAD
           pnpm changeset status --output "$RUNNER_TEMP/changeset-status.json"
           node -e '
             const assert = require("node:assert/strict");

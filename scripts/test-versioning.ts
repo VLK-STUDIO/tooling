@@ -27,21 +27,7 @@ try {
   const manifest = readFileSync(join(fixture, "package.json"), "utf8");
   run({ command: "git", args: ["init", "-b", "main"], cwd: fixture });
   run({ command: "git", args: ["add", "."], cwd: fixture });
-  run({
-    command: "git",
-    args: [
-      "-c",
-      "commit.gpgsign=false",
-      "-c",
-      "user.name=Fixture",
-      "-c",
-      "user.email=fixture@example.test",
-      "commit",
-      "-m",
-      "Fixture",
-    ],
-    cwd: fixture,
-  });
+  commitFixture(fixture);
   run({ command: "pnpm", args: ["install", "--frozen-lockfile"], cwd: fixture });
   run({ command: "pnpm", args: ["build"], cwd: fixture });
   writeFileSync(
@@ -68,8 +54,22 @@ try {
   assert.equal(readVersion(fixture), version);
   run({ command: "pnpm", args: ["install", "--frozen-lockfile"], cwd: fixture });
   assert.equal(readVersion(root), original);
+  run({ command: "git", args: ["add", "."], cwd: fixture });
+  commitFixture(fixture);
+  run({ command: "git", args: ["checkout", "--detach"], cwd: fixture });
+  run({ command: "git", args: ["branch", "-D", "main"], cwd: fixture });
+  checkReleaseVersioning({ directory: fixture });
+  writeFileSync(
+    join(fixture, ".changeset/pending.md"),
+    '---\n"@vlkoss/oxc": patch\n---\n\nKeep an unapplied committed release note visible to CI.\n',
+  );
+  run({ command: "git", args: ["add", ".changeset/pending.md"], cwd: fixture });
+  commitFixture(fixture);
+  run({ command: "git", args: ["branch", "-D", "main"], cwd: fixture });
+  const pending = checkReleaseVersioning({ directory: fixture, status: 1 });
+  assert((pending.stdout + pending.stderr).includes("Apply pending changesets before staging."));
   console.log(
-    "Versioning fixture passed: package bump, changelog, frozen lockfile, private root and no automatic commits/tags.",
+    "Versioning fixture passed: package bump, changelog, frozen lockfile, private root, no automatic commits/tags and detached release checks with committed pending notes.",
   );
 } finally {
   rmSync(fixture, { recursive: true, force: true });
@@ -83,18 +83,53 @@ function readVersion(directory: string) {
   ).version;
 }
 
+function commitFixture(directory: string) {
+  run({
+    command: "git",
+    args: [
+      "-c",
+      "commit.gpgsign=false",
+      "-c",
+      "user.name=Fixture",
+      "-c",
+      "user.email=fixture@example.test",
+      "commit",
+      "-m",
+      "Fixture",
+    ],
+    cwd: directory,
+  });
+}
+
+function checkReleaseVersioning({ directory, status = 0 }: { directory: string; status?: number }) {
+  const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
+  const block = workflow.match(
+    /      - name: Check versioning is complete\n        run: \|\n((?:          [^\n]*\n)+)/,
+  )?.[1];
+  assert(block, "Release workflow must contain the versioning check.");
+  return run({
+    command: "bash",
+    args: ["-e", "-c", block.replace(/^ {10}/gm, "")],
+    cwd: directory,
+    status,
+    env: { ...process.env, RUNNER_TEMP: directory },
+  });
+}
+
 function run({
   command,
   args,
   cwd,
   status = 0,
+  env = process.env,
 }: {
   command: string;
   args: string[];
   cwd: string;
   status?: number;
+  env?: NodeJS.ProcessEnv;
 }) {
-  const result = spawnSync(command, args, { cwd, encoding: "utf8", timeout: 60_000 });
+  const result = spawnSync(command, args, { cwd, env, encoding: "utf8", timeout: 60_000 });
   if (result.error) {
     throw result.error;
   }
