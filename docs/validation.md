@@ -1,21 +1,22 @@
 # Validation
 
-Verified on 1 December 2026 with Node 26.13.0 on macOS arm64, pnpm 12.23.0 and npm 12.2.2. The pinned tooling cohort is listed in the [contributor guide](../CONTRIBUTING.md). Version-sensitive plugin and configuration behavior is checked against installed types and actual binaries.
+Verified on 2 December 2026 with Node 26.13.0 on macOS arm64 and GitHub Actions Ubuntu, pnpm 12.23.0 and npm 12.2.2. The pinned tooling cohort is listed in the [contributor guide](../CONTRIBUTING.md). Version-sensitive plugin and configuration behavior is checked against installed types and actual binaries.
 
 ## Checks
 
-| Check                   | Evidence                                                                                                                                   |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Types                   | Strict compiler checks cover package source/tests, root scripts and config wrappers                                                        |
-| Rule, CLI and LSP tests | 66 cases across seven test files                                                                                                           |
-| Versioning              | A disposable checkout verifies the package bump/changelog, frozen lockfile, private root, no automatic commits/tags and empty-plan refusal |
-| Workflow                | Actionlint 1.7.12 and mocked commands validate guards and staging arguments; no registry write                                             |
-| Native boundaries       | Turbo checks declared dependencies and package-directory imports                                                                           |
-| Lint and format         | Pinned Oxc commands report zero warnings/errors and correct formatting                                                                     |
-| Distribution            | An actual npm tarball installs into clean npm and pnpm consumers outside the repository                                                    |
-| Editor discovery        | Actual Oxlint/Oxfmt LSPs discover imported wrappers, match CLI diagnostics/fixes and honor a local formatter override                      |
-| Skills                  | The real skills CLI discovers the collection and copies each skill with all supporting references into a temporary target                  |
-| Public contents         | Repository and archive checks cover filenames, symlinks, public links, workstation paths and common credential formats                     |
+| Check                   | Evidence                                                                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Types                   | Strict compiler checks cover package source/tests, root scripts and config wrappers                                                                                             |
+| Rule, CLI and LSP tests | 66 cases across seven test files                                                                                                                                                |
+| Versioning              | A disposable checkout verifies bumps/changelogs, lockfile, private root, no automatic commits/tags, empty-plan refusal and detached release checks with committed pending notes |
+| Workflow                | The manual release passed validation and archive-consumer checks, then staged with OIDC for maintainer approval                                                                 |
+| Native boundaries       | Turbo checks declared dependencies and package-directory imports                                                                                                                |
+| Lint and format         | Pinned Oxc commands report zero warnings/errors and correct formatting                                                                                                          |
+| Distribution            | An actual npm tarball installs into clean npm and pnpm consumers outside the repository                                                                                         |
+| Published release       | Public npm integrity matches the exact validated CI artifact, with signed provenance                                                                                            |
+| Editor discovery        | Actual Oxlint/Oxfmt LSPs discover imported wrappers, match CLI diagnostics/fixes and honor a local formatter override                                                           |
+| Skills                  | The real CLI discovers and installs the skill with its references; the public skills.sh listing is available                                                                    |
+| Public contents         | Repository and archive checks cover filenames, symlinks, public links, workstation paths and common credential formats                                                          |
 
 Rule cases cover function and TypeScript signature parameters, explicit this receivers, every else/else-if, braces, ordinary/JSX/JSDoc comments, strings/URLs, shebangs, exact attached purity markers, local exceptions, blank/missing/broad/unused suppressions, explicit any and the 700/701 physical-line boundary. Safe fixes preserve comments.
 
@@ -29,8 +30,8 @@ Parallel checks consume already-built output. Distribution tests use npm pack --
 
 ## Limits
 
-Editor evidence comes from the actual language servers; a manual VS Code extension-host/save flow was not exercised. These local results do not establish a remote CI result or support for other platforms/runtime cohorts. Public-content checks complement review and do not prove the absence of every possible secret or remove material from Git history.
+Editor evidence comes from the actual language servers; a manual VS Code extension-host/save flow was not exercised. Local and Ubuntu CI results cover the stated toolchain; other platforms/runtime cohorts remain unverified. Public-content checks complement review and do not prove the absence of every possible secret or remove material from Git history.
 
-Versioning and release preparation use the pinned Changesets CLI and a manual OIDC staging workflow. Account permissions, trusted-publisher exchange and npm approval require the first authorized registry run.
+The [first release workflow](https://github.com/VLK-STUDIO/tooling/actions/runs/46853887509) validated and staged @vlkoss/oxc@0.1.0 using trusted publishing. A maintainer approved it with 2FA. The staged tarball matched the CI artifact byte for byte; npm's published integrity matches that same archive and includes signed SLSA provenance. Ordinary repository checks make no registry writes.
 
 Licensing and release ownership are described in the [release guide](releases.md).

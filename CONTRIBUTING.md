@@ -68,7 +68,7 @@ pnpm test:skills also installs each selected skill into a temporary target and c
 
 ## Versioning
 
-For changes affecting npm consumers, run pnpm changeset and commit the release note with your code. Maintainers run pnpm version-packages to update versions/changelogs and refresh the lockfile, then review those changes before staging a release. Skill-only changes do not require an npm changeset. See the [release guide](docs/releases.md) for npm account setup, stage-only OIDC and approval.
+For changes affecting npm consumers, run pnpm changeset and commit the release note with your code. Package README changes also need a changeset: npm refreshes the package-page README only when a new version is published. Maintainers run pnpm version-packages to update versions/changelogs and refresh the lockfile, then review those changes before staging a release. Root documentation and skill-only changes do not require an npm changeset. See the [release guide](docs/releases.md) for npm account setup, stage-only OIDC and approval.
 
 ## Rules, presets and dependencies
 
@@ -82,6 +82,6 @@ Prefer public declarations near the top while preserving initialization dependen
 
 Use generic examples, public dependency links and relative repository references. Do not include other projects' names, checkpoints, paths, policies or private links. Do not vendor third-party skills or dependency content without established provenance and redistribution rights.
 
-pnpm check:public-content reviews current repository files; tarball tests apply it to packed documentation and code as well. The check complements human review and does not remove material from earlier Git revisions or hosted caches. Review reachable history before changing repository visibility.
+pnpm check:public-content reviews current repository files; tarball tests apply it to packed documentation and code as well. The check complements human review and does not remove material from earlier Git revisions or hosted caches. Review commit contents before pushing or releasing.
 
-Follow the [manual release guide](docs/releases.md) to verify license notices, confirm npm scope ownership, verify packed contents and prepare a release. The root manifest is private; only designated packages are publishable. Registry approval and visibility changes are separate authorized actions. The release workflow is manual and uses stage-only OIDC.
+[@vlkoss/oxc is published on npm](https://www.npmjs.com/package/@vlkoss/oxc), and [vlk-engineering is listed on skills.sh](https://skills.sh/vlk-studio/tooling/vlk-engineering). The root manifest remains private; only designated packages are publishable. Follow the [manual release guide](docs/releases.md) to verify notices and packed contents, prepare package versions and approve releases. The release workflow is manual and uses stage-only OIDC. Skills distribute directly from the public repository and do not need an npm release.

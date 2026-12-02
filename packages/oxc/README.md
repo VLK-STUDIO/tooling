@@ -1,6 +1,6 @@
 # @vlkoss/oxc
 
-VLK Studio's Oxlint plugin and composable lint/formatter presets. Version 0.1.0 has not been published to npm yet. The authored code and presets are licensed under [MIT](LICENSE).
+VLK Studio's Oxlint plugin and composable lint/formatter presets, available on [npm](https://www.npmjs.com/package/@vlkoss/oxc). The authored code and presets are licensed under [MIT](LICENSE).
 
 See the [changelog](CHANGELOG.md) for versioned changes.
 
@@ -8,7 +8,19 @@ See the [changelog](CHANGELOG.md) for versioned changes.
 pnpm add -D --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
-That registry command becomes available after publication. To evaluate an unreleased version, install a prepared package tarball alongside the exact tools.
+With npm:
+
+```sh
+npm install --save-dev --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
+```
+
+For companion agent guidance, install [vlk-engineering from skills.sh](https://skills.sh/vlk-studio/tooling/vlk-engineering):
+
+```sh
+npx skills add VLK-STUDIO/tooling --skill vlk-engineering
+```
+
+The skill is optional and distributes separately from the npm package.
 
 ## Configuration
 

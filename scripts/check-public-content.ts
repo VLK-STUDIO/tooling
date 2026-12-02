@@ -11,6 +11,7 @@ const publicHosts = new Set([
   "skills.sh",
   "registry.npmjs.org",
   "docs.npmjs.com",
+  "www.npmjs.com",
   "unpkg.com",
   "changesets.dev",
 ]);

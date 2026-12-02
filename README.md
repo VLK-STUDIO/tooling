@@ -1,6 +1,6 @@
 # VLK Studio tooling
 
-Reusable lint rules, formatting presets and engineering taste for your projects. Install the Oxc package for automated checks, the engineering skill for agent guidance, or both.
+Reusable lint rules, formatting presets and engineering taste for your projects. Install [@vlkoss/oxc from npm](https://www.npmjs.com/package/@vlkoss/oxc) for automated checks, [vlk-engineering from skills.sh](https://skills.sh/vlk-studio/tooling/vlk-engineering) for agent guidance, or both.
 
 ## Oxc rules and configuration
 
@@ -15,10 +15,16 @@ Reusable lint rules, formatting presets and engineering taste for your projects.
 
 The lint preset also requires braces, limits functions to one parameter and files to 700 physical lines, rejects explicit any, keeps imports first and reports unused suppressions. The formatter baseline uses two spaces and LF. Your project owns generated-file ignores and local overrides.
 
-The npm package is not published yet. After the first release, install it with its compatible Oxc tools:
+Install the published package with its compatible Oxc tools:
 
 ```sh
 pnpm add -D --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
+```
+
+With npm:
+
+```sh
+npm install --save-dev --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
 Create oxlint.config.ts in your project:
@@ -74,7 +80,7 @@ Add --agent codex, or another supported agent, to choose an installation target.
 npx skills add VLK-STUDIO/tooling --list
 ```
 
-While the repository is private, GitHub installation requires your existing Git/GitHub/SSH access. The skill includes its supporting references and adapts to your project's vocabulary and decisions. It does not require the Oxc package or a particular application framework.
+The skill installs from this public repository and includes its supporting references. It adapts to your project's vocabulary and decisions and does not require the Oxc package or a particular application framework.
 
 The authored rules, configurations and skills are licensed under [MIT](LICENSE). See [ownership and dependency notices](docs/provenance.md) for third-party terms.
 
