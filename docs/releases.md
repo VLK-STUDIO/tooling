@@ -36,7 +36,7 @@ The Changesets configuration uses public access, independent package versions, t
 
 Trusted publishers can only be attached to an existing npm package. If @vlkoss/oxc already exists and you have publishing permission, skip this bootstrap.
 
-Build, check and pack the prepared first version:
+Build, check and pack the prepared first version, then create a separate bootstrap prerelease in a temporary directory:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -45,11 +45,19 @@ pnpm check
 mkdir -p /tmp/vlk-release
 pnpm --filter @vlkoss/oxc pack --pack-destination /tmp/vlk-release
 node scripts/check-public-content.ts /tmp/vlk-release/vlkoss-oxc-0.1.0.tgz
-npm stage publish /tmp/vlk-release/vlkoss-oxc-0.1.0.tgz --access public --tag latest --ignore-scripts
+VLK_BOOTSTRAP_DIR=$(mktemp -d)
+tar -xzf /tmp/vlk-release/vlkoss-oxc-0.1.0.tgz -C "$VLK_BOOTSTRAP_DIR" --strip-components=1
+npm --prefix "$VLK_BOOTSTRAP_DIR" version 0.1.0-bootstrap.0 --no-git-tag-version --ignore-scripts
+npm pack "$VLK_BOOTSTRAP_DIR" --ignore-scripts --pack-destination /tmp/vlk-release
+rm -r -- "$VLK_BOOTSTRAP_DIR"
+node scripts/check-public-content.ts /tmp/vlk-release/vlkoss-oxc-0.1.0-bootstrap.0.tgz
+npm stage publish /tmp/vlk-release/vlkoss-oxc-0.1.0-bootstrap.0.tgz --access public --tag bootstrap --ignore-scripts
 npm stage list @vlkoss/oxc
 ```
 
-Staging a brand-new package creates a publicly visible placeholder package. The actual staged version and its tarball remain unavailable until approval. Save the bootstrap stage ID and leave it unapproved while configuring the trusted publisher.
+Staging a brand-new package creates a registry placeholder so a trusted publisher can be attached. The actual staged version and its tarball remain unavailable until approval. The temporary prerelease leaves the committed stable version unchanged and unreserved for CI. Save the bootstrap stage ID and keep it unapproved until CI's stable release has been published. Do not approve the bootstrap prerelease.
+
+Rejecting the only staged version before a package has any published versions can make the package and its trusted publisher unavailable. Keep the separate bootstrap stage through the first CI publication; clean it up afterwards.
 
 ### Configure stage-only trusted publishing
 
@@ -72,14 +80,7 @@ npm trust list @vlkoss/oxc
 
 Complete the requested 2FA in the browser. In package access settings, select Require two-factor authentication and disallow tokens. OIDC trusted publishing continues to work with that setting.
 
-If you bootstrapped a staged 0.1.0 tarball, reject that bootstrap stage before asking CI to stage the same version:
-
-```sh
-npm stage reject BOOTSTRAP_STAGE_ID
-npm trust list @vlkoss/oxc
-```
-
-Rejection requires 2FA. Verify that the trust configuration remains present. This clears the staged version reservation so the first real release can be built and attested by GitHub Actions. An existing staged or published version cannot simply be overwritten.
+Keep the bootstrap prerelease staged while CI stages and publishes the stable version. An existing staged or published version cannot simply be overwritten, which is why the bootstrap uses a different version.
 
 Create trust close to the first CI release: npm expires a new configuration if its first successful publish does not happen within two days. Recreate an expired configuration before retrying.
 
@@ -108,6 +109,15 @@ git push origin refs/tags/@vlkoss/oxc@0.1.0
 ```
 
 Use the actual release commit SHA, not whichever commit happens to be current afterwards. Create GitHub release notes only after npm confirms publication. Repeat npm trust setup per package when new publishable packages are added, and extend the artifact workflow for their actual release requirements.
+
+Once npm confirms the first stable version is published, reject the unapproved bootstrap prerelease and verify the trusted publisher remains configured:
+
+```sh
+npm stage reject BOOTSTRAP_STAGE_ID
+npm trust list @vlkoss/oxc
+```
+
+Rejection requires 2FA. Use the recorded bootstrap stage ID, not the stable release's ID.
 
 ## Skills and validation limits
 
