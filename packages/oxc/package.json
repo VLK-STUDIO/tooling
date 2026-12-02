@@ -16,7 +16,8 @@
     "dist",
     "README.md",
     "NOTICE.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "exports": {

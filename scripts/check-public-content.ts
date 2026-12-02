@@ -5,7 +5,15 @@ import { isAbsolute, relative, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const publicRepositories = new Set(["vlk-studio/tooling", "oxc-project/oxc-vscode"]);
-const publicHosts = new Set(["oxc.rs", "turborepo.dev", "skills.sh", "registry.npmjs.org"]);
+const publicHosts = new Set([
+  "oxc.rs",
+  "turborepo.dev",
+  "skills.sh",
+  "registry.npmjs.org",
+  "docs.npmjs.com",
+  "unpkg.com",
+  "changesets.dev",
+]);
 const publicPackages = new Set(["@vlkoss/oxc"]);
 const archive = process.argv[2];
 

@@ -10,15 +10,8 @@ const root = resolve(import.meta.dirname, "../../..");
 const temporary = mkdtempSync(join(tmpdir(), "vlk-distribution-"));
 
 try {
-  run({
-    command: "npm",
-    args: ["pack", "--ignore-scripts", "--pack-destination", temporary],
-    cwd: join(root, "packages/oxc"),
-  });
-  const archive = join(
-    temporary,
-    readdirSync(temporary).find((name) => name.endsWith(".tgz"))!,
-  );
+  const providedArchive = process.argv[2];
+  const archive = providedArchive ? resolve(providedArchive) : packFixtureArchive();
   run({
     command: process.execPath,
     args: [join(root, "scripts/check-public-content.ts"), archive],
@@ -45,6 +38,7 @@ try {
   assert.equal(manifest.name, "@vlkoss/oxc");
   assert.equal(manifest.license, "MIT");
   assert(files.includes("package/LICENSE"));
+  assert(files.includes("package/CHANGELOG.md"));
   assert.equal(
     run({ command: "tar", args: ["-xOf", archive, "package/LICENSE"], cwd: temporary }).stdout,
     readFileSync(join(root, "LICENSE"), "utf8"),
@@ -62,7 +56,7 @@ try {
   }
   assert(
     files.every((file) =>
-      /^package\/(?:package\.json|README\.md|NOTICE\.md|LICENSE|dist\/[\w/-]+\.(?:js|d\.ts))$/.test(
+      /^package\/(?:package\.json|README\.md|NOTICE\.md|CHANGELOG\.md|LICENSE|dist\/[\w/-]+\.(?:js|d\.ts))$/.test(
         file,
       ),
     ),
@@ -75,6 +69,17 @@ try {
   );
 } finally {
   rmSync(temporary, { recursive: true, force: true });
+}
+
+function packFixtureArchive() {
+  run({
+    command: "npm",
+    args: ["pack", "--ignore-scripts", "--pack-destination", temporary],
+    cwd: join(root, "packages/oxc"),
+  });
+  const filename = readdirSync(temporary).find((name) => name.endsWith(".tgz"));
+  assert(filename, "Packing did not produce an archive.");
+  return join(temporary, filename);
 }
 
 async function consumer({ manager, archive }: { manager: "npm" | "pnpm"; archive: string }) {

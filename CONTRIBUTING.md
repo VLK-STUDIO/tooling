@@ -17,6 +17,8 @@ The contributor toolchain is pinned:
 
 | Tool                            | Version         |
 | ------------------------------- | --------------- |
+| Changesets CLI                  | 3.1.0           |
+| npm release CLI                 | 12.2.2          |
 | Turborepo                       | 2.11.13         |
 | TypeScript                      | 7.0.2           |
 | Vitest / Vite                   | 5.1.2 / 8.4.0   |
@@ -37,7 +39,7 @@ pnpm check
 
 pnpm fix runs safe lint fixes before formatting. Formatting still runs after unresolved lint errors, and the combined command retains failure. Fix the root cause of diagnostics; keep exceptions exact, local where required and specifically explained.
 
-pnpm check orchestrates strict types, rule/CLI/LSP tests, lint, formatting, native package boundaries, public-content checks, tarball consumers and skills discovery/installation. It builds required exports first. The distribution checks install temporary consumers outside the repository and require registry access. CI runs the same checks without a publishing step.
+pnpm check orchestrates strict types, rule/CLI/LSP tests, lint, formatting, native package boundaries, public-content checks, tarball consumers and skills discovery/installation. It builds required exports first. The distribution checks install temporary consumers outside the repository and require registry access. The Check workflow runs the same checks. A separate manually triggered release workflow stages a checked tarball for npm approval.
 
 For focused feedback, use pnpm typecheck, pnpm test, pnpm test:distribution, pnpm test:skills or pnpm check:public-content. pnpm lint:agent and pnpm lint:json emit structured diagnostics. [Editor setup](docs/editor-setup.md) uses the same pinned binaries and configuration as the CLI.
 
@@ -64,6 +66,10 @@ pnpm exec skills add ./ --list
 
 pnpm test:skills also installs each selected skill into a temporary target and checks that its supporting resources travel intact.
 
+## Versioning
+
+For changes affecting npm consumers, run pnpm changeset and commit the release note with your code. Maintainers run pnpm version-packages to update versions/changelogs and refresh the lockfile, then review those changes before staging a release. Skill-only changes do not require an npm changeset. See the [release guide](docs/releases.md) for npm account setup, stage-only OIDC and approval.
+
 ## Rules, presets and dependencies
 
 Preserve the documented rule behavior and suppression policy. For behavioral changes, add reproducible RuleTester and real CLI cases; for configuration/distribution changes, exercise built exports in clean npm/pnpm consumers. Editor changes need actual language-server checks. Safe fixes must preserve meaningful comments, and failures must not be hidden through blanket exemptions or weakened assertions.
@@ -78,4 +84,4 @@ Use generic examples, public dependency links and relative repository references
 
 pnpm check:public-content reviews current repository files; tarball tests apply it to packed documentation and code as well. The check complements human review and does not remove material from earlier Git revisions or hosted caches. Review reachable history before changing repository visibility.
 
-Follow the [manual release guide](docs/releases.md) to verify license notices, confirm npm scope ownership, verify packed contents and prepare a release. The root manifest is private; only designated packages are publishable. Publication and visibility changes are separate authorized actions, and publishing automation is not enabled.
+Follow the [manual release guide](docs/releases.md) to verify license notices, confirm npm scope ownership, verify packed contents and prepare a release. The root manifest is private; only designated packages are publishable. Registry approval and visibility changes are separate authorized actions. The release workflow is manual and uses stage-only OIDC.

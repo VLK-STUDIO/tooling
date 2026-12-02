@@ -13,6 +13,7 @@
     "//#check:boundaries": { "cache": false },
     "//#check:public-content": { "cache": false },
     "//#test:distribution": { "dependsOn": ["@vlkoss/oxc#build"], "cache": false },
-    "//#test:skills": { "cache": false }
+    "//#test:skills": { "cache": false },
+    "//#test:versioning": { "cache": false }
   }
 }
