@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   rmSync,
   statSync,
   writeFileSync,
@@ -29,13 +31,18 @@ try {
     assert(discovered.includes(name));
     assert(statSync(join(skill, "LICENSE")).isFile());
     checkLinks({ directory: skill, skillRoot: skill });
-    run(["add", root, "--skill", name, "--agent", "codex", "--copy", "--yes"]);
+    run(["add", root, "--skill", name, "--agent", "claude-code", "codex", "--yes"]);
     const installed = join(temporary, ".agents/skills", name);
     compare({ source: skill, installed });
     checkLinks({ directory: installed, skillRoot: installed });
+    const claude = join(temporary, ".claude/skills", name);
+    assert(lstatSync(installed).isDirectory());
+    assert(lstatSync(claude).isSymbolicLink());
+    assert.equal(realpathSync(claude), realpathSync(installed));
+    checkLinks({ directory: claude, skillRoot: claude });
   }
   console.log(
-    "Skill frontmatter, licenses, isolated references, real CLI discovery and copied resources passed.",
+    "Skill frontmatter, licenses, isolated references, real CLI discovery, shared resources and Claude Code symlinks passed.",
   );
 } finally {
   rmSync(temporary, { recursive: true, force: true });

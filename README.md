@@ -75,13 +75,13 @@ The package supports Node >=26.13.0 <27 with Oxlint/@oxlint/plugins 1.95.0 and O
 | [vlk-engineering](skills/vlk-engineering/SKILL.md)     | Cohesive modules, public contracts, truthful outcomes, first-class agent interfaces, and excellent product delivery.                   |
 | [vlk-council](skills/vlk-council/SKILL.md)             | Same-model independent alternatives or parallel specialist evaluations, followed by critique, accountable synthesis, and verification. |
 
-Install the relevant skills from this repository, for example:
+Browse the [VLK collection on skills.sh](https://skills.sh/vlk-studio/tooling), then use its published CLI source identifier to install the relevant skills, for example:
 
 ```sh
-npx skills add VLK-STUDIO/tooling --skill vlk-project-start vlk-feedback vlk-engineering vlk-council --agent codex
+npx skills add VLK-STUDIO/tooling --skill vlk-project-start vlk-feedback vlk-engineering vlk-council
 ```
 
-Choose another supported agent with --agent. To inspect the available skills first:
+Select the team's supported agents and the recommended Symlink method in the CLI. Codex reads the shared .agents/skills location; Claude Code receives .claude/skills links to the same files. For unattended installation, use --yes with the project's recorded agent set: inside an agent, --yes alone can select only the running agent. To inspect the available skills first:
 
 ```sh
 npx skills add VLK-STUDIO/tooling --list
@@ -91,7 +91,9 @@ Each skill includes its supporting references and adapts to the adopting project
 
 The collection treats agents as first-class app users, covers public SEO/AEO/GEO and Schema.org JSON-LD, and encourages distinctive AI-native interaction design when products include AI. Passing checks is a baseline; agents review and refine actual output toward excellence for the agreed scope.
 
-The [supporting-skill catalog](skills/vlk-project-start/references/skill-catalog.md) selects publisher-maintained UI SDK, Emil Kowalski, and Matt Pocock skills by need, with ongoing discovery during development. These third-party collections are installed from their publishers.
+The [supporting-skill catalog](skills/vlk-project-start/references/skill-catalog.md) selects publisher-maintained UI SDK, Emil Kowalski, and Matt Pocock skills through skills.sh, with ongoing discovery and installation during development. Emil's entries include exploration, gestures, motion creation/review, performance diagnosis and scoped preference retention, with explicit names and a reproducible installation example using the registry's publisher identifier.
+
+Engineering's [product craft](skills/vlk-engineering/references/product-craft.md) selects relevant specialists and preserves accepted component behavior. Feedback's [product review](skills/vlk-feedback/references/product-review.md) verifies intended rendered states, complete affected flows and review-artifact closure. These references work within their individual skill distributions; third-party collections are installed from their publishers.
 
 The authored rules, configurations and skills are licensed under [MIT](LICENSE). See [ownership and dependency notices](docs/provenance.md) for third-party terms.
 

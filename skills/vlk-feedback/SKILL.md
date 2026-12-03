@@ -1,6 +1,6 @@
 ---
 name: vlk-feedback
-description: Build or improve a project's feedback system so coding agents can evaluate correctness, performance, product quality, and their own work. Use at project setup or when checks and observations leave important claims unverified.
+description: Build or improve a project's feedback system and verify product-quality claims. Use at project setup, when feedback misses defects, or when a delivered workflow needs state, interaction, and visual evidence.
 ---
 
 # Build useful feedback
@@ -15,6 +15,8 @@ For the important workflows, record the outcome to evaluate, its acceptance crit
 
 Read [evidence methods](references/evidence.md) to select appropriate signals. Stable invariants belong in executable checks. Contextual judgment needs explicit criteria and inspectable artifacts; many qualities need both.
 
+For UI delivery or product review, read [product review](references/product-review.md). It identifies the rendered states, selects relevant publisher-maintained craft passes, and closes the review's evidence and artifact lifecycle. Scope a feature to its complete affected workflow; broaden coverage for a milestone or explicit app review.
+
 Completion: important claims have useful evidence methods, and missing coverage is distinguished from checks that are already present but ineffective.
 
 ## Implement the baseline or improvement
@@ -25,7 +27,7 @@ For TypeScript, use VLK lint and formatting defaults. Departures require specifi
 
 Make routine checks runnable through discoverable CLI commands and CI. Provide relevant runtime observations: browser interactions, API/CLI exercises, controlled data, traces, or consumer fixtures. Keep outputs actionable, bounded, and suitable for the project's agent observations.
 
-For judgment, record the intended experience, relevant references, review questions, and artifacts that reveal quality. Use the project's existing documents and concise `AGENTS.md` pointers. Use installed design skills and `vlk-council` when independent evaluation or competing directions would materially improve the assessment.
+For judgment, record the intended experience, review criteria and inspectable evidence. Select the specialist skill that answers the actual question through skills.sh; inspect its listing and install a missing relevant skill using the published CLI command under the project's installation constraints. Use installed `vlk-council` when independent evaluation or competing directions would materially improve the assessment.
 
 Completion: the checks and observation methods run, expose relevant failures, and give an agent enough information to evaluate the targeted workflow.
 
@@ -35,7 +37,7 @@ Exercise meaningful successful and failing cases. For a bug, establish that the 
 
 Review the delivered result against the criteria and address identified weaknesses. Record exceptional trade-offs against actual constraints; the task's size is not a reason to lower output quality. Report commands, results, artifacts, and precisely what remains unverified.
 
-Preserve confirmed invariants and design decisions in the project's records. Keep inferred policy and proposed generalizations visibly unconfirmed. Strengthen a signal that missed a defect rather than accumulating duplicate guidance.
+Preserve confirmed invariants and design decisions in the project's records, with a source, reason and applicable scope. Keep inferred policy and proposed generalizations visibly unconfirmed. Repair an ineffective check or discovery pointer before adding another copy. Close owned temporary artifacts and their documentation links; retain the permanent fixtures and findings needed to reproduce the evidence.
 
 Read [tooling proposals](references/tooling-proposals.md) when a local improvement could belong in the shared VLK suite.
 

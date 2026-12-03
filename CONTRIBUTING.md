@@ -58,7 +58,7 @@ Keep npm tooling in packages/<responsibility> with explicit exports, dependency 
 
 Keep skills in skills/<name>/SKILL.md, outside npm packages. Each skill needs concise name/description frontmatter and self-contained relative references. Add a separate skill only for a distinct capability. .agents/skills is a consumer installation location and is ignored here.
 
-To inspect your local skill changes:
+Consumer skill discovery and installation start from skills.sh listings and their published CLI commands. To inspect unpublished local skill changes, use working-tree discovery:
 
 ```sh
 pnpm exec skills add ./ --list

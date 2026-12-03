@@ -6,7 +6,9 @@ VLK Studio maintains the authored rules, configuration presets, test harness and
 
 ## Skill sources
 
-The [skill catalog](../skills/vlk-project-start/references/skill-catalog.md) points to publisher-maintained UI SDK, Emil Kowalski, Matt Pocock, and Vercel guidance. Consumers inspect and install selected skills from those publishers under their terms; the catalog does not redistribute their instruction files. The stack references link to public primary documentation and require matching installed APIs before integration.
+The [skill catalog](../skills/vlk-project-start/references/skill-catalog.md) selects publisher-maintained UI SDK, Emil Kowalski, Matt Pocock and Vercel guidance through skills.sh. Consumers inspect each listing and install with its published CLI command, preserving the linked publisher's revision and terms; the catalog does not redistribute instruction files. The stack references link to public primary documentation and require matching installed APIs before integration.
+
+The engineering product-craft and feedback product-review references compose [AI for UI's public workflows](https://aiforui.dev/skills) with VLK's contracts, evidence and artifact-closure discipline. Their inspected [Emil Kowalski skill cohort](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf) is MIT, copyright 2026 Emil Kowalski; [the publisher's notice](https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/LICENSE) remains authoritative for that collection. VLK links the sources and provides original guidance and a generic readiness fixture, without distributing publisher instruction files or course materials.
 
 [vlk-council](../skills/vlk-council/SKILL.md) adapts the independent-candidate, critique, synthesis, and verification method of [Arena](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md) for same-model exploration and parallel specialist evaluation. The upstream [pstack license](https://github.com/cursor/plugins/blob/main/pstack/LICENSE) is MIT, copyright 2026 Lauren Tan. The [council license](../skills/vlk-council/LICENSE) retains that copyright and permission notice alongside VLK Studio's authorship. Cursor-specific runners and companion-skill files are not distributed.
 
@@ -18,6 +20,6 @@ The authored rules, configurations, test harness and engineering guidance are li
 
 ## Public contents
 
-Keep examples generic and links limited to this repository, public dependency documentation and reserved example domains. Use relative references within the repository and package exports in consumers. Do not include workstation paths, unpublished package dependencies, credentials, application policy or links to other private repositories.
+Keep examples generic. Link to relevant public documentation, skill publishers and other inspectable public sources; review source relevance and provenance with the change. Use relative references within the repository and package exports in consumers. Do not include workstation paths, unpublished package dependencies, credentials, application policy or links to other private repositories.
 
-Review committed contents as well as current files before a release. The public-content check covers current repository files and packed npm contents; it does not certify historical revisions or hosted caches.
+Review committed contents as well as current files before a release. The public-content check covers portability, local references and recognizable credentials in current repository files and packed npm contents. External URLs are parsed and checked for embedded credentials without a hostname or repository allowlist. Human review establishes whether a source is public and appropriate; the check does not certify historical revisions or hosted caches.

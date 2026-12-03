@@ -20,6 +20,8 @@ Choose the mode:
 
 Define the common goal, constraints, relevant source material, output, evaluation criteria, and evidence expected. Give each participant a specific responsibility. For alternatives, vary an actual design axis; for evaluation, choose concerns such as correctness, architecture, performance, human UX, agent usability, accessibility, public discovery, or coding-agent DX.
 
+Name each alternative's axis and tradeoff before building. For UI choices, compare working flows at their intended size and surrounding context; cosmetic variations of one interaction do not provide independent alternatives. Use the publisher-maintained `prototype` skill when its invocation conditions fit, while the council owns independent candidate reasoning and synthesis.
+
 Completion: each assignment has a useful independent question and all participants evaluate the same underlying task or revision.
 
 ## Work independently
@@ -39,6 +41,8 @@ Read every output against the common criteria. Use targeted cross-critique when 
 Agreement is a reason to inspect supporting evidence, not proof of excellence. Same-model runs can share blind spots. Resolve disagreements through concrete requirements, counterexamples, measurements, or focused experiments. Clarify genuinely ambiguous criteria. Distinct valid designs can remain useful alternatives.
 
 For exploration, select a maintainable, coherent base and integrate valuable ideas through a unified design. For specialist evaluation, reconcile findings and conflicts; complementary reviews do not compete for a winner. The lead owns the reasoning and final decision. Preserve choices that belong to the user and present their concrete alternatives.
+
+Evaluate the final combined interaction, including reversal and repeated use. Retain the selected rationale and useful fixtures; close owned prototype surfaces and their links when integration is complete.
 
 Completion: the chosen direction or improvement set satisfies the criteria, material disagreements are resolved or explained, and the rationale identifies the evidence that determined the choice.
 

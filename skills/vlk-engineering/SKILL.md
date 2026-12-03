@@ -34,6 +34,8 @@ Read [asynchronous state guidance](references/asynchronous-state.md) when review
 
 Treat agents as first-class app users. During meaningful feature design, assess human usage, agent usage, and coding-agent DX. Read [agent interfaces](references/agent-interfaces.md) for backend MCP decisions, browser WebMCP, shared behavior, and development interfaces. Assess MCP exposure when it improves agent discovery or use; preserve the shared authoritative domain path.
 
+Read [product craft](references/product-craft.md) for UI interaction design, visual refinement or recurring design feedback in any stack. It selects relevant publisher-maintained skills, separates exploration from implementation, and retains confirmed preferences at the right scope. Use installed `vlk-feedback` for product-review evidence and closure.
+
 Read [public discovery](references/public-discovery.md) for public-facing content, SEO, AEO/GEO, and Schema.org JSON-LD. Read [AI-native experiences](references/ai-native-experiences.md) when the product includes AI capabilities. Explore interaction models that make AI useful and distinctive, and evaluate the actual workflow.
 
 Use installed `vlk-council` autonomously when competing approaches, consequential uncertainty, or specialist evaluation benefits from independent perspectives. It owns the council workflow: alternative exploration or focused parallel evaluation, independent initial assessments, targeted critique, accountable synthesis, and verification. When unavailable, review the relevant perspectives directly and report the limit to independent evidence.

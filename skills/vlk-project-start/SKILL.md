@@ -24,7 +24,11 @@ Completion: the initial workflows, project profile, material constraints, and un
 
 Read [stack profiles](references/stack-profiles.md) for the relevant project type. Apply preferred defaults and document concrete reasons for departures. Read matching installed docs and types before composing integrations; select a compatible version cohort rather than copying this tooling repository's contributor pins.
 
-Read the [skill catalog](references/skill-catalog.md). Select applicable defaults and supporting skills, review their current sources and prerequisites, and install them for the chosen agent targets using the documented skills CLI. Prefer project-local installations and retain source/revision records. Install third-party skills from their publishers.
+Read the [skill catalog](references/skill-catalog.md). Discover and select supporting skills through skills.sh, inspect each selected listing and its linked publisher instructions, then install using the listing's CLI command under the project's installation constraints. Prefer project-local installations and retain source/revision records. The CLI fetches the publisher source shown by skills.sh; preserve its invocation policy and prerequisites.
+
+Record concise triggers for the selected capabilities, including supporting skills to install when later work needs them. A recommendation should name the next useful skill and why it fits. Keep stack selection, specialist installation and invocation as distinct choices; a skill's presence does not make every workflow applicable.
+
+Use shared canonical skill files and the CLI's recommended symlinks for the team's selected agents. Record that target set for unattended additions; use it with --yes rather than narrowing installation to the agent currently running.
 
 Completion: the selected stack and skills fit the workflows, their dependencies and invocation requirements are understood, and each departure is justified.
 

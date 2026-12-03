@@ -1,37 +1,71 @@
 # Select supporting skills
 
-Use a curated starting set and targeted discovery throughout development. Choose capabilities that change the agent's decisions or improve its evidence. Review a skill's current instructions, supporting resources, license, dependencies, invocation policy, and compatibility with the project's vocabulary and accepted choices. Install from the original publisher and record the selected revision.
+Use a curated starting set and targeted discovery throughout development. Always discover and select supporting skills through skills.sh and inspect the selected listing's installation command. Review its linked publisher instructions, supporting resources, license, dependencies, invocation policy and compatibility with accepted project choices. Install using the publisher identifier shown by skills.sh and record the selected revision. If a listing is unavailable, report the gap and continue with available skills and project checks.
 
 ## VLK collection
 
 Use `vlk-engineering` for implementation discipline, `vlk-feedback` to build or improve the evaluation system, and `vlk-council` for independent alternatives or specialist evaluation. This startup skill establishes their project context. Select only applicable workflows; each VLK skill carries its own supporting references.
 
-Inspect the public collection before selecting names:
+Inspect the [VLK collection on skills.sh](https://skills.sh/vlk-studio/tooling) before selecting names. Use its published CLI source identifier to inspect the collection:
 
 ```sh
 npx skills add VLK-STUDIO/tooling --list
 ```
 
-For example, install engineering and feedback for Codex:
+For example, install engineering and feedback for the project:
 
 ```sh
-npx skills add VLK-STUDIO/tooling --skill vlk-engineering vlk-feedback --agent codex
+npx skills add VLK-STUDIO/tooling --skill vlk-engineering vlk-feedback
 ```
 
-Use the project's supported skills CLI and chosen agent targets. Its source/revision and lock-file mechanisms should make installations reproducible. Verify that linked resources travel with the installation.
+Use the project's supported skills CLI and team-selected agent targets. Keep the default shared installation and recommended symlinks so each supported agent reads the same canonical files. Record the team's target set for later additions. For unattended installation, pass that set with --yes; inside a coding agent, --yes alone can select only the running agent. Its source/revision and lock-file mechanisms should make installations reproducible. Verify that linked resources travel with the installation.
 
 ## UI behavior and design craft
 
-| Publisher and skill                                                                                               | Select when                                                                                                                 |
-| ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [vercel-labs/ui: ui-sdk](https://skills.sh/vercel-labs/ui/ui-sdk)                                                 | Default for UI SDK projects: component behavior, custom primitives, human accessibility, agent bridge, WebMCP, and testing. |
-| [emilkowalski/skills: emil-design-eng](https://skills.sh/emilkowalski/skills/emil-design-eng)                     | UI projects need interaction polish and design-engineering discipline.                                                      |
-| [Emil's collection](https://skills.sh/emilkowalski/skills): animate, review-animations, animation-performance     | Creating motion, evaluating it, or resolving animation performance problems.                                                |
-| Emil's collection: break-ui, fix-layout-shift                                                                     | Realistic difficult content or layout stability needs focused feedback.                                                     |
-| Emil's collection: prototype, learn-taste                                                                         | Exploring distinct UI directions or preserving confirmed design corrections through their supported invocation workflow.    |
-| [vercel-labs/agent-skills](https://skills.sh/vercel-labs/agent-skills): React performance and web design guidance | The selected framework and review concern match the publisher's current skill names and instructions.                       |
+Use [vercel-labs/ui: ui-sdk](https://skills.sh/vercel-labs/ui/ui-sdk) for UI SDK projects: component behavior, custom primitives, human accessibility, agent bridge, WebMCP and testing. Read its installed version-matching guidance; a dependency-owned copy can supply the matching instructions. Use the selected framework's applicable React performance or web-design guidance from [vercel-labs/agent-skills](https://skills.sh/vercel-labs/agent-skills).
 
-Apply design craft through the project's UI SDK components and tokens. Preserve accessible behavior and agent actions while styling. Read the installed UI SDK skill and version-matching docs; its dependency-owned copy can provide matching guidance. Record the scope and reason for a confirmed design preference before generalizing it.
+Apply craft through the accepted component system and project tokens, preserving accessible behavior and agent actions. Library suggestions are conditional on an unmet capability; retain existing stack choices.
+
+## Emil Kowalski skills
+
+Select Emil's skills through [skills.sh](https://skills.sh/emilkowalski/skills). The linked publisher supplies the instructions; the [AI for UI index](https://aiforui.dev/skills) supplies live examples. The names below were inspected at [revision f2a50de0df80919bea4a498af1c7d2b38bce5ebf](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf). Use the matching source rather than assuming website summaries describe every prerequisite or invocation policy.
+
+| Skill                                                                                              | Select when                                                                         |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [ask-emil](https://skills.sh/emilkowalski/skills/ask-emil)                                         | The task needs one suitable specialist or a short workflow recommendation.          |
+| [animation-vocabulary](https://skills.sh/emilkowalski/skills/animation-vocabulary)                 | An observed motion needs a precise term before implementation or review.            |
+| [pick-ui-library](https://skills.sh/emilkowalski/skills/pick-ui-library)                           | A real unmet UI capability needs dependency assessment against the installed stack. |
+| [prototype](https://skills.sh/emilkowalski/skills/prototype)                                       | An unresolved interaction benefits from functioning alternatives and a user choice. |
+| [emil-design-eng](https://skills.sh/emilkowalski/skills/emil-design-eng)                           | Broad component refinement needs craft beyond a narrower specialist.                |
+| [animate](https://skills.sh/emilkowalski/skills/animate)                                           | Selected single-element motion needs implementation.                                |
+| [choreograph](https://skills.sh/emilkowalski/skills/choreograph)                                   | Multiple transitions need coherent order, overlap, direction or interruption.       |
+| [apple-design](https://skills.sh/emilkowalski/skills/apple-design)                                 | The intended experience calls for physical motion or Apple-style spatial behavior.  |
+| [gestures](https://skills.sh/emilkowalski/skills/gestures)                                         | Drag, swipe, release, snap or hold behavior needs direct-manipulation craft.        |
+| [mobile-native](https://skills.sh/emilkowalski/skills/mobile-native)                               | A web interface needs touch, viewport, keyboard, safe-area or scroll review.        |
+| [animation-performance](https://skills.sh/emilkowalski/skills/animation-performance)               | Frame delivery or a measured animation bottleneck needs diagnosis.                  |
+| [break-ui](https://skills.sh/emilkowalski/skills/break-ui)                                         | Realistic contract-backed content needs stress testing.                             |
+| [fix-layout-shift](https://skills.sh/emilkowalski/skills/fix-layout-shift)                         | Loading or subsequent updates unexpectedly move content or actions.                 |
+| [review-animations](https://skills.sh/emilkowalski/skills/review-animations)                       | In-scope motion needs a reasoned review verdict.                                    |
+| [find-animation-opportunities](https://skills.sh/emilkowalski/skills/find-animation-opportunities) | Useful motion additions need assessment before implementation.                      |
+| [improve-animations](https://skills.sh/emilkowalski/skills/improve-animations)                     | Existing motion needs an audit and concrete prioritized plans.                      |
+| [remove-animations](https://skills.sh/emilkowalski/skills/remove-animations)                       | Unnecessary motion needs subtraction while preserving final state and behavior.     |
+| [learn-taste](https://skills.sh/emilkowalski/skills/learn-taste)                                   | Recurring user-confirmed corrections need scoped preference records or pruning.     |
+| [animate-expo](https://skills.sh/emilkowalski/skills/animate-expo)                                 | An existing Expo/React Native application needs native motion or gesture guidance.  |
+| [ask-sonner](https://skills.sh/emilkowalski/skills/ask-sonner)                                     | A project using Sonner needs its setup, styling or outcome handling.                |
+| [write-swift](https://skills.sh/emilkowalski/skills/write-swift)                                   | A Swift project needs matching language, concurrency or API-design guidance.        |
+
+When relevant work needs an absent skill, inspect its skills.sh listing and use the published CLI command with the project's permitted version, scope and team targets. The CLI takes the publisher source shown by the registry, not the skills.sh HTML URL. For the inspected cohort and CLI 1.9.1, these examples use the registry's publisher identifier pinned to the reviewed commit and leave agent selection and the shared installation to the CLI:
+
+```sh
+pnpm dlx skills@1.9.1 add emilkowalski/skills@f2a50de0df80919bea4a498af1c7d2b38bce5ebf --list
+pnpm dlx skills@1.9.1 add emilkowalski/skills@f2a50de0df80919bea4a498af1c7d2b38bce5ebf --skill emil-design-eng break-ui
+```
+
+Replace the selected names with those the task needs and preserve the team's installation choices. Verify the lock's recorded commit/content hashes and required supporting resources. Some publisher entries refer to companion files: inspect those prerequisites and install applicable companions from the same source when required. Retain publisher license notices when redistributing installed resources; VLK does not vendor this collection.
+
+The inspected prototype, ask-emil, pick-ui-library, review-animations and learn-taste entries are explicit-only. Preserve each selected entry's actual invocation and mutation policy; installation or a VLK trigger does not override it. Apply VLK's own review criteria and report the gap if a specialist cannot run.
+
+Choose a path by the work: [new interfaces](https://aiforui.dev/build-something-new) explore then implement and review; [existing motion](https://aiforui.dev/existing-app) simplifies before assessing additions; [mobile work](https://aiforui.dev/build-for-mobile) builds on accepted primitives; [product polish](https://aiforui.dev/polish) stresses content, reviews stability and platform behavior, then reviews motion and final craft. Use installed vlk-engineering for implementation and product craft, vlk-feedback for review evidence and artifact closure, and vlk-council when independent reasoning adds useful evidence.
 
 ## Engineering methods
 

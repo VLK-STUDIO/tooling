@@ -16,6 +16,8 @@ Use repeatable checks for stable requirements and inspectable evidence for judgm
 
 Record expected behavior and useful failure signals before implementing a check. Choose project-specific budgets and datasets from representative workflows. A script should return a meaningful failing status, identify the affected capability, and preserve the original diagnostic.
 
+Bind runtime evidence to the fixture, state, environment and revision it actually evaluated. A visible shell is insufficient evidence of loaded content; assert the intended record, value or outcome before testing its geometry. Check loading, empty, failed and partially applied states as separately identified cases. For UI review, use [product review](product-review.md) for readiness, craft passes and artifact closure.
+
 ## Human and agent interfaces
 
 For backend MCP or other agent entry points, exercise discovery, valid and invalid requests, allowed and denied operations, observable state, and confirmed outcomes. Verify that the real interface reaches the shared domain path and current authorization. An agent-facing callback acknowledgement can differ from business completion.
@@ -47,3 +49,5 @@ Compare interaction directions through working workflows. Inspect progress, prev
 ## Feedback is complete when
 
 The agent can run the relevant method, recognize a material failure, inspect enough evidence to diagnose it, refine the result, and report the verified scope accurately. Run the applicable checks again after material changes. Expand verification when a new failure or unresolved claim requires it.
+
+Keep durable findings and regression fixtures discoverable. Give temporary outputs explicit ownership and retention decisions; retire links when their targets are removed. A retained artifact must remain accessible under the project's privacy and storage constraints.
