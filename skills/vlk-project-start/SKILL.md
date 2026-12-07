@@ -1,47 +1,71 @@
 ---
 name: vlk-project-start
-description: Guide a new project's setup by choosing its stack, agent skills, project guidance, and initial feedback system. Use when starting a project or establishing its development foundation.
+description: Establish a project's development foundation by selecting its profile, stack, agent skills, guidance and initial verification. Use for project startup or a guided foundation setup.
+license: |
+  MIT License
+
+  Copyright (c) 2026 VLK Studio
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
 ---
 
 # Start a VLK project
 
-Run a short guided setup. Resolve the choices that affect this project, then configure the agreed foundation. For a planning-only request, deliver the decisions and setup plan. Preserve an existing project's stack, vocabulary, and accepted decisions.
+Resolve the choices that affect this project, then configure the agreed foundation. A planning-only request produces decisions and a setup plan. Preserve an existing project's stack, vocabulary and accepted choices.
 
-## Establish the project
+## Establish intent
 
-Inspect the repository and existing guidance first. Ask a few focused questions about information that cannot be inferred:
+Inspect the repository and guidance before asking. Resolve only information that cannot be inferred and changes setup:
 
-- What is the product or capability, who uses it, and which workflows matter first? Include agents using the product and coding agents developing it.
-- Which project profile and constraints apply: web application, backend service, library, CLI, or another kind?
-- Is there public content that needs search and answer-engine discovery? Which AI capabilities belong in the product?
-- Which agents will work here, and which existing deployment, documentation, or contribution choices must be retained?
+- Product or capability, initial workflows and users, including product agents and coding agents.
+- Project profile and constraints: web application, service, library, CLI or another kind.
+- Public content requiring search/answer-engine discovery and useful AI capabilities.
+- Supported agents and existing deployment, documentation and contribution choices.
 
-Ask the next question only when its answer changes setup. Recommend a choice with its reason, record the answer, and continue with independent work while clarification is pending.
+Recommend each choice with its consequence. Continue independent work while clarification is pending; reuse answers already given.
 
-Completion: the initial workflows, project profile, material constraints, and unresolved choices are explicit.
+Completion: initial workflows, profile, material constraints and unresolved decisions are explicit.
 
 ## Select the foundation
 
-Read [stack profiles](references/stack-profiles.md) for the relevant project type. Apply preferred defaults and document concrete reasons for departures. Read matching installed docs and types before composing integrations; select a compatible version cohort rather than copying this tooling repository's contributor pins.
+Read [stack profiles](references/stack-profiles.md) for the selected project type. Apply preferred defaults with concrete reasons for departures. Consult matching installed docs/types and select a compatible cohort rather than copying contributor pins.
 
-Read the [skill catalog](references/skill-catalog.md). Discover and select supporting skills through skills.sh, inspect each selected listing and its linked publisher instructions, then install using the listing's CLI command under the project's installation constraints. Prefer project-local installations and retain source/revision records. The CLI fetches the publisher source shown by skills.sh; preserve its invocation policy and prerequisites.
+Read the [skill catalog](references/skill-catalog.md). Select capabilities from skills.sh listings and inspect their publisher instructions, prerequisites, invocation policy and installation command. Install under the project's constraints, prefer project-local scope and retain source/revision records.
 
-Record concise triggers for the selected capabilities, including supporting skills to install when later work needs them. A recommendation should name the next useful skill and why it fits. Keep stack selection, specialist installation and invocation as distinct choices; a skill's presence does not make every workflow applicable.
+Separate stack selection, skill installation and invocation. A skill's presence does not make every workflow applicable. Use shared canonical files and recommended symlinks for the team's supported agents; record those targets for unattended additions with --yes.
 
-Use shared canonical skill files and the CLI's recommended symlinks for the team's selected agents. Record that target set for unattended additions; use it with --yes rather than narrowing installation to the agent currently running.
+Completion: stack and skills fit the workflows, with understood prerequisites and justified departures.
 
-Completion: the selected stack and skills fit the workflows, their dependencies and invocation requirements are understood, and each departure is justified.
+## Build and verify the foundation
 
-## Configure and verify
+For initialization, establish a **walking skeleton**, the smallest runnable path through the necessary components that demonstrates an initial workflow. Use the project's package manager and real build/execution path. Keep dependencies owned by their modules; a library or CLI needs no application stack.
 
-Set up the agreed project with its package manager. Keep application dependencies owned by the modules that need them. Create a runnable foundation when initialization is requested, and verify it with the real build or execution path.
+Adopt VLK lint and formatting for TypeScript. Omitting, replacing or relaxing them needs a specific interoperability or project justification. Fix root causes and retain the smallest necessary exception.
 
-Adopt VLK lint and formatting presets for TypeScript. Omitting, replacing, or relaxing these defaults is exceptional and requires a specific project or interoperability reason. Fix root causes and retain the smallest necessary exception.
+Use installed vlk-verification for the initial checks and a usable runtime recipe. Keep CLI/CI checks callable and establish evidence of the initial workflow. Use vlk-engineering for implementation, vlk-council for meaningful independent evaluation, and vlk-feedback for concrete VLK adoption problems. If a companion is unavailable, use project criteria directly and report the limit.
 
-Use installed `vlk-feedback` to establish a working baseline now and extend it with features. Make checks callable from the CLI and CI, and give agents access to the runtime evidence needed for the initial workflows. Use installed `vlk-engineering` for implementation discipline and `vlk-council` when independent exploration or evaluation improves the decisions. If a companion is unavailable, report it and establish the baseline using the project's own criteria and tools.
+For Railway infrastructure, define agreed resources through supported IaC and inspect the plan before an authorized apply. Skill or stack setup does not authorize deployment or external contribution.
 
-Use the project's existing documentation structure for domain terms, accepted decisions, design principles, and feedback methods. Give `AGENTS.md` concise, conditional pointers to those records and installed skills. Record confirmed decisions distinctly from proposals. Create documents when they have concrete content to preserve.
+## Make guidance discoverable
 
-For Railway infrastructure, define the agreed resources through its supported IaC and inspect the plan before applying within the project's deployment authorization. Skill installation and stack selection do not grant external contribution or deployment permission.
+Use existing records for domain terms, accepted decisions, design principles and verification methods. Keep confirmed policy distinct from proposals; create documents only for concrete content.
 
-Completion: the agreed foundation runs, selected skills and references are available to the intended agents, guidance is discoverable, and the baseline checks execute with useful diagnostics. Report actual commands, results, and remaining setup needs.
+Apply **progressive disclosure**: keep immediate decisions in AGENTS.md and reach detailed methods through conditional pointers. Give each pointer **information scent**, wording that states the problem it answers and when to read it. For example, "When a save can race a newer edit, read the asynchronous-state guidance" is more useful than "Read engineering docs."
+
+Completion: the agreed foundation runs with meaningful evidence; future agents can find the owning decisions, applicable skills and verification methods.

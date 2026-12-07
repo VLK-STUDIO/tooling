@@ -47,16 +47,18 @@ Root TypeScript scripts are compiled separately: Node's native type stripping ex
 
 ## Repository layout
 
-| Location      | Responsibility                                                                                        |
-| ------------- | ----------------------------------------------------------------------------------------------------- |
-| packages/oxc  | Publishable plugin, lint/formatter presets, declarations and package-owned tests                      |
-| skills/<name> | Canonical project-start, feedback, engineering, and council skill entrypoints with focused references |
-| scripts       | Repository public-content and skill-distribution checks                                               |
-| docs          | Editor setup, ownership, validation and manual release guidance                                       |
+| Location      | Responsibility                                                                                                              |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| packages/oxc  | Publishable plugin, lint/formatter presets, declarations and package-owned tests                                            |
+| skills/<name> | Canonical project-start, verification, tooling feedback, engineering, and council skill entrypoints with focused references |
+| scripts       | Repository public-content and skill-distribution checks                                                                     |
+| docs          | Editor setup, ownership, validation and manual release guidance                                                             |
 
 Keep npm tooling in packages/<responsibility> with explicit exports, dependency ownership, built JavaScript/declarations, a files allowlist and relevant tasks. Add packages only for concrete reusable capabilities. Agree on actual runtime/authority boundaries before adding Turbo tags or denial lists.
 
 Keep skills in skills/<name>/SKILL.md, outside npm packages. Each skill needs concise name/description frontmatter and self-contained relative references. Add a separate skill only for a distinct capability. .agents/skills is a consumer installation location and is ignored here.
+
+Write guidance around the triggering problem, concrete action, completion evidence and authority boundary. Use established terms with their operational meaning; disclose substantial conditional methods through precise references. Remove duplicated instructions only after preserving their useful constraint and confirming where enforcement reaches consumers. Behavioral validation should exercise realistic decisions and artifacts rather than match wording.
 
 Consumer skill discovery and installation start from skills.sh listings and their published CLI commands. To inspect unpublished local skill changes, use working-tree discovery:
 
@@ -64,7 +66,7 @@ Consumer skill discovery and installation start from skills.sh listings and thei
 pnpm exec skills add ./ --list
 ```
 
-pnpm test:skills also installs each selected skill into a temporary target and checks that its supporting resources and license travel intact. References must resolve within each individual skill distribution, even when no companion skill is installed. Refer to companion skills by discoverable name and invocation conditions rather than sibling filesystem paths.
+pnpm test:skills also installs each selected skill into a temporary target and checks that its supporting resources and inline license metadata travel intact. Keep notices in the SKILL.md license field; separate per-skill LICENSE files are unnecessary. References must resolve within each individual skill distribution, even when no companion skill is installed. Refer to companion skills by discoverable name and invocation conditions rather than sibling filesystem paths.
 
 ## Versioning
 

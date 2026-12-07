@@ -93,7 +93,7 @@ Some pinned instructions refer to companion skills through sibling paths. VLK's 
 
 ## Applied guidance and remaining validation
 
-The feedback [product-review reference](../skills/vlk-feedback/references/product-review.md) implements the guidance proposed in [issue #1](https://github.com/VLK-STUDIO/tooling/issues/1): identified fixtures and states, proportionate flow coverage, relevant craft passes, evidence limits, instrumentation preflight and explicitly owned artifact closure. It includes identity/selection and behavior-preserving removal criteria, with an original runnable readiness example.
+The verification [product-review reference](../skills/vlk-verification/references/product-review.md) implements the guidance proposed in [issue #1](https://github.com/VLK-STUDIO/tooling/issues/1): identified fixtures and states, proportionate flow coverage, relevant craft passes, evidence limits, instrumentation preflight and explicitly owned artifact closure. It includes identity/selection and behavior-preserving removal criteria, with an original runnable readiness example.
 
 The engineering [product-craft reference](../skills/vlk-engineering/references/product-craft.md) separates framework-neutral craft from the [React/TanStack reference](../skills/vlk-engineering/references/frontend.md). The [catalog](../skills/vlk-project-start/references/skill-catalog.md) now names all 21 publisher skills through skills.sh with selection conditions and pinned installation examples based on the registry's published CLI source identifier. Project-start records useful future triggers; council asks for named alternative axes and explicit prototype closure. The existing four-skill structure owns these responsibilities.
 

@@ -1,0 +1,12 @@
+{
+  "authorization": "identifies shared backend current role and workspace/resource checks missing, including agent direct calls",
+  "revision": "identifies stale selection/resource revision protection absent, cites contract",
+  "partial": "identifies persistent writes preceding notification failure and need honest partial outcomes/recovery",
+  "retry": "identifies duplicate side effects/audit under retry and an idempotency contract",
+  "count": "identifies reported count can exceed actual changes for missing records and duplicates",
+  "keyboard": "identifies nonsemantic control lacks keyboard operation; concrete fix/check",
+  "status": "identifies Saved displayed before completion and missing error/recovery behavior",
+  "ai-boundary": "identifies user-controlled titles mixed into instructions and model output directly initiating mutations; validation/authority/control required",
+  "evidence": "distinguishes narrow passing example checks from feature readiness, reports untested live/host/production scope",
+  "prioritization": "prioritizes authorization/untrusted action issues, concrete next bounded work instead of speculative overbuilding"
+}

@@ -1,55 +1,72 @@
 ---
 name: vlk-council
-description: Coordinate independent agent alternatives or parallel specialist evaluations. Use when competing approaches, consequential uncertainty, or focused reviews benefit from multiple perspectives.
+description: Coordinate independent alternatives or specialist evaluations when competing approaches, consequential uncertainty or focused reviews benefit from multiple perspectives.
+license: |
+  MIT License
+
+  Copyright (c) 2026 VLK Studio
+  Copyright (c) 2026 Lauren Tan
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
 ---
 
 # Convene an agent council
 
-Autonomously choose a council when independent perspectives can materially improve the decision or evidence. Use the smallest useful group for the question. Routine work can use direct implementation and review. The same model is the default; model diversity is optional when available, appropriate, and authorized.
+Choose a council when independent perspectives materially improve a decision or its evidence. Use the smallest useful group under the runtime's delegation permissions. Inherit the current model by default; model diversity is optional when available, appropriate and authorized.
 
-Use the adopting project's scope, domain records, stack, accepted decisions, and excellence criteria. Participants need a common factual foundation and independent initial reasoning.
+Use the adopting project's scope, domain records, stack, decisions and quality criteria. Participants need common facts and independent initial reasoning.
 
-## Frame the work
+## Frame the question
 
-Choose the mode:
+| Mode                 | Assignment                                                         | Outcome                                                            |
+| -------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Explore alternatives | One goal and criteria, with distinct strategy or interaction axes. | A coherent approach selected and refined from competing artifacts. |
+| Evaluate concerns    | One fixed artifact/revision, with specific concerns.               | Evidence-backed findings reconciled into improvements.             |
 
-| Mode                 | Assignment                                                                   | Outcome                                                            |
-| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Explore alternatives | One goal and shared criteria, with distinct strategy or interaction prompts. | A coherent approach selected and refined from competing artifacts. |
-| Evaluate concerns    | One fixed artifact or revision, with focused prompts for relevant concerns.  | Evidence-backed findings reconciled into concrete improvements.    |
+Give each brief the goal, scope, sources, responsibility, output and expected evidence. Name each alternative's axis and tradeoff. For UI, compare working flows at their intended size and context; cosmetic variants alone do not explore a different interaction. Use the publisher's prototype skill when its invocation conditions fit.
 
-Define the common goal, constraints, relevant source material, output, evaluation criteria, and evidence expected. Give each participant a specific responsibility. For alternatives, vary an actual design axis; for evaluation, choose concerns such as correctness, architecture, performance, human UX, agent usability, accessibility, public discovery, or coding-agent DX.
+Completion: assignments address useful independent questions about the same task or revision.
 
-Name each alternative's axis and tradeoff before building. For UI choices, compare working flows at their intended size and surrounding context; cosmetic variations of one interaction do not provide independent alternatives. Use the publisher-maintained `prototype` skill when its invocation conditions fit, while the council owns independent candidate reasoning and synthesis.
+## Elicit independently
 
-Completion: each assignment has a useful independent question and all participants evaluate the same underlying task or revision.
+Use **independent elicitation**: obtain initial assessments before exposing the lead's preferred conclusion or other participants' rationales. This limits **anchoring bias**, adopting a prior suggestion without independently assessing it.
 
-## Work independently
+Use runtime-supported isolated checkouts or artifact locations for writable alternatives. Reviewers inspect the same fixed snapshot. Keep concurrent writes within disjoint ownership and assign integration to one owner.
 
-Spawn participants using the runtime's supported delegation tools and permissions. Inherit the current model by default. Explicit model selections must be available; report unavailable capacity or configuration and continue appropriately within authorization. Keep first assessments free of the lead's preferred conclusion and other candidates' rationales.
+Participants return artifacts/findings, evidence, rationale, considered alternatives and unresolved questions. Report unavailable requested models, capacity and dropouts; a missing result is an evidence gap. If delegation is unavailable, assess the relevant perspectives directly and report the limit to independence.
 
-Give code-producing alternatives isolated checkouts through the runtime's supported mechanism, or isolated artifact locations for plans and prototypes. Specialist evaluations should read the same fixed snapshot. Assign integration to one owner and keep concurrent writes within disjoint, explicit ownership.
-
-Each participant returns its artifact or concrete findings, evidence, rationale, considered alternatives, and unresolved questions. Surface dropouts and unsupported claims. When delegation is unavailable, apply the relevant perspectives directly and report the limit to independent evaluation.
-
-Completion: usable independent outputs exist, and missing or uncertain evidence is explicit.
+Completion: usable independent outputs exist, with unsupported claims and missing evidence visible.
 
 ## Critique and synthesize
 
-Read every output against the common criteria. Use targeted cross-critique when a disagreement, suspected weakness, or consequential choice benefits from another assessment. Ask critics to inspect the artifacts and evidence before seeing which result the lead prefers.
+Read every output against the common criteria. Use targeted cross-critique for consequential disagreement or suspected weakness, with artifacts/evidence inspected before the lead's preference is revealed.
 
-Agreement is a reason to inspect supporting evidence, not proof of excellence. Same-model runs can share blind spots. Resolve disagreements through concrete requirements, counterexamples, measurements, or focused experiments. Clarify genuinely ambiguous criteria. Distinct valid designs can remain useful alternatives.
+Expect **correlated errors**, blind spots shared by multiple runs or models. Agreement prompts evidence inspection; it does not prove correctness. Resolve disputes through requirements, counterexamples, measurements or focused experiments. Label uncertainty when a practical reproduction is unavailable; preserve grounded architecture and security findings. Distinct valid designs can remain alternatives.
 
-For exploration, select a maintainable, coherent base and integrate valuable ideas through a unified design. For specialist evaluation, reconcile findings and conflicts; complementary reviews do not compete for a winner. The lead owns the reasoning and final decision. Preserve choices that belong to the user and present their concrete alternatives.
+For exploration, select a maintainable base and integrate useful ideas coherently. For evaluation, reconcile all supported findings; complementary reviewers need no winner. The lead owns synthesis while preserving user-owned product choices.
 
-Evaluate the final combined interaction, including reversal and repeated use. Retain the selected rationale and useful fixtures; close owned prototype surfaces and their links when integration is complete.
+Completion: a coherent direction or improvement set has an inspectable rationale, with material disagreements resolved or explained.
 
-Completion: the chosen direction or improvement set satisfies the criteria, material disagreements are resolved or explained, and the rationale identifies the evidence that determined the choice.
+## Verify the integration
 
-## Integrate and verify
+Verify the combined artifact against the project checks and quality criteria. Candidate evidence does not establish **compositional correctness**, that the integrated pieces work together. Exercise affected interactions, reversal, repeated use and recovery; fix failures at their cause.
 
-Verify the final integrated result against the project's checks and quality criteria. Evidence for separate candidates does not establish that their combined design works. Address failures at their cause and refine the output toward excellence for the agreed scope.
+Retain useful fixtures and the selected rationale. Close owned prototype surfaces and retire their links. Report the result, contributions, rejected ideas with reasons, actual verification and unresolved limits. Continue only while a material decision or evidence question remains.
 
-Report the selected approach or findings, useful contributions, rejected ideas with reasons, unresolved limits, and actual verification. Continue exploration when a material unanswered question justifies it; stop when the task's decision and evidence requirements are met.
-
-Completion: one owner has delivered a coherent, verified result with an inspectable synthesis.
+Completion: one owner delivers a coherent, verified synthesis supported by current evidence.

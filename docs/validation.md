@@ -30,6 +30,12 @@ Parallel checks consume already-built output. Distribution tests use npm pack --
 
 ## Skill collection
 
+The collection now separates project evidence in [vlk-verification](../skills/vlk-verification/SKILL.md) from upstream reports in [vlk-feedback](../skills/vlk-feedback/SKILL.md). Historical results below refer to the verification workflow under its former vlk-feedback name and the four-skill collection at the time of those checks.
+
+On 7 December 2026, pnpm fix and pnpm check passed locally after this split. The real skills CLI discovered and independently installed all five skills with matching resources, licenses and self-contained references. The skill-creator validator accepted both revised entrypoints. The full check also passed root script compilation, 66 rule/CLI/LSP tests, npm/pnpm tarball consumers, public-content checks and the versioning fixture. Package build and package typecheck reused Turbo cache results.
+
+The unstaged move exposed two repository scripts attempting to read deleted indexed files. Their file selection now excludes Git-reported deletions while retaining current tracked and untracked files. Public-content and versioning checks passed with the move still unstaged; relative-link validation remains strict. These checks establish packaging and repository behavior, not the new skill's diagnosis quality, host session-history access or external issue submission. No independent agent forward test or real extension-host save was run for this split.
+
 The project-start, feedback, engineering, and council skill changes were checked locally on 3 December 2026 with the contributor cohort above. The real skills CLI discovers all four and installs each selected skill into a temporary target, comparing its resources and license with the source. References are checked within each source and installed skill; a regression fixture rejects a reference into an existing companion folder. The skill-creator validator also accepts each skill's frontmatter.
 
 The public-content check parses external URLs and rejects embedded credentials without restricting hostnames or repositories. Source relevance, public availability and provenance remain review responsibilities. The council's MIT notice retains upstream authorship. Application dependencies and third-party skill collections remain outside the npm distribution.
@@ -51,6 +57,22 @@ The framework-neutral product-craft reference, supporting-skill catalog and revi
 An independent forward test applied a snapshot of vlk-feedback to a server-free, delayed two-member fixture. It asserted the loaded marker and both exact record/action names before measurements. At 320, 360 and 390px, loaded content reached 538px and the first Edit action was off-screen; the loading shell fit. The final probe completed five cases and returned exit code 1 for those deliberately exposed quality failures. Keyboard and per-record selection worked after scrolling, while scrolling hid the first record's identifying prefix. A mobile-emulation preflight also demonstrated that a synthetic off-screen tap can succeed; the review guidance now checks visible viewport and container geometry separately from automation success.
 
 The forward test retained its local fixture, fixed skill snapshot, probe, diagnostics and screenshots for inspection, with an explicit artifact inventory and checked links. Its no-network/no-install boundary left publisher passes unavailable, and review-only scope left the fixture unchanged. This is evidence for one local skill use, not general agent reliability, physical-device behavior or a complete edit/save flow. All four VLK entrypoints also passed the skill-creator frontmatter validator.
+
+## Precise guidance and focused methods
+
+On 7 December 2026, all five entrypoints were revised with shorter wording, operational definitions and specific reference triggers. Engineering gained problem framing, premise testing and change-impact analysis. Verification gained measurement validity, runnable project recipes and verification maintenance; guidance trials now distinguish visible exploration from controlled comparisons. Existing exception, security-boundary and product-review references were compared with the pre-revision working-tree snapshot and retained intact.
+
+pnpm fix and pnpm check passed locally, including root script compilation, 66 rule/CLI/LSP tests, npm/pnpm tarball consumers, public-content checks, versioning and isolated installation of all five skills. Package build and package typecheck reused Turbo cache results. All five entrypoints passed the skill-creator validator. Engineering and verification license metadata retain the upstream notice for the adapted methods, which also identify their public sources.
+
+A fresh same-model agent applied a fixed snapshot of revised engineering and verification to the original [workspace archive fixture](evaluations/workspace-archive/README.md). Its organic task requested a readiness review; it received the product contract and source but no earlier findings or rubric. The reviewer rejected readiness and produced executable probes, result records and a review. The coordinating agent inspected and reran the probes: 15 controlled observations reproduced, including useful allowed behavior, absent-actor denial, missing current/workspace authority, duplicate effects after a simulated lost acknowledgement, misleading completion, and restart loss. All 29 supplied input/skill file hashes remained unchanged.
+
+The review correctly distinguished the four executing example assertions from the inaccurate three-check console summary. Those checks were narrow rather than vacuous. It also kept proposed stale-selection and bulk semantics distinct from agreed policy, and controlled model responses distinct from live prompt-injection susceptibility. Its activity record reports relevant reference reads; this session did not independently audit a host raw transcript for access or contamination.
+
+This was one independent forward use, not a controlled old-versus-new comparison or a statistical effectiveness result. The probes exercise local functions, controlled callbacks and separate Node processes; they do not establish actual browser/keyboard behavior, live providers, production storage, deployment or extension-host saves. Project-start, council and feedback were structurally validated but not independently exercised in this run. The new measurement and project-recipe methods remain untested on a live adopting project. No quantitative efficiency improvement is claimed.
+
+## Skill license packaging
+
+Per-skill LICENSE files were removed in favor of the supported SKILL.md license metadata field. Each entry retains the full MIT terms, VLK copyright and applicable upstream copyright. Distribution checks now validate these notices and compare the installed entrypoint with its source. Earlier references to copied license files above describe the packaging used at the time of those checks. This packaging change does not alter the instructional body.
 
 ## Limits
 

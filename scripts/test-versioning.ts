@@ -9,13 +9,18 @@ const fixture = mkdtempSync(join(tmpdir(), "vlk-versioning-"));
 const original = readVersion(root);
 
 try {
+  const deleted = new Set(
+    run({ command: "git", args: ["ls-files", "--deleted", "-z"], cwd: root }).stdout.split("\0"),
+  );
   const paths = run({
     command: "git",
     args: ["ls-files", "--cached", "--others", "--exclude-standard", "-z"],
     cwd: root,
   })
     .stdout.split("\0")
-    .filter(Boolean);
+    .filter((path) => {
+      return Boolean(path) && !deleted.has(path);
+    });
   for (const path of new Set(paths)) {
     if (/^\.changeset\/[^/]+\.md$/.test(path) && path !== ".changeset/README.md") {
       continue;

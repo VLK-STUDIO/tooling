@@ -29,7 +29,7 @@ try {
     assert(entry.startsWith("---\nname: " + name + "\ndescription: "));
     assert(/^[a-z0-9-]{1,64}$/.test(name));
     assert(discovered.includes(name));
-    assert(statSync(join(skill, "LICENSE")).isFile());
+    checkLicense({ name, entry });
     checkLinks({ directory: skill, skillRoot: skill });
     run(["add", root, "--skill", name, "--agent", "claude-code", "codex", "--yes"]);
     const installed = join(temporary, ".agents/skills", name);
@@ -42,10 +42,23 @@ try {
     checkLinks({ directory: claude, skillRoot: claude });
   }
   console.log(
-    "Skill frontmatter, licenses, isolated references, real CLI discovery, shared resources and Claude Code symlinks passed.",
+    "Skill frontmatter, inline license notices, isolated references, real CLI discovery, shared resources and Claude Code symlinks passed.",
   );
 } finally {
   rmSync(temporary, { recursive: true, force: true });
+}
+
+function checkLicense({ name, entry }: { name: string; entry: string }) {
+  const block = entry.match(/^license: \|\n((?: {2}.*\n|\n)+)/m)?.[1];
+  assert(block, "Missing inline license notice: " + name);
+  const notice = block.replace(/^ {2}/gm, "").trim();
+  assert(notice.includes("Copyright (c) 2026 VLK Studio"));
+  if (["vlk-council", "vlk-engineering", "vlk-verification"].includes(name)) {
+    assert(notice.includes("Copyright (c) 2026 Lauren Tan"));
+  }
+  const terms = readFileSync(join(root, "LICENSE"), "utf8").trim();
+  const normalized = notice.replace(/^Copyright.*\n/gm, "");
+  assert.equal(normalized, terms.replace(/^Copyright.*\n/gm, ""));
 }
 
 function rejectCompanionReferences() {

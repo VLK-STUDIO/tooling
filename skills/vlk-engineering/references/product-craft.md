@@ -45,7 +45,7 @@ Removing motion also changes behavior: inspect hidden initial states, focus timi
 
 Preserve supported primitive contracts while styling: props, refs, state changes, accessible names, focus, dismissal, scrolling and agent actions. Library recommendations should solve an unmet capability; retain the accepted component and application stack.
 
-Use installed vlk-feedback for state, interaction and visual evidence. Test real container widths and readable exact values, not just a full-page shell. Review frame behavior under representative concurrent work; a transform declaration alone does not prove frame delivery or compositor execution. Distinguish browser emulation from physical-device observations.
+Use installed vlk-verification for state, interaction and visual evidence. Test real container widths and readable exact values, not just a full-page shell. Review frame behavior under representative concurrent work; a transform declaration alone does not prove frame delivery or compositor execution. Distinguish browser emulation from physical-device observations.
 
 Completion: the implemented flow preserves its contracts through ordinary use, repeated input, interruption and recovery, with evidence for the claimed scope.
 

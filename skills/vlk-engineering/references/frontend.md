@@ -12,4 +12,4 @@ For new VLK web applications, prefer UI SDK behavior with Tailwind styling and s
 
 Treat UI SDK agent behavior and WebMCP as part of the interface contract. Route state and validation through supported change callbacks so human and agent changes reach the same domain operation. Read [agent interfaces](agent-interfaces.md) for the browser bridge and verification responsibilities.
 
-For interaction design, motion, visual refinement or recurring design corrections, read [product craft](product-craft.md). Apply its selected specialist skills through the component contracts above. Use installed `vlk-feedback` when the delivered workflow needs state, interaction or visual evidence.
+For interaction design, motion, visual refinement or recurring design corrections, read [product craft](product-craft.md). Apply its selected specialist skills through the component contracts above. Use installed `vlk-verification` when the delivered workflow needs state, interaction or visual evidence.

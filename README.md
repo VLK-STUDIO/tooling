@@ -71,14 +71,15 @@ The package supports Node >=26.13.0 <27 with Oxlint/@oxlint/plugins 1.95.0 and O
 | Skill                                                  | Responsibility                                                                                                                         |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | [vlk-project-start](skills/vlk-project-start/SKILL.md) | A short guided setup selecting the project profile, stack, supporting skills, guidance, and initial feedback.                          |
-| [vlk-feedback](skills/vlk-feedback/SKILL.md)           | Working checks and observations that let agents evaluate correctness, performance, design, architecture, and their own output.         |
+| [vlk-verification](skills/vlk-verification/SKILL.md)   | Working checks and observations that let agents evaluate correctness, performance, design, architecture, and their own output.         |
+| [vlk-feedback](skills/vlk-feedback/SKILL.md)           | Actionable VLK tooling defect reports and improvement proposals from development incidents or requested session retrospectives.        |
 | [vlk-engineering](skills/vlk-engineering/SKILL.md)     | Cohesive modules, public contracts, truthful outcomes, first-class agent interfaces, and excellent product delivery.                   |
 | [vlk-council](skills/vlk-council/SKILL.md)             | Same-model independent alternatives or parallel specialist evaluations, followed by critique, accountable synthesis, and verification. |
 
 Browse the [VLK collection on skills.sh](https://skills.sh/vlk-studio/tooling), then use its published CLI source identifier to install the relevant skills, for example:
 
 ```sh
-npx skills add VLK-STUDIO/tooling --skill vlk-project-start vlk-feedback vlk-engineering vlk-council
+npx skills add VLK-STUDIO/tooling --skill vlk-project-start vlk-verification vlk-feedback vlk-engineering vlk-council
 ```
 
 Select the team's supported agents and the recommended Symlink method in the CLI. Codex reads the shared .agents/skills location; Claude Code receives .claude/skills links to the same files. For unattended installation, use --yes with the project's recorded agent set: inside an agent, --yes alone can select only the running agent. To inspect the available skills first:
@@ -93,7 +94,23 @@ The collection treats agents as first-class app users, covers public SEO/AEO/GEO
 
 The [supporting-skill catalog](skills/vlk-project-start/references/skill-catalog.md) selects publisher-maintained UI SDK, Emil Kowalski, and Matt Pocock skills through skills.sh, with ongoing discovery and installation during development. Emil's entries include exploration, gestures, motion creation/review, performance diagnosis and scoped preference retention, with explicit names and a reproducible installation example using the registry's publisher identifier.
 
-Engineering's [product craft](skills/vlk-engineering/references/product-craft.md) selects relevant specialists and preserves accepted component behavior. Feedback's [product review](skills/vlk-feedback/references/product-review.md) verifies intended rendered states, complete affected flows and review-artifact closure. These references work within their individual skill distributions; third-party collections are installed from their publishers.
+Engineering's [product craft](skills/vlk-engineering/references/product-craft.md) selects relevant specialists and preserves accepted component behavior. Verification's [product review](skills/vlk-verification/references/product-review.md) verifies intended rendered states, complete affected flows and review-artifact closure. These references work within their individual skill distributions; third-party collections are installed from their publishers.
+
+Project verification previously lived in vlk-feedback and now lives in vlk-verification. Existing consumers should install vlk-verification and update project guidance that invokes vlk-feedback for checks or product review. Reinstall vlk-feedback to receive its tooling-reporting workflow.
+
+Agents can use vlk-feedback when VLK causes a development problem or could prevent an observed failure. For a retrospective, ask: "Use vlk-feedback to review my latest development sessions and identify fixes or improvements for VLK tooling." It reports the history it could access, searches existing issues and prepares sanitized reports. Issue submission follows the user's request or existing contribution authorization; review-only requests produce drafts.
+
+The five skills select focused methods from the observed problem:
+
+| Request                                                                             | Skill and method                                                                                      |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| "Clarify which problem this request describes before implementing it."              | vlk-engineering: [problem framing](skills/vlk-engineering/references/problem-framing.md).             |
+| "These fixes keep failing; test the assumption they share."                         | vlk-engineering: [development process](skills/vlk-engineering/references/development-process.md).     |
+| "What could this contract change break outside its callers?"                        | vlk-engineering: [change impact](skills/vlk-engineering/references/change-impact.md).                 |
+| "Check whether this measured speedup represents correct completed work."            | vlk-verification: [measurement validity](skills/vlk-verification/references/measurement-validity.md). |
+| "Make our verification recipe runnable and check whether it still matches the app." | vlk-verification: [project verification](skills/vlk-verification/references/project-verification.md). |
+
+Each method defines its useful terms where they affect a decision. Detailed references load when their triggers apply; project-specific commands and fixtures remain in the adopting project's records.
 
 The authored rules, configurations and skills are licensed under [MIT](LICENSE). See [ownership and dependency notices](docs/provenance.md) for third-party terms.
 

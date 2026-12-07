@@ -22,10 +22,13 @@ if (archive) {
 }
 
 if (!archive) {
+  const deleted = new Set(command(["git", "ls-files", "--deleted", "-z"]).split("\0"));
   const paths = new Set(
     command(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"])
       .split("\0")
-      .filter(Boolean),
+      .filter((path) => {
+        return Boolean(path) && !deleted.has(path);
+      }),
   );
   for (const path of paths) {
     checkPath(path);

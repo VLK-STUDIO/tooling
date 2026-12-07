@@ -4,7 +4,7 @@ Use a curated starting set and targeted discovery throughout development. Always
 
 ## VLK collection
 
-Use `vlk-engineering` for implementation discipline, `vlk-feedback` to build or improve the evaluation system, and `vlk-council` for independent alternatives or specialist evaluation. This startup skill establishes their project context. Select only applicable workflows; each VLK skill carries its own supporting references.
+Use `vlk-engineering` for implementation discipline, `vlk-verification` to build or improve the evaluation system, and `vlk-council` for independent alternatives or specialist evaluation. Use `vlk-feedback` to report VLK tooling problems or shared improvement opportunities, including explicitly requested session retrospectives. This startup skill establishes their project context. Select only applicable workflows; each VLK skill carries its own supporting references.
 
 Inspect the [VLK collection on skills.sh](https://skills.sh/vlk-studio/tooling) before selecting names. Use its published CLI source identifier to inspect the collection:
 
@@ -12,10 +12,10 @@ Inspect the [VLK collection on skills.sh](https://skills.sh/vlk-studio/tooling) 
 npx skills add VLK-STUDIO/tooling --list
 ```
 
-For example, install engineering and feedback for the project:
+For example, install engineering, verification and tooling feedback for the project:
 
 ```sh
-npx skills add VLK-STUDIO/tooling --skill vlk-engineering vlk-feedback
+npx skills add VLK-STUDIO/tooling --skill vlk-engineering vlk-verification vlk-feedback
 ```
 
 Use the project's supported skills CLI and team-selected agent targets. Keep the default shared installation and recommended symlinks so each supported agent reads the same canonical files. Record the team's target set for later additions. For unattended installation, pass that set with --yes; inside a coding agent, --yes alone can select only the running agent. Its source/revision and lock-file mechanisms should make installations reproducible. Verify that linked resources travel with the installation.
@@ -65,7 +65,7 @@ Replace the selected names with those the task needs and preserve the team's ins
 
 The inspected prototype, ask-emil, pick-ui-library, review-animations and learn-taste entries are explicit-only. Preserve each selected entry's actual invocation and mutation policy; installation or a VLK trigger does not override it. Apply VLK's own review criteria and report the gap if a specialist cannot run.
 
-Choose a path by the work: [new interfaces](https://aiforui.dev/build-something-new) explore then implement and review; [existing motion](https://aiforui.dev/existing-app) simplifies before assessing additions; [mobile work](https://aiforui.dev/build-for-mobile) builds on accepted primitives; [product polish](https://aiforui.dev/polish) stresses content, reviews stability and platform behavior, then reviews motion and final craft. Use installed vlk-engineering for implementation and product craft, vlk-feedback for review evidence and artifact closure, and vlk-council when independent reasoning adds useful evidence.
+Choose a path by the work: [new interfaces](https://aiforui.dev/build-something-new) explore then implement and review; [existing motion](https://aiforui.dev/existing-app) simplifies before assessing additions; [mobile work](https://aiforui.dev/build-for-mobile) builds on accepted primitives; [product polish](https://aiforui.dev/polish) stresses content, reviews stability and platform behavior, then reviews motion and final craft. Use installed vlk-engineering for implementation and product craft, vlk-verification for review evidence and artifact closure, and vlk-council when independent reasoning adds useful evidence.
 
 ## Engineering methods
 

@@ -21,7 +21,7 @@ Before geometry assertions or screenshots, assert a known record, value or confi
 The [readiness example](../examples/readiness.mjs) demonstrates the false pass in a server-free browser fixture. From a project-local skill installation in a project with @playwright/test and its Chromium browser available, run:
 
 ```sh
-node path/to/vlk-feedback/examples/readiness.mjs
+node path/to/vlk-verification/examples/readiness.mjs
 ```
 
 It first proves that the loading shell fits a 320px viewport, then renders a known long value and proves that the loaded interface overflows. It checks both the readiness marker and exact content, repairs the isolated fixture and checks it again. The explicit transition removes timing races. This is an evidence-method example, not a required application CSS recipe or a new runtime dependency.

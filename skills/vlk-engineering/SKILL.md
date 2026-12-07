@@ -1,41 +1,72 @@
 ---
 name: vlk-engineering
-description: Apply VLK discipline when implementing or reviewing features, module contracts, agent interfaces, or product quality.
+description: Plan, implement or review software changes using cohesive ownership, public contracts, trusted boundaries and evidence of the complete affected workflow.
+license: |
+  MIT License
+
+  Copyright (c) 2026 VLK Studio
+  Copyright (c) 2026 Lauren Tan
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
 ---
 
-# VLK engineering
+# Deliver a scoped change
 
-Read the adopting project's existing domain records and decisions before changing behavior. Use its vocabulary, authority boundaries, stack and accepted product choices. Distinguish confirmed policy, proposals and deferred capabilities; this skill does not authorize new policies or external actions. Use the project's existing documentation structure.
+Use the adopting project's vocabulary, domain records, stack and accepted decisions. Keep requirements, proposals and deferrals distinct. Preserve its contribution and release authorization; implementation does not authorize merging, publication or deployment.
 
-Deliver excellent output for the agreed scope. Evaluate actual correctness, performance, design, usability, DX, and architectural quality wherever applicable. Passing checks establishes a baseline; completion requires reviewing and refining the delivered result. Scale the review method to the task while maintaining the quality bar.
+Deliver excellent output for the agreed scope. Review correctness, performance, design, usability, coding-agent DX and architecture where applicable. Passing checks establishes a baseline; refine the actual result against the accepted criteria.
 
-## Ownership and interfaces
+## Frame the work
 
-- Keep behavior that changes together inside a cohesive capability module. Name modules for responsibility; avoid folders named shared and global bags of helpers. Promote code into a package when concrete consumers and a useful runtime or authority boundary justify it. A line ceiling does not justify arbitrary fragments.
-- Declare public exports and dependencies. Consume another module's public interface rather than its implementation files. Enforce agreed browser/server and package boundaries mechanically when the project has those boundaries; choose local tags and denial lists from its domain.
-- Define schemas for request, response and persisted transition contracts before wiring interfaces. Share validation and typed outcomes across UI, API, CLI and agent entry points. Keep validation failure, permission denial, provider unavailability and partial completion distinguishable.
-- Backend authorization uses current actor/resource state under the project's freshness and outage policy. UI capabilities and token claims are hints or snapshots, not universal authority. Check all required predicates at execution; do not create mutable authorization state shared between actors.
-- Model pending, confirmed, failed and partially applied outcomes honestly. Delivery acknowledgement may differ from business completion. When the operation requires durable coordination, preserve transactional state/event capture, idempotency, ordering and reconciliation; do not claim a fire-and-forget callback guarantees delivery.
-- Diagnostics expose only approved, minimal data. Preserve useful categories and status without returning credentials, signing material, proof, personal records or raw provider payloads to logs and agent observations.
+For a feature, consequential change or work spanning sessions, read [development process](references/development-process.md). Establish the intended outcome, owning capability, affected human and agent workflows, authority/data boundaries and acceptance evidence. Small understood changes can proceed directly.
 
-## Code and feedback
+When wording admits different problems or an unfamiliar pattern could change the design, read [problem framing](references/problem-framing.md). Resolve only unknowns that change the next decision. Reuse accepted choices and existing project records.
 
-Prefer zero or one parameter; independently named inputs use one object. Do not hide positional arguments inside tuples to pass a count rule. Use braces and early exits. Public declarations usually belong near the top, with private helpers below; preserve initializer dependencies, even when a private constant must precede an export.
+## Model ownership and boundaries
 
-Read [quality conventions](references/quality.md) when applying lint, formatting, exceptions or validation. Separate mechanically enforced choices from judgment about cohesion, naming and the truth of an exception. Fix causes instead of weakening rules or manufacturing suppressions.
+- Use **information hiding**: a capability owns its decisions and exposes public behavior, not implementation details. Keep behavior that changes together cohesive. Responsibility names, explicit exports and declared dependencies make that ownership discoverable. A package needs concrete consumers and a useful runtime or authority boundary; a line ceiling alone does not justify fragmentation.
+- Use schemas for request, response and persisted transitions. Share validation and typed outcomes across human, API, CLI and agent adapters. Keep validation failure, denial, unavailability and partial completion distinguishable. Enforce agreed browser/server and package boundaries from the project's actual domain.
+- Apply **complete mediation**: check current actor/resource permissions at trusted execution for every protected operation, including retries and queued work. UI capabilities and token claims are snapshots. Keep mutable authorization state scoped to its actor.
+- Model pending, confirmed, failed and partially applied outcomes. Acknowledgement can precede business completion. Durable external coordination needs operation identity, transactional state/event capture, idempotency, ordering and reconciliation under the actual storage/provider guarantees.
+- Prefer **structural correction**: eliminate a failure through ownership or representation, then enforce a stable invariant. Retain judgment guidance and constraints whose enforcement does not reach consumers. Verify valid cases before proposing a general rule.
 
-Use installed `vlk-feedback` when important claims lack usable checks or observations, or when failures reveal a feedback gap. Autonomously strengthen justified local deterministic checks and retain confirmed learning in project records. A reusable tooling proposal needs a public reproducer and duplicate-issue search; submission follows the project's existing contribution authorization.
+For identity, sensitive data, privileged integrations or untrusted agent inputs, read [security boundaries](references/security-boundaries.md). Diagnostics expose approved minimal categories and state, excluding credentials, personal records and raw provider payloads.
 
-Consult installed, matching library guidance before composing version-sensitive APIs. Revalidate dated dependency catalogs against the intended runtime and tested cohort; a reference project's versions are not a universal mandate. Record exactly which checks ran and what they prove. Unit, protocol and simulated editor checks do not prove production deployment, live provider integration or a manual editor-save flow.
+## Apply the relevant method
 
-Read [asynchronous state guidance](references/asynchronous-state.md) when reviewing concurrent work, retries, partial success or delayed UI results. Read [backend guidance](references/backend.md) for Effect and schema-first services, and [frontend guidance](references/frontend.md) for React/TanStack projects. These are conditional preferences, not dependencies required by this skill or the lint package.
+Prefer zero or one parameter, braces and early exits. Public declarations usually come first; preserve initializer dependencies. Avoid positional tuples used to evade parameter limits. Read [quality conventions](references/quality.md) for lint, formatting and exact justified exceptions. Export ordering, cohesion and useEffect guidance remain judgment, not new custom rules.
 
-## Product and agent experiences
+Read matching installed library docs/types before version-sensitive integration. Accepted project choices outrank dated catalogs. Application stacks remain optional.
 
-Treat agents as first-class app users. During meaningful feature design, assess human usage, agent usage, and coding-agent DX. Read [agent interfaces](references/agent-interfaces.md) for backend MCP decisions, browser WebMCP, shared behavior, and development interfaces. Assess MCP exposure when it improves agent discovery or use; preserve the shared authoritative domain path.
+- Retries, cancellation, stale responses or partial success: [asynchronous state](references/asynchronous-state.md).
+- Changed public contracts, persistence, indirect consumers or lifecycle assumptions: [change impact](references/change-impact.md).
+- Effect or schema-first services: [backend guidance](references/backend.md).
+- React/TanStack work: [frontend guidance](references/frontend.md).
+- UI direction, motion, visual refinement or recurring design corrections: [product craft](references/product-craft.md).
+- Human/agent capability discovery or MCP/WebMCP decisions: [agent interfaces](references/agent-interfaces.md).
+- Public content, SEO/AEO/GEO or structured data: [public discovery](references/public-discovery.md).
+- A meaningful workflow where interpretation, generation or proactivity could help: [AI-native experiences](references/ai-native-experiences.md). Select AI for demonstrated benefit with user control and truthful outcomes.
 
-Read [product craft](references/product-craft.md) for UI interaction design, visual refinement or recurring design feedback in any stack. It selects relevant publisher-maintained skills, separates exploration from implementation, and retains confirmed preferences at the right scope. Use installed `vlk-feedback` for product-review evidence and closure.
+## Verify and retain the result
 
-Read [public discovery](references/public-discovery.md) for public-facing content, SEO, AEO/GEO, and Schema.org JSON-LD. Read [AI-native experiences](references/ai-native-experiences.md) when the product includes AI capabilities. Explore interaction models that make AI useful and distinctive, and evaluate the actual workflow.
+Use installed vlk-verification for missing checks, runtime evidence or product review. Exercise the complete affected success, denial, failure and recovery paths. Unit, protocol and simulated editor evidence establish different claims from live providers, deployment or extension-host saves.
 
-Use installed `vlk-council` autonomously when competing approaches, consequential uncertainty, or specialist evaluation benefits from independent perspectives. It owns the council workflow: alternative exploration or focused parallel evaluation, independent initial assessments, targeted critique, accountable synthesis, and verification. When unavailable, review the relevant perspectives directly and report the limit to independent evidence.
+Use installed vlk-council when competing directions or consequential uncertainty earns independent evaluation. Use installed vlk-feedback for VLK-caused friction or an observed shared improvement opportunity. When a companion is unavailable, apply the relevant project criteria directly and report the evidence limit.
+
+Completion: the delivered workflow satisfies its criteria with current evidence; findings are resolved or explicitly accounted for; confirmed learning, owned artifacts and the next authorized action are discoverable.
