@@ -58,7 +58,14 @@ Keep npm tooling in packages/<responsibility> with explicit exports, dependency 
 
 Keep skills in skills/<name>/SKILL.md, outside npm packages. Each skill needs concise name/description frontmatter and self-contained relative references. Add a separate skill only for a distinct capability. .agents/skills is a consumer installation location and is ignored here.
 
-Write guidance around the triggering problem, concrete action, completion evidence and authority boundary. Use established terms with their operational meaning; disclose substantial conditional methods through precise references. Remove duplicated instructions only after preserving their useful constraint and confirming where enforcement reaches consumers. Behavioral validation should exercise realistic decisions and artifacts rather than match wording.
+Write skills like a clear teammate explaining the next useful action:
+
+- Lead with when to use the skill, what to do and how to know it is done. Give each paragraph one job.
+- Use direct verbs and familiar words. Keep a technical term when it makes a decision more precise, and explain it where needed.
+- Keep the main path easy to follow. Link conditional detail with a trigger that says when to read it. Use an example when it removes ambiguity.
+- Remove repetition while preserving useful constraints, authorization limits and guidance that checks do not enforce for consumers. Fewer words alone do not make a skill easier to follow.
+
+Review edits against realistic tasks: can the agent find the next action, needed reference and stopping condition? Behavioral validation should exercise decisions and artifacts rather than match wording. Passing format or distribution checks does not prove that agents follow the guidance better.
 
 Consumer skill discovery and installation start from skills.sh listings and their published CLI commands. To inspect unpublished local skill changes, use working-tree discovery:
 
@@ -66,7 +73,7 @@ Consumer skill discovery and installation start from skills.sh listings and thei
 pnpm exec skills add ./ --list
 ```
 
-pnpm test:skills also installs each selected skill into a temporary target and checks that its supporting resources and inline license metadata travel intact. Keep notices in the SKILL.md license field; separate per-skill LICENSE files are unnecessary. References must resolve within each individual skill distribution, even when no companion skill is installed. Refer to companion skills by discoverable name and invocation conditions rather than sibling filesystem paths.
+pnpm test:skills also installs each selected skill into a temporary target and checks that its instructions and supporting resources travel intact. Keep frontmatter focused on name and description. Do not add license metadata or license files to skill folders; licensing and provenance are documented at repository level. References must resolve within each individual skill distribution, even when no companion skill is installed. Refer to companion skills by discoverable name and invocation conditions rather than sibling filesystem paths.
 
 ## Versioning
 

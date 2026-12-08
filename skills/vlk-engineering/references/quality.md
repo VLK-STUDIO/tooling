@@ -4,7 +4,7 @@ Adopt VLK lint and formatting presets as the default mechanical baseline for Typ
 
 The VLK Oxc preset enforces correctness errors, no explicit any, max one function parameter, braces, a 700-physical-line ceiling, imports first, and the four VLK rules: no-else, no-comments, justified-suppressions and single-parameter-signatures. Blank/comment lines count; the usual final newline adds no line. The signature rule complements native checks and ignores an explicit TypeScript this parameter.
 
-Export placement, responsibility names, module cohesion, tuple workarounds and primarily reserving useEffect for external synchronization are guidance, not additional lint rules. Tests, callbacks and adapters have no blanket exemption. Required third-party signatures can receive a specific local exception.
+Prefer public declarations near the top while preserving initializer dependencies. Name modules by responsibility and keep related behavior together. Do not evade parameter limits with positional tuples. Reserve useEffect primarily for external synchronization. These choices remain guidance, not additional lint rules. Tests, callbacks and adapters have no blanket exemption. Required third-party signatures can receive a specific local exception.
 
 Use an exact named rule and a nonempty explanation after --. For no-else and no-comments, use only disable-next-line or disable-line; file-wide allowances are rejected. A complete interoperability fixture may justify a named file-wide metric exception. Unused suppressions remain errors. For example:
 

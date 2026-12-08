@@ -1,73 +1,49 @@
 ---
 name: vlk-feedback
-description: Turn VLK tooling defects, guidance failures and development friction into actionable upstream issues or proposals. Use for an observed tooling problem or a requested session retrospective; project verification belongs to vlk-verification.
-license: |
-  MIT License
-
-  Copyright (c) 2026 VLK Studio
-
-  Permission is hereby granted, free of charge, to any person obtaining a copy
-  of this software and associated documentation files (the "Software"), to deal
-  in the Software without restriction, including without limitation the rights
-  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-  copies of the Software, and to permit persons to whom the Software is
-  furnished to do so, subject to the following conditions:
-
-  The above copyright notice and this permission notice shall be included in all
-  copies or substantial portions of the Software.
-
-  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-  SOFTWARE.
+description: Turn observed VLK tooling problems or a requested session retrospective into useful issues or proposals. Use vlk-verification for project checks.
 ---
 
 # Improve VLK tooling
 
-Collect useful feedback for [VLK tooling](https://github.com/VLK-STUDIO/tooling/issues) from agents using its packages and skills. Cover defects, ineffective guidance, adoption friction and missing reusable capabilities. A defect report needs evidence of the problem, not a proposed implementation or new lint rule.
+Turn problems with VLK packages or skills into useful reports: defects, unclear instructions, adoption friction or missing shared capabilities. Evidence of the problem is enough to report a defect; proposing a fix or lint rule is optional.
 
-Preserve the adopting project's intent and contribution authorization. Keep feature work moving with an in-scope fix or workaround where possible; resolved local incidents can still support an upstream report. Use installed vlk-verification for project checks and product-review evidence.
+Keep the project's work moving with an in-scope fix or workaround where possible. A locally resolved problem can still deserve a VLK report. Preserve the project's intent and contribution permissions. Use installed vlk-verification for project checks and product review.
 
-## Gather and attribute the incident
+## 1. Record what happened
 
-Capture the task, affected tooling, expected/observed behavior and concrete impact while evidence is available. Include the command/configuration or guidance passage and relevant tool versions or skill source revisions.
+Capture the task, affected tooling, expected result, actual result and impact. Include the command, configuration or guidance passage, plus relevant tool versions or skill revisions.
 
-For a requested retrospective, read [session review](references/session-review.md). Example: "Use vlk-feedback to review my latest development sessions and identify fixes or improvements for VLK tooling."
+For a requested review of past sessions, read [session review](references/session-review.md).
 
-Apply **causal attribution**: separate the observable event, supported diagnosis and untested improvement hypothesis. Establish whether VLK configuration was active or guidance was loaded where possible. Inspect or reproduce the owning boundary; report unknowns rather than invent a deterministic reproducer for intermittent or guidance failures.
+Separate what you observed, what the evidence says caused it and what might improve it. Check whether VLK configuration was active or the guidance was read. Inspect or reproduce the failure where it happens. If it is intermittent or cannot be reproduced, say so.
 
-Completion: the finding has an inspectable source, concrete impact and an accurate account of VLK's involvement.
+## 2. Find who should fix it
 
-## Triage ownership and reusable benefit
+- **VLK package or distribution:** identify the public entry point and configuration.
+- **VLK guidance:** identify the instruction and its consequence. Guidance that was missed may need a clearer link or trigger. Guidance that was followed and failed may need rewriting.
+- **Missing shared capability:** explain how VLK could prevent, detect or simplify the observed problem for other users.
+- **Application, dependency or product decision:** route it to that owner. Propose a VLK change only if you can explain how it would help prevent or detect the problem.
 
-- VLK package, compatibility or distribution defect: report the affected public entry point and configuration.
-- VLK skill or documentation failure: identify the relevant guidance and consequence. Missed guidance may need a stronger discovery pointer; guidance followed unsuccessfully may need different instructions.
-- Missing shared capability: explain how tooling or guidance could prevent, detect or simplify an observed problem for other consumers.
-- Application bug, dependency defect, undecided product behavior or contextual preference: route it to its owner. A separate VLK opportunity needs an explicit prevention or detection connection.
+Keep local policies and one-off preferences local. Before proposing a general check, identify the invariant, valid cases, exceptions and likely false positives. Consider better diagnostics, configuration, docs or runtime integration too. Label unsupported generalizations as proposals.
 
-Avoid **overgeneralization**, treating local policy or a one-off preference as a universal rule. A proposed check needs an invariant, valid cases, exceptions and false-positive boundary. Other improvements may need diagnostics, configuration, documentation or runtime integration. Keep generalizations proposed until supported.
+Prioritize impact, confidence and benefit to consumers. Combine incidents with the same cause; keep independent problems separate. A defect need not recur to be worth reporting. No actionable VLK finding is a valid result.
 
-Prioritize observed impact, confidence and consumer benefit. Consolidate incidents sharing a cause; keep independent problems actionable separately. Recurrence helps prioritize friction but is not required to report a defect. No actionable VLK findings is a valid result.
+## 3. Prepare the report and check for duplicates
 
-Completion: each retained finding has a justified owner and scope, with alternative causes and uncertainty visible.
+Search open and closed [VLK issues](https://github.com/VLK-STUDIO/tooling/issues) by symptoms, package or skill and related approaches. Read closed decisions. Reuse a covering discussion, but distinguish a confirmed duplicate from a related issue or new regression. If search is unavailable, mark duplicate checking incomplete.
 
-## Prepare and submit
+Write a short title and a body with:
 
-Search open and closed [VLK issues](https://github.com/VLK-STUDIO/tooling/issues) by symptoms, affected package/skill and related approaches. Distinguish a confident duplicate from a possibly related issue. Inspect closed decisions; a new regression can need fresh evidence. Reuse a covering discussion. If search is unavailable, retain a draft with duplicate checking incomplete.
+- The problem, impact and expected/actual behavior, or the gap and proposed benefit.
+- A minimal public reproduction, or a sanitized account and its reproduction limits.
+- Versions, revisions, relevant configuration or guidance, and checks actually run.
+- Known cause, confidence, workaround, related issues and any proposed improvement.
+- Compatibility and false-positive concerns for proposed enforcement.
 
-Prepare a concise title and body with:
+Use generic examples and public entry points. Replace private code, identifiers, links, records, paths and credentials with minimal synthetic evidence. Keep raw transcripts local. Preserve enough detail to explain the failure.
 
-- Problem, impact and expected/observed behavior, or the gap and proposed benefit.
-- A minimal public reproducer, or sanitized incident account with reproduction limits.
-- Relevant versions, revisions, configuration/guidance and checks actually exercised.
-- Known cause, confidence, workaround and optional improvement; related issues.
-- Compatibility and false-positive concerns when proposing enforcement.
+## 4. Submit within the user's authorization
 
-Use generic examples and public entry points. Replace private code, identifiers, links, records, paths and credentials with minimal synthetic evidence. Keep raw transcripts local and retain enough detail to understand the failure.
+File or update an issue when the request or existing contribution permission allows it. Otherwise deliver a complete draft. Installing this skill or asking it to find opportunities does not authorize submission.
 
-File or update an issue when the user's request or existing contribution authorization permits it. Otherwise deliver the complete ready-to-submit draft. Installing the skill or invoking a search for opportunities does not grant submission authority. Report the actual issue URL or draft status; a failed submission remains a draft with the failure stated.
-
-Completion: findings have evidence, an appropriate destination, a duplicate-check result and accurate submission or draft status.
+Done when each finding has evidence, an owner, a duplicate-check result and either an issue URL or a ready-to-submit draft. If submission failed, report the failure and keep the draft.

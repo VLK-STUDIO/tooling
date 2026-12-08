@@ -2,6 +2,8 @@
 
 Review each workflow by its observable states, the authority that owns them and the transitions that can race. Keep protocol, resource and durable business state distinct. Prefer the chosen library's state/resources where they express the requirement; explicit domain state earns its complexity when it survives retries, restarts or concurrent actors.
 
+For durable external work, preserve operation identity and capture state changes and outgoing events transactionally. Plan safe retries, ordering and reconciliation around the actual storage and provider guarantees.
+
 ## Concurrency and stale results
 
 Use **fencing**: reject a result or mutation whose operation revision, generation or lease no longer owns it. A late response must not overwrite newer input or completed state. Enforce ownership at the mutation boundary with transactions, locks, conditional updates or storage-supported fences; an in-memory flag does not coordinate processes.

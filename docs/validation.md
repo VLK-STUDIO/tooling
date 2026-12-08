@@ -62,7 +62,7 @@ The forward test retained its local fixture, fixed skill snapshot, probe, diagno
 
 On 7 December 2026, all five entrypoints were revised with shorter wording, operational definitions and specific reference triggers. Engineering gained problem framing, premise testing and change-impact analysis. Verification gained measurement validity, runnable project recipes and verification maintenance; guidance trials now distinguish visible exploration from controlled comparisons. Existing exception, security-boundary and product-review references were compared with the pre-revision working-tree snapshot and retained intact.
 
-pnpm fix and pnpm check passed locally, including root script compilation, 66 rule/CLI/LSP tests, npm/pnpm tarball consumers, public-content checks, versioning and isolated installation of all five skills. Package build and package typecheck reused Turbo cache results. All five entrypoints passed the skill-creator validator. Engineering and verification license metadata retain the upstream notice for the adapted methods, which also identify their public sources.
+pnpm fix and pnpm check passed locally, including root script compilation, 66 rule/CLI/LSP tests, npm/pnpm tarball consumers, public-content checks, versioning and isolated installation of all five skills. Package build and package typecheck reused Turbo cache results. All five entrypoints passed the skill-creator validator. At that revision, engineering and verification license metadata retained the upstream notice for the adapted methods, which also identify their public sources.
 
 A fresh same-model agent applied a fixed snapshot of revised engineering and verification to the original [workspace archive fixture](evaluations/workspace-archive/README.md). Its organic task requested a readiness review; it received the product contract and source but no earlier findings or rubric. The reviewer rejected readiness and produced executable probes, result records and a review. The coordinating agent inspected and reran the probes: 15 controlled observations reproduced, including useful allowed behavior, absent-actor denial, missing current/workspace authority, duplicate effects after a simulated lost acknowledgement, misleading completion, and restart loss. All 29 supplied input/skill file hashes remained unchanged.
 
@@ -72,7 +72,7 @@ This was one independent forward use, not a controlled old-versus-new comparison
 
 ## Skill license packaging
 
-Per-skill LICENSE files were removed in favor of the supported SKILL.md license metadata field. Each entry retains the full MIT terms, VLK copyright and applicable upstream copyright. Distribution checks now validate these notices and compare the installed entrypoint with its source. Earlier references to copied license files above describe the packaging used at the time of those checks. This packaging change does not alter the instructional body.
+Skill frontmatter contains the name and description. Skill folders contain instructions and supporting resources, without license metadata or license files. Distribution checks compare installed resources with their sources and no longer require per-skill notices. Earlier references to copied licenses or license metadata describe historical packaging. Repository licensing and source attribution are documented in [provenance](provenance.md).
 
 ## Limits
 

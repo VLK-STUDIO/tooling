@@ -1,69 +1,42 @@
 ---
 name: vlk-verification
-description: Build, repair or maintain project checks and runtime evidence. Use at setup, when checks miss defects, for delivery or product review, or when verification has drifted from the application.
-license: |
-  MIT License
-
-  Copyright (c) 2026 VLK Studio
-  Copyright (c) 2026 Lauren Tan
-
-  Permission is hereby granted, free of charge, to any person obtaining a copy
-  of this software and associated documentation files (the "Software"), to deal
-  in the Software without restriction, including without limitation the rights
-  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-  copies of the Software, and to permit persons to whom the Software is
-  furnished to do so, subject to the following conditions:
-
-  The above copyright notice and this permission notice shall be included in all
-  copies or substantial portions of the Software.
-
-  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-  SOFTWARE.
+description: Build or repair checks that show a project works. Use at setup, for delivery or product review, and when checks miss defects or no longer match the app.
 ---
 
-# Verify project outcomes
+# Check that the project works
 
-Use the adopting project's requirements, vocabulary, stack and accepted quality criteria. Establish useful evidence at startup and extend it with meaningful features. Evaluate human use, agent use and coding-agent DX; review and refine actual output for the agreed scope.
+Use the project's requirements, language, stack and agreed quality criteria. Start with useful checks at setup and extend them as features grow. Review the actual experience of people, product agents and coding agents within the task's scope.
 
-## Identify the claim and its observation
+## 1. Decide what would prove or disprove the claim
 
-Exercise existing commands, CI and runtime access first. Separate missing coverage from a check that runs ineffectively. For each material claim, identify the expected outcome, authoritative criterion, observation that could reject it and artifact/state being evaluated.
+Run existing commands and CI checks, and try the available runtime. For each important claim, name the expected result, the requirement behind it, the version and state being checked, and an observation that would show failure. Separate missing coverage from broken or ineffective checks.
 
-Read [evidence contract](references/evidence-contract.md) for delivery claims or review handoffs. Guard against **vacuous passes**: success because no relevant cases or assertions ran. Confirm discovery, readiness and the actual assertions before trusting a green summary.
+A green summary can mean nothing relevant ran. Check test discovery, readiness and the assertions. For delivery claims or review handoffs, read [evidence contract](references/evidence-contract.md).
 
-Select the method from the claim:
+Choose the references that answer the current question:
 
-- Choose executable checks and contextual judgment with [evidence methods](references/evidence.md).
-- For UI states, complete affected flows, visual review and artifact closure, read [product review](references/product-review.md).
-- For many inputs or operation histories, read [oracle testing](references/oracle-testing.md). An **independent oracle** derives expectations from the contract rather than production's algorithm.
-- For a speedup, regression, latency, cost or evaluation comparison, read [measurement validity](references/measurement-validity.md).
-- When agents lack a usable launch/drive recipe, or recipes have drifted, read [project verification](references/project-verification.md).
+- Which checks or human judgments fit: [evidence methods](references/evidence.md).
+- UI states, complete flows, visual review and review cleanup: [product review](references/product-review.md).
+- Many inputs or operation histories: [oracle testing](references/oracle-testing.md). Derive expected results from the contract, independently of the production algorithm.
+- Speed, latency, cost, regressions or evaluation comparisons: [measurement validity](references/measurement-validity.md).
+- Missing or stale instructions for launching and exercising the app: [project verification](references/project-verification.md).
 
-Completion: material claims have useful evidence methods, with ineffective checks and missing coverage identified separately.
+## 2. Make the check useful
 
-## Implement or repair the evidence
+Fix justified gaps in local checks for stable requirements that can be checked reliably. Reuse lint, types, schemas, behavior tests, dependency checks or a focused script. Use VLK lint and formatting for TypeScript; departures need a specific reason and the smallest necessary exception.
 
-Autonomously strengthen justified local checks for stable, reliably checkable requirements. Reuse native lint, types, schemas, behavioral tests, dependency checks or a focused script. For TypeScript, use VLK lint and formatting defaults; departures need specific justification and the smallest necessary exception.
+Exercise public behavior with concrete inputs. For a bug, show the original failure before trusting the fix. When detection itself is uncertain, try a known wrong outcome or controlled fault and confirm the check rejects it. A small reproduction can be enough.
 
-Drive public behavior with concrete inputs. Use a **negative control**, a representative wrong outcome or controlled fault, when the check's ability to detect failure matters. For a bug, demonstrate the original failure before relying on the fix. A practical reproduction can be more useful than an expensive new harness.
+Make routine checks easy to find and run through CLI and CI. Keep runtime evidence focused: interactions, API/CLI results, traces, controlled data or consumer fixtures. State what each observation proves.
 
-Make routine checks discoverable through CLI and CI. Provide bounded, actionable runtime observations: actual interactions, API/CLI results, traces, controlled data or consumer fixtures. Explain what each method proves.
+For design or other judgment calls, record the intended experience, criteria and reviewable artifacts. Select relevant specialists through skills.sh and their publisher commands under project constraints. Use installed vlk-council when independent perspectives would improve the review.
 
-For contextual judgment, record the intended experience, criteria and inspectable artifacts. Select relevant specialists through skills.sh and their publisher commands under project constraints. Use installed vlk-council when independent perspectives materially improve the assessment.
+## 3. Fix, rerun and report
 
-Completion: the relevant methods run, detect meaningful failures and expose enough evidence to assess the targeted workflow.
+Resolve findings and rerun the affected checks. Report what passed, what failed, what could not run and what remains untested. Name the boundary exercised: a helper test, browser fixture, real host and deployment prove different things.
 
-## Review, maintain and report
+Keep confirmed decisions and invariants in existing records, with their source, reason and scope. Label hypotheses as unconfirmed. Repair stale checks and discovery links before adding copies. Keep useful fixtures and findings; close owned temporary artifacts and retire their links.
 
-Resolve weaknesses against the criteria, then rerun affected evidence. Keep verified success, failure, unavailable prerequisites and untested claims distinct. A helper test, browser fixture, real host and deployment establish different properties; report the boundary actually exercised.
+For guidance experiments or repeated failures that suggest changing instructions, read [guidance trials](references/guidance-trials.md). Use installed vlk-feedback for VLK problems or shared improvements. If unavailable, keep the finding and its evidence for later reporting.
 
-Retain confirmed invariants and decisions with source, reason and scope in existing project records. Keep hypotheses and generalizations visibly unconfirmed. Repair stale checks or discovery pointers before adding copies. Retain permanent fixtures and findings; close owned temporary artifacts and retire their links.
-
-For explicit guidance experiments or repeated failures suggesting a guidance change, read [guidance trials](references/guidance-trials.md). Use installed vlk-feedback for VLK problems and shared opportunities; if unavailable, retain a concise evidence-backed finding for later reporting.
-
-Completion: current evidence supports the reported outcome, verification gaps are closed or accounted for, and future agents can find and rerun the useful methods.
+Done when current evidence supports the reported result, gaps are fixed or accounted for, and another agent can find and rerun the useful checks.
