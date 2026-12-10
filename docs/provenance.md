@@ -6,7 +6,9 @@ VLK Studio maintains the authored rules, configuration presets, test harness and
 
 ## Skill sources
 
-The [skill catalog](../skills/vlk-project-start/references/skill-catalog.md) selects publisher-maintained UI SDK, Emil Kowalski, Matt Pocock and Vercel guidance through skills.sh. Consumers inspect each listing and install with its published CLI command, preserving the linked publisher's revision and terms; the catalog does not redistribute instruction files. The stack references link to public primary documentation and require matching installed APIs before integration.
+The [skill catalog](../skills/vlk-project-start/references/skill-catalog.md) selects VLK Studio's first-party Cue integration skill and publisher-maintained UI SDK, Emil Kowalski, Matt Pocock and Vercel guidance through skills.sh. Consumers inspect each listing and install with its published CLI command, preserving the linked publisher's revision and terms; the catalog does not redistribute instruction files. The stack references link to public primary documentation and require matching installed APIs before integration.
+
+The Cue skill is maintained in the [Cue publisher repository](https://github.com/VLK-STUDIO/cue). Consumers install it directly from the publisher rather than copying it into this collection; its source repository carries the [MIT license](https://github.com/VLK-STUDIO/cue/blob/main/LICENSE).
 
 The engineering product-craft and verification product-review references compose [AI for UI's public workflows](https://aiforui.dev/skills) with VLK's contracts, evidence and artifact-closure discipline. Their inspected [Emil Kowalski skill cohort](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf) is MIT, copyright 2026 Emil Kowalski; [the publisher's notice](https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/LICENSE) remains authoritative for that collection. VLK links the sources and provides original guidance and a generic readiness fixture, without distributing publisher instruction files or course materials.
 
