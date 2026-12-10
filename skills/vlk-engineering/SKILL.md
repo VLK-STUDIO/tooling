@@ -32,7 +32,7 @@ Read matching installed docs/types before version-sensitive integration. Follow 
 - Retries, cancellation, stale responses, partial success or durable external work: [asynchronous state](references/asynchronous-state.md).
 - Changes to public contracts, persistence, indirect consumers or lifecycle: [change impact](references/change-impact.md).
 - Effect or schema-first services: [backend guidance](references/backend.md).
-- React/TanStack: [frontend guidance](references/frontend.md).
+- React/TanStack apps using the VLK web profile: [frontend guidance](references/frontend.md) routes every app-authored dialog and modal through Cue, uses UI SDK directly for popovers, and explains each library's responsibility.
 - UI direction, motion, polish or recurring design corrections: [product craft](references/product-craft.md).
 - Capability discovery for people or agents, including MCP/WebMCP: [agent interfaces](references/agent-interfaces.md).
 - Public content, SEO/AEO/GEO or structured data: [public discovery](references/public-discovery.md).

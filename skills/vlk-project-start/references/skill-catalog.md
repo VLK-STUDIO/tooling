@@ -24,7 +24,15 @@ Use the project's supported skills CLI and team-selected agent targets. Keep the
 
 Use [vercel-labs/ui: ui-sdk](https://skills.sh/vercel-labs/ui/ui-sdk) for UI SDK projects: component behavior, custom primitives, human accessibility, agent bridge, WebMCP and testing. Read its installed version-matching guidance; a dependency-owned copy can supply the matching instructions. Use the selected framework's applicable React performance or web-design guidance from [vercel-labs/agent-skills](https://skills.sh/vercel-labs/agent-skills).
 
-Apply craft through the accepted component system and project tokens, preserving accessible behavior and agent actions. Library suggestions are conditional on an unmet capability; retain existing stack choices.
+For VLK React web projects, define and open every app-authored dialog and modal through Cue. Use UI SDK directly for popovers by default. Install Cue's first-party integration skill from the [Cue publisher listing](https://skills.sh/vlk-studio/cue/cue) with the project's pinned skills CLI:
+
+```sh
+pnpm dlx skills@1.9.1 add VLK-STUDIO/cue --skill cue
+```
+
+The Cue skill covers the provider, named definitions, UI SDK card, and dismissal wiring. Keep its instructions in the publisher's source; this catalog links to the skill rather than copying it.
+
+Apply craft through the accepted component system and project tokens, preserving accessible behavior and agent actions. Cue handles every dialog and modal in the VLK React profile; UI SDK handles popovers directly. Retain accepted stack choices.
 
 ## Emil Kowalski skills
 

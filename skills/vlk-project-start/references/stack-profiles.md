@@ -16,6 +16,8 @@ Departures from VLK lint and formatting defaults are exceptional. Record the act
 | Server state and forms           | TanStack Query and Form                 | Prefer them for their respective responsibilities.                                                    |
 | Additional frontend capabilities | The relevant TanStack suite             | Inspect DB, Table, Virtual, and other packages when a feature can benefit; install the useful subset. |
 | Component behavior               | UI SDK                                  | Use its components and compose its behaviors for human and agent interaction.                         |
+| Dialog and modal flows           | Cue (React)                             | Define and open every app-authored dialog and modal through Cue. Render the card with UI SDK.         |
+| Popover flows                    | UI SDK                                  | Use UI SDK directly for popovers by default.                                                          |
 | Styling                          | Tailwind CSS and semantic design tokens | Use shadcn/ui as a styling reference while preserving UI SDK behavior and agent contracts.            |
 | Backend logic                    | Effect                                  | Prefer services/layers, schema-first contracts, typed failures, and scoped resources.                 |
 | Database                         | PostgreSQL on Railway                   | Configure resources for the actual storage and recovery requirements.                                 |
@@ -24,6 +26,8 @@ Departures from VLK lint and formatting defaults are exceptional. Record the act
 | Authorization                    | Permix with Effect integration          | Derive rules from the current actor/resource policy and keep actor state isolated.                    |
 | Hosting and supported resources  | Railway                                 | Prefer Railway wherever it supports the requirement; justify other infrastructure.                    |
 | Infrastructure as code           | Railway native TypeScript IaC           | Use its current project-level authoring and plan/apply workflow.                                      |
+
+Install Cue and its companion skill in every React web app using this profile. Use the [supporting-skill catalog](skill-catalog.md) for the publisher source and installation command. See frontend guidance for the Cue and UI SDK responsibilities.
 
 Treat agents as first-class users during feature design. Assess useful backend MCP surfaces, browser WebMCP support through UI SDK, and coding-agent DX. Shared domain operations and permissions govern every interface.
 
@@ -47,6 +51,7 @@ Add React, Effect, persistence, hosting, or other application dependencies only 
 
 - [TanStack Start](https://tanstack.com/start/latest/docs/framework/react/overview) and the relevant package documentation.
 - [UI SDK](https://ui-sdk.dev/llms.txt); prefer its installed framework docs and types.
+- [Cue](https://cue.vlkstudio.com/docs) for every app-authored dialog and modal; read its installed version-matched docs and integration skill.
 - [Effect](https://effect.website/docs), [Drizzle](https://orm.drizzle.team/docs/overview), [Better Auth's Effect integration](https://www.better-auth.com/docs/integrations/effect), and [Permix's Effect integration](https://permix.letstri.dev/docs/integrations/effect).
 - [Railway infrastructure as code](https://docs.railway.com/infrastructure-as-code).
 

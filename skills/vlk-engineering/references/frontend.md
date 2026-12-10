@@ -10,6 +10,10 @@ Organize feature modules by components, hooks, queries, providers and utilities 
 
 For new VLK web applications, prefer UI SDK behavior with Tailwind styling and semantic design tokens. Use shadcn/ui as a styling reference. Preserve an adopting project's accepted component system. Read installed, version-matching component docs and types; use existing components and compose supported behaviors for custom primitives. Preserve props, refs, state attributes, keyboard/focus handling, accessible names, and agent actions while styling.
 
+In VLK React web apps, define and open every app-authored dialog and modal through Cue. This keeps definitions, results, stacking, and dismissal consistent across the app. Render each React card with UI SDK. Cue owns overlay definitions, opening and results, the stack, and shared backdrop; UI SDK owns accessible semantics, focus and keyboard behavior, page isolation, and scroll locking for modal cards. Keep dismissal synchronized and let one library handle Escape. Read the publisher's [Cue skill](https://skills.sh/vlk-studio/cue/cue) for provider, card, and dismissal wiring.
+
+For popovers, use UI SDK directly by default. Cue's VLK profile default covers dialogs and modals.
+
 Treat UI SDK agent behavior and WebMCP as part of the interface contract. Route state and validation through supported change callbacks so human and agent changes reach the same domain operation. Read [agent interfaces](agent-interfaces.md) for the browser bridge and verification responsibilities.
 
 For interaction design, motion, visual refinement or recurring design corrections, read [product craft](product-craft.md). Apply its selected specialist skills through the component contracts above. Use installed `vlk-verification` when the delivered workflow needs state, interaction or visual evidence.
