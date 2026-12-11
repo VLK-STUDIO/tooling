@@ -1,51 +1,31 @@
 # Review an agent harness
 
-Use this when shared agent instructions, tools, routing, context handling, run limits or verification flow change, or when repeated work shows that they confuse or slow an agent. For a controlled comparison of instruction variants, read [guidance trials](guidance-trials.md).
+Use for an explicit audit or observed confusion, repeated work or early stopping associated with instructions, tools or lifecycle changes. Use [guidance trials](guidance-trials.md) for a behavioral comparison. A routine task needs no full harness audit.
 
-## Scope the review
+## Identify what the agent actually receives
 
-Name the project, affected workflows, supported agent hosts and providers, and the model or version where known. State what source code and runtime evidence are available. A prompt or tool description may behave differently across hosts and models; a static review cannot establish what a running agent sees or does.
+Scope the project, workflows, hosts/providers and models where known. Inspect relevant instruction loading, tool schemas/results, routing, context lifecycle, retries, resource signals and completion handling. Use available traces and corrections; a setting or agent self-report cannot establish actual behavior. Keep credentials and private transcripts outside reports.
 
-Inspect only the configuration needed to understand the behavior. Keep credentials, private content and raw user transcripts out of the report. Use existing traces, corrections and failures when available; otherwise label conclusions from code alone as hypotheses.
+Classify each component by its purpose:
 
-## Inventory what shapes the run
+- Accepted product or compatibility contract: retain its requirement.
+- Enforced boundary: preserve code that constrains authority, validates data or protects effects.
+- Host capability: retain truthful resource/completion signals, interruption and resume behavior.
+- Model-facing procedure or agent-specific setting: identify its assumed limitation and evidence.
+- Measured limit: retain its workload and measurement basis; re-tune only under authorized evidence.
 
-List the relevant components by owner and entry point:
+A provider's benchmark is a lead, not proof for another model or workflow.
 
-- Instructions and skills: what loads, when it loads, and what behavior it asks for.
-- Tools: which actions are available, what code enforces, what the agent sees on success or failure, and how long-running work completes.
-- Routing and collaboration: when work moves to another model or agent, what context is handed over, and whether reviews run on every step or once at completion.
-- Context and lifecycle: preloaded content, session resets, compaction, retries, interruptions and resume behavior.
-- Resources and completion: effort controls, turn or time limits, spend controls, visible countdowns, partial-work reporting and recovery.
-- Product and security boundaries: accepted requirements, permissions, approvals, validation and deterministic checks.
+## Make each instruction earn its place
 
-Use a recent, representative sample when there are many traces. Record which host and model each observation covers. Do not infer behavior from a skill name, configuration field or agent self-report alone.
+Prefer deterministic enforcement for an observable invariant: types, schemas, lint/format, build configuration, dependency boundaries, tests or trusted runtime code. Verify that the control actually runs and rejects a representative violation while preserving legitimate cases. Keep a short pointer to the command rather than a second copy of its policy.
 
-## Separate requirements from model assumptions
+Retain guidance for accepted domain intent, contextual design, compatibility judgment and information absent from the environment. Put conditional detail behind a precise trigger. Remove duplicated policy, rehearsals of normal model behavior, scripted reasoning, effort boosters and fixed procedures whose ordering supplies no requirement.
 
-Classify each component before changing it:
+Investigate redundant intermediate review, mandatory delegation, overlapping tools, masked errors/truncation, hidden resource limits and retries that repeat work. Preserve necessary authority gates and fragile-operation procedures. Expose actual limits and completion status; do not invent budgets or weaken backstops based on prompt length.
 
-- **Project contract:** an accepted product requirement, workflow or compatibility constraint. Preserve it unless the task changes that decision.
-- **Enforced boundary:** code that checks permissions, validates data, constrains reachable resources, or blocks actions required by policy. Keep the enforcement when agent capability changes; prompts cannot replace it.
-- **Host capability:** information or behavior only the runtime can provide, such as actual elapsed time, tool completion, visible state, interruption handling or durable resume. Keep truthful signals and report gaps.
-- **Agent-specific setting:** provider, model, effort, delegation, context or tool-selection behavior. Tie it to the host/model and revisit it when either changes.
-- **Model-facing procedure:** reminders, fixed steps, repeated checks or reviewers that supply judgment. Treat simplification as a candidate to evaluate, not a conclusion from a model release or another provider's benchmark.
-- **Measured limit:** token, time, retry, concurrency or spend values. Keep values tied to the workload and evidence that selected them; change them only from an authorized measurement or a confirmed compatibility requirement.
+## Verify and report
 
-## Look for friction and missing feedback
+For a consequential behavioral change, compare representative tasks covering both its intended failure and valid work it might obstruct. Keep model, host, task, settings and environment comparable. Assess outcome, correction burden, false completion, recovery and observed time/cost. Keep hard safety/privacy failures separate from aggregate scores.
 
-Check whether evidence points to repeated planning or verification instructions, rigid stages for open-ended tasks, mandatory delegation or review on routine work, overlapping always-loaded tools, excessive preloaded context, hidden limits, retries that duplicate work, or output that masks truncation, failure or partial completion. Check unattended workflows for a clear way to report a missing file, unavailable service or broken tool.
-
-These are investigation leads, not findings by themselves. Retain a step, tool, review or limit when the project requires it, a security boundary depends on it, or a current measurement shows it helps. Distinguish a completion check against written criteria from a second model judging work at every intermediate step.
-
-## Evaluate a change
-
-For a proposed behavioral change, keep the current version as the baseline and change one cause at a time. Use representative tasks that include both the failure the component addresses and legitimate work it might obstruct. Keep the host, model, task, settings and environment comparable.
-
-Assess completed outcomes, correctness and quality, policy violations, partial or false completion, recovery, repeated calls, human correction, latency and resource cost as they apply. A better average cannot offset a hard security or privacy failure. If the task set, traces or runtime are unavailable, report what should be measured and leave consequential changes unclaimed. Get the project's authorization before using paid live-provider runs or external side effects.
-
-## Report what the evidence supports
-
-For each finding, state the component and owner, its intended purpose or apparent assumption, the host/model and failure it was tuned for when known, supporting observations, confidence and a concrete action: keep, rewrite, simplify, remove, measure or investigate. Separate observed behavior from static inference, identify untested hosts and versions, and link to any evaluation rather than copying raw traces.
-
-Review again when the host or model changes, a repeated failure exposes a mismatch, or a harness change affects a protected workflow. Routine tasks do not need a full harness audit.
+Record location, owner, purpose, evidence, confidence and action for each finding. A structural audit can demonstrate duplication and enforcement coverage; it cannot prove improved model behavior without actual runs. Preserve untested hosts/models and proposed measurements explicitly. Finish when changes and retained judgments have a reviewable rationale and evidence appropriate to their claims.

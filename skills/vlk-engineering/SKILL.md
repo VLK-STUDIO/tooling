@@ -1,49 +1,33 @@
 ---
 name: vlk-engineering
-description: Plan, build or review a software change. Keep ownership clear, preserve public contracts and verify the affected workflow.
+description: "Plan, build or review software changes involving module ownership, public contracts, domain behavior or product experience."
 ---
 
 # Deliver a software change
 
-Use the project's language, stack and accepted decisions. Keep agreed requirements, proposals and deferred work separate. Permission to implement does not grant permission to merge, publish or deploy.
+Work from the project's accepted requirements and decisions. Identify the owning capability, affected consumers and observable outcome. Permission to implement preserves the project's merge, publication and deployment boundaries.
 
-## 1. Know what should change
+Keep behavior that changes together in a cohesive module with a useful public contract. Share validation and domain execution across human and agent interfaces. Resolve current actor/resource permissions where protected actions execute; preserve accurate outcomes through failure and recovery.
 
-Name the intended outcome, the code that owns it and the affected human and agent workflows. Decide how to check success and where permissions or data access matter. Reuse existing answers; ask only about unknowns that change the next step.
+Use the project's executable checks for mechanical rules. Put a stable invariant in types, schemas, trusted code or a regression test when that mechanism can enforce it. Retain guidance for choices that depend on domain intent, compatibility or experience. Read [quality](references/quality.md) for those choices.
 
-For features, high-impact changes or work spanning sessions, read [development process](references/development-process.md). Small understood changes can proceed directly. If the request could mean different problems, or an unfamiliar pattern could change the design, read [problem framing](references/problem-framing.md).
+Load the branch that changes the decision:
 
-## 2. Put behavior in the right place
+- Ambiguous request or an unfamiliar pattern: [problem framing](references/problem-framing.md).
+- Feature, consequential design or work spanning sessions: [development process](references/development-process.md).
+- Public contracts, persistence, indirect consumers or lifecycle: [change impact](references/change-impact.md).
+- Stale responses, retries, cancellation or partial success: [asynchronous state](references/asynchronous-state.md).
+- Identity, sensitive data, delegated actions or untrusted inputs: [security boundaries](references/security-boundaries.md).
+- Effect integrations: [backend](references/backend.md); React/TanStack integrations: [frontend](references/frontend.md).
+- UI direction, motion or design corrections: [product craft](references/product-craft.md).
+- Agent discovery or MCP/WebMCP interfaces: [agent interfaces](references/agent-interfaces.md).
+- Public SEO/structured data: [public discovery](references/public-discovery.md).
+- AI interaction design and model outcomes: [AI-native experiences](references/ai-native-experiences.md).
 
-- **Keep related behavior together.** A module hides its internal decisions and exposes useful behavior. Name it by responsibility, with explicit exports and dependencies. A new package needs real consumers and a runtime or permission boundary; file length alone is not a reason to split it.
-- **Share contracts across interfaces.** Use schemas for requests, responses and stored state transitions. Human, API, CLI and agent entry points share validation and typed outcomes. Enforce the project's browser/server and package boundaries.
-- **Check permissions where actions run.** Check the current actor and resource on every protected operation, including retries and queued work. UI state and token claims can be stale. Keep mutable permission state private to its actor.
-- **Report what actually happened.** Distinguish pending, confirmed, failed and partly applied work. Keep invalid input, denial and unavailable services separate. A receipt is not proof of business completion.
-- **Fix the cause.** Prefer changing ownership or data representation so the failure cannot recur. Then enforce the invariant, checking valid cases too. Keep guidance where judgment is needed or checks do not reach consumers.
+Read installed matching docs/types when an integration depends on library behavior. Use installed vlk-verification for missing checks, runtime evidence or product review; use vlk-council when independent perspectives can settle material uncertainty. Apply project criteria directly if a companion is unavailable.
 
-For identity, sensitive data, privileged integrations or untrusted agent inputs, read [security boundaries](references/security-boundaries.md). Keep diagnostics minimal and approved; exclude credentials, personal records and raw provider payloads.
+Before delivery, review the integrated diff and complete affected human/agent workflow against the accepted requirements. Correctness, security, maintainability and the relevant usability, accessibility and performance are delivery criteria. Passing automation establishes only the properties it checks.
 
-## 3. Use the guidance this change needs
+Use focused feedback during implementation; run the relevant broad checks on a stable delivery candidate. Exercise success plus the denial, failure, cancellation or recovery paths the change affects. Check changed modules for unintended dead code and duplication using the project's analyzer and consumer evidence. Resolve material findings and rerun affected checks after fixes; earlier verification is useful when subsequent work depends on it.
 
-Read [quality conventions](references/quality.md) when editing code. It covers lint, formatting, justified exceptions and the design choices that remain judgment.
-
-Read matching installed docs/types before version-sensitive integration. Follow accepted project choices over dated catalogs; application stacks remain optional. Load the references that fit the work:
-
-- Retries, cancellation, stale responses, partial success or durable external work: [asynchronous state](references/asynchronous-state.md).
-- Changes to public contracts, persistence, indirect consumers or lifecycle: [change impact](references/change-impact.md).
-- Effect or schema-first services: [backend guidance](references/backend.md).
-- React/TanStack apps using the VLK web profile: [frontend guidance](references/frontend.md) routes every app-authored dialog and modal through Cue, uses UI SDK directly for popovers, and explains each library's responsibility.
-- UI direction, motion, polish or recurring design corrections: [product craft](references/product-craft.md).
-- Capability discovery for people or agents, including MCP/WebMCP: [agent interfaces](references/agent-interfaces.md).
-- Public content, SEO/AEO/GEO or structured data: [public discovery](references/public-discovery.md).
-- Workflows that could benefit from AI interpretation, generation or proactivity: [AI-native experiences](references/ai-native-experiences.md). Require useful results, user control and truthful outcomes.
-
-## 4. Check the whole affected workflow
-
-Use installed vlk-verification for missing checks, runtime evidence or product review. Choose evidence for affected requirements, including denial, failure or recovery when the change touches them. State what ran: unit, protocol and simulated editor checks do not prove live-provider, deployment or extension-host save behavior.
-
-Passing checks is the baseline. Review and refine the actual result for correctness, performance, design, usability, coding-agent experience and maintainability where they apply.
-
-Use installed vlk-council when competing approaches or important uncertainty need independent evaluation. Use installed vlk-feedback for VLK problems or observed shared improvements. If a companion is unavailable, apply the project's criteria directly and report the limit.
-
-Done when the workflow meets its agreed criteria, findings are fixed or accounted for, and the evidence supports the result. Leave confirmed learning, owned artifacts and the next authorized action easy to find.
+Finish when evidence supports the complete accepted scope at those criteria. State blocked or untested boundaries and unresolved findings rather than claim readiness for them. Leave the result and next authorized action reviewable without reconstructing the conversation.

@@ -1,13 +1,9 @@
 # VLK tooling contributor guidance
 
-Read README.md, CONTRIBUTING.md and docs/provenance.md, then the local [VLK engineering skill](skills/vlk-engineering/SKILL.md) and relevant references. Preserve the adopting project's intent and keep all distributed guidance independent of other projects.
+Use [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and releases, [README.md](README.md) for consumer APIs, and [provenance](docs/provenance.md) for distribution rights. Read the local [engineering skill](skills/vlk-engineering/SKILL.md) for implementation judgment. Keep adopting projects' decisions and private context out of distributed guidance.
 
-Keep npm APIs in packages/ with explicit built exports and dependency ownership. Keep portable skills in skills/<name>/SKILL.md, outside npm packages and .agents installations. Do not vendor dependency-owned or third-party skills without established provenance and redistribution rights.
+Use focused feedback while iterating. On the settled implementation run `pnpm fix`, then `pnpm check`; use `pnpm check:changed` for the branch audit. Repeat broad checks for relevant changes or unresolved failures, rather than report-only edits. Configs and checks own mechanical rules; guidance owns contracts, responsibility names, cohesion, public declaration placement and justified exceptions.
 
-Read installed matching tool docs/types before changing version-sensitive APIs. Turbo's task index is node_modules/turbo/docs/README.md. For the Effect test helper, read matching installed documentation/source under packages/oxc/node_modules/effect. Upgrade oxlint and @oxlint/plugins together; exercise both actual language servers and tarball consumers. React and application stacks remain optional.
+Read version-matching installed docs/types for integration changes: Turbo's index is `node_modules/turbo/docs/README.md`; Effect's test-helper source is under `packages/oxc/node_modules/effect`. Oxc changes require actual language-server and packed-consumer checks. Report the boundary exercised; protocol checks do not establish extension-host saves.
 
-Use zero or one parameter, braces, early exits, responsibility names and cohesive modules. Prefer public declarations near the top while preserving initializer dependencies. Export ordering and useEffect remain guidance, not new custom rules. Follow exact named, specifically justified local exceptions; no blanket callbacks/tests/adapters exemptions. Preserve comments when safe fixes run.
-
-On a fresh checkout run pnpm install --frozen-lockfile and pnpm build. Run pnpm fix, then pnpm check. Fix root causes; do not weaken checks to obtain green output. Check compiles root TypeScript scripts separately because native Node strips types without checking them. Report actual evidence and untested limits, including the distinction between LSP protocol tests and real extension-host saves.
-
-Keep repository files, package notices, examples and skill references suitable for public distribution. Use public package entry points, generic examples and relative references; do not include other projects' names, checkpoints, paths, policies or private links. Run the public-content check and review history before release. See docs/releases.md for licensing and publication prerequisites.
+Keep portable skills in `skills/<name>`, npm APIs in `packages/`, and third-party guidance with its publisher. Review public contents and history before release; release authority follows [docs/releases.md](docs/releases.md).

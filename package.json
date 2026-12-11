@@ -19,11 +19,13 @@
     "check:boundaries": "turbo boundaries",
     "test:distribution": "pnpm --filter @vlkoss/oxc test:distribution",
     "test:skills": "node scripts/test-skills.ts",
-    "check": "turbo run typecheck typecheck:root test lint format:check check:boundaries check:public-content test:distribution test:skills test:versioning --continue=dependencies-successful",
+    "check": "turbo run typecheck typecheck:root test lint format:check check:boundaries check:toolchain check:public-content test:distribution test:skills test:versioning --continue=dependencies-successful",
     "check:public-content": "node scripts/check-public-content.ts",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",
-    "test:versioning": "node scripts/test-versioning.ts"
+    "test:versioning": "node scripts/test-versioning.ts",
+    "check:toolchain": "node scripts/check-toolchain.ts",
+    "check:changed": "fallow audit --base origin/main --format json --quiet"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",

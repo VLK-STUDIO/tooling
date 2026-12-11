@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { lstatSync, readFileSync } from "node:fs";
-import { isAbsolute, relative, resolve } from "node:path";
+import { isAbsolute, resolve } from "node:path";
+import { localReferences } from "./markdown-links.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const publicPackages = new Set(["@vlkoss/oxc"]);
@@ -37,7 +38,7 @@ if (!archive) {
     const text = readFileSync(file, "utf8");
     checkText({ path, text });
     if (path.endsWith(".md")) {
-      checkLinks({ path, text });
+      localReferences({ file, root, text });
     }
   }
   console.log("Public repository contents passed for " + paths.size + " files.");
@@ -65,22 +66,6 @@ function checkText({ path, text }: { path: string; text: string }) {
   for (const match of text.matchAll(/https?:\/\/[^\s"'<>\x60)]+/g)) {
     const url = new URL(match[0].replace(/[.,;]+$/, ""));
     assert(!url.username && !url.password, "URL credentials in " + path);
-  }
-}
-
-function checkLinks({ path, text }: { path: string; text: string }) {
-  for (const match of text.matchAll(/\]\(([^)]+)\)/g)) {
-    const target = match[1]!;
-    if (target.includes("://") || target.startsWith("#")) {
-      continue;
-    }
-    const file = resolve(root, path, "..", target.split("#")[0]!);
-    const local = relative(root, file);
-    assert(
-      !isAbsolute(local) && local !== ".." && !local.startsWith("../"),
-      "Reference outside repository in " + path,
-    );
-    assert(lstatSync(file).isFile(), "Missing reference in " + path);
   }
 }
 

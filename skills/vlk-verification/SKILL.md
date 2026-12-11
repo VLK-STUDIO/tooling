@@ -1,43 +1,27 @@
 ---
 name: vlk-verification
-description: Build or repair project checks, review agent harnesses, and assess delivered workflows. Use at setup, for delivery or product review, and when checks or agent guidance miss defects.
+description: "Verify delivered workflows, build or repair project checks, or evaluate agent harnesses against their requirements and evidence."
 ---
 
-# Check that the project works
+# Establish evidence for the claim
 
-Use the project's requirements, language, stack and agreed quality criteria. Start with useful checks at setup and extend them as features grow. Review the actual experience of people, product agents and coding agents within the task's scope.
+Identify the requirement, artifact/state under review and an observation that would disprove the claim. Use project-required checks and the complete affected workflow; a milestone or explicit full audit can require broader coverage.
 
-## 1. Decide what would prove or disprove the claim
+Choose evidence appropriate to the delivery claim:
 
-Choose existing checks and runtime observations that could disprove the current claim. At setup or for an explicit full audit, establish the broader baseline; for a change, include project-required checks and the affected workflow. For each important claim, name the expected result, the requirement behind it, the version and state being checked, and an observation that would show failure. Separate missing coverage from broken or ineffective checks.
+- Delivery claims or review handoffs: [evidence contract](references/evidence-contract.md).
+- Selecting checks versus human judgment: [evidence methods](references/evidence.md).
+- UI states, interaction and visual quality: [product review](references/product-review.md).
+- Many inputs or operation histories: [oracle testing](references/oracle-testing.md).
+- Quantitative comparisons: [measurement validity](references/measurement-validity.md).
+- Missing or stale launch/drive recipes: [project verification](references/project-verification.md).
+- Agent instructions, tools, routing or limits: [harness review](references/agent-harness-review.md).
+- Instruction experiments: [guidance trials](references/guidance-trials.md).
 
-A green summary can mean nothing relevant ran. Check test discovery, readiness and the assertions. For delivery claims or review handoffs, read [evidence contract](references/evidence-contract.md).
+Automate stable requirements through the project's types, schemas, lint, dependency checks or behavioral tests. Confirm discovery and execution; a green result with no relevant cases supplies no evidence. For a defect, reproduce the original failure and retain a regression. Use a representative wrong outcome when the check's detection ability is uncertain, including valid cases alongside denials.
 
-Choose the references that answer the current question:
+Use public behavior and actual state as the oracle. A helper, simulated provider, browser fixture and real host establish different boundaries. For judgment, use inspectable artifacts and explicit criteria; specialist skills remain optional and follow their publisher's invocation policy.
 
-- Which checks or human judgments fit: [evidence methods](references/evidence.md).
-- UI states, complete flows, visual review and review cleanup: [product review](references/product-review.md).
-- Many inputs or operation histories: [oracle testing](references/oracle-testing.md). Derive expected results from the contract, independently of the production algorithm.
-- Speed, latency, cost, regressions or evaluation comparisons: [measurement validity](references/measurement-validity.md).
-- Missing or stale instructions for launching and exercising the app: [project verification](references/project-verification.md).
-- Shared agent instructions, tools, routing, context handling or run limits: [agent harness review](references/agent-harness-review.md).
+Use narrow feedback while a draft is changing; reserve broad suites for a stable delivery candidate. Rerun for relevant changes or unresolved failures, not merely to refresh an unchanged result after report edits. Parallel suites need independent state/ports and adequate shared resources; serialize resource-sensitive runs when contention causes interference.
 
-## 2. Make the check useful
-
-Fix justified gaps in local checks for stable requirements that can be checked reliably. Reuse lint, types, schemas, behavior tests, dependency checks or a focused script. Use VLK lint and formatting for TypeScript; departures need a specific reason and the smallest necessary exception.
-
-Exercise public behavior with concrete inputs. For a bug, show the original failure before trusting the fix. When detection itself is uncertain, try a known wrong outcome or controlled fault and confirm the check rejects it. A small reproduction can be enough.
-
-Make routine checks easy to find and run through CLI and CI. Keep runtime evidence focused: interactions, API/CLI results, traces, controlled data or consumer fixtures. State what each observation proves.
-
-For design or other judgment calls, record the intended experience, criteria and reviewable artifacts. Select relevant specialists through skills.sh and their publisher commands under project constraints. Use installed vlk-council when independent perspectives would improve the review.
-
-## 3. Fix, rerun and report
-
-Resolve findings and rerun the affected checks. Report what passed, what failed, what could not run and what remains untested. Name the boundary exercised: a helper test, browser fixture, real host and deployment prove different things.
-
-Keep confirmed decisions and invariants in existing records, with their source, reason and scope. Label hypotheses as unconfirmed. Repair stale checks and discovery links before adding copies. Keep useful fixtures and findings; close owned temporary artifacts and retire their links.
-
-For guidance experiments or repeated failures that suggest changing instructions, read [guidance trials](references/guidance-trials.md). Use installed vlk-feedback for VLK problems or shared improvements. If unavailable, keep the finding and its evidence for later reporting.
-
-Done when current evidence supports the reported result, gaps are fixed or accounted for, and another agent can find and rerun the useful checks.
+Report passed, failed and unavailable evidence, with the covered revision and remaining gaps. Keep useful regressions and findings with their owner; close temporary artifacts. Finish when the claim is supported within explicit limits and another agent can find the relevant checks.

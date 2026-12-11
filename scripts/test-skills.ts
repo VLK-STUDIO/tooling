@@ -9,10 +9,12 @@ import {
   realpathSync,
   rmSync,
   statSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { isAbsolute, join, relative, resolve, sep, win32 } from "node:path";
+import { join, resolve } from "node:path";
+import { validateSkill } from "./skill-contract.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const collection = join(root, "skills");
@@ -20,43 +22,87 @@ const cli = join(root, "node_modules/skills/bin/cli.mjs");
 const temporary = mkdtempSync(join(tmpdir(), "vlk-skills-"));
 
 try {
-  rejectCompanionReferences();
+  rejectBrokenSkills();
   const names = readdirSync(collection);
   const discovered = run(["add", root, "--list"]);
   for (const name of names) {
     const skill = join(collection, name);
-    const entry = readFileSync(join(skill, "SKILL.md"), "utf8");
-    assert(entry.startsWith("---\nname: " + name + "\ndescription: "));
-    assert(/^[a-z0-9-]{1,64}$/.test(name));
     assert(discovered.includes(name));
-    checkLinks({ directory: skill, skillRoot: skill });
+    validateSkill({ directory: skill, name });
     run(["add", root, "--skill", name, "--agent", "claude-code", "codex", "--yes"]);
     const installed = join(temporary, ".agents/skills", name);
     compare({ source: skill, installed });
-    checkLinks({ directory: installed, skillRoot: installed });
+    validateSkill({ directory: installed, name });
     const claude = join(temporary, ".claude/skills", name);
     assert(lstatSync(installed).isDirectory());
     assert(lstatSync(claude).isSymbolicLink());
     assert.equal(realpathSync(claude), realpathSync(installed));
-    checkLinks({ directory: claude, skillRoot: claude });
+    validateSkill({ directory: claude, name });
   }
   console.log(
-    "Skill frontmatter, isolated references, real CLI discovery, shared resources and Claude Code symlinks passed.",
+    "Skill metadata, anchors, resource reachability, broken variants, real CLI discovery and shared installations passed.",
   );
 } finally {
   rmSync(temporary, { recursive: true, force: true });
 }
 
-function rejectCompanionReferences() {
-  const skill = join(temporary, "isolated-skill");
-  const companion = join(temporary, "companion");
-  mkdirSync(skill);
-  mkdirSync(companion);
-  writeFileSync(join(companion, "DETAILS.md"), "A resource owned by another skill.");
-  writeFileSync(join(skill, "SKILL.md"), "[Details](../companion/DETAILS.md)");
-  assert.throws(() => {
-    checkLinks({ directory: skill, skillRoot: skill });
-  }, assert.AssertionError);
+function rejectBrokenSkills() {
+  const directory = join(temporary, "probe");
+  mkdirSync(directory);
+  const entry = join(directory, "SKILL.md");
+  const reference = join(directory, "reference.md");
+  const header = '---\nname: probe\ndescription: "A valid probe."\n---\n# Title\n';
+  const valid =
+    header + "[Self](#title) [Repeat](reference.md#repeat-1) [Unicode](reference.md#caffè)";
+  const verify = () => validateSkill({ directory });
+  writeFileSync(entry, valid);
+  writeFileSync(reference, "# Repeat\n# Repeat\n# Caffè\n");
+  verify();
+  writeFileSync(
+    reference,
+    "# Repeat\n# Repeat\n# Caffè\n```md\n# Hidden\n[Ignored](absent.md)\n```\n",
+  );
+  verify();
+  writeFileSync(entry, header + "[Hidden](reference.md#hidden)");
+  assert.throws(verify, /Missing anchor/);
+  writeFileSync(entry, valid);
+  writeFileSync(reference, "# Repeat\n");
+  assert.throws(verify, /Missing anchor/);
+  writeFileSync(reference, "# Repeat\n# Repeat\n# Caffè\n");
+  writeFileSync(entry, header + "[Missing](missing.md)");
+  assert.throws(verify, /ENOENT/);
+  writeFileSync(entry, header + "[Outside](../outside.md)");
+  assert.throws(verify, /escapes its distribution/);
+  writeFileSync(entry, header + "[Absolute](C:/outside.md)");
+  assert.throws(verify, /Absolute reference/);
+  writeFileSync(entry, header + "[Local file](file:///outside.md)");
+  assert.throws(verify, /Absolute reference/);
+  writeFileSync(entry, valid);
+  const orphan = join(directory, "orphan.md");
+  writeFileSync(orphan, "# Unreachable");
+  assert.throws(verify, /Unreachable skill resource/);
+  rmSync(orphan);
+  const linked = join(directory, "linked.md");
+  symlinkSync(reference, linked);
+  assert.throws(verify, /Symlink inside skill/);
+  rmSync(linked);
+  const license = join(directory, "LICENSE");
+  writeFileSync(license, "Repository licensing owns this notice.");
+  assert.throws(verify, /licensing belongs at repository level/);
+  rmSync(license);
+  writeFileSync(entry, valid.replace("name: probe", "name: wrong"));
+  assert.throws(verify, /Invalid skill metadata/);
+  writeFileSync(entry, valid.replace('"A valid probe."', "Invalid: plain YAML."));
+  assert.throws(verify, /Invalid skill metadata/);
+  writeFileSync(
+    entry,
+    valid.replace('"A valid probe."', JSON.stringify("A valid: quoted description.")),
+  );
+  verify();
+  writeFileSync(entry, valid.replace('"A valid probe."', JSON.stringify("x".repeat(1025))));
+  assert.throws(verify, /Invalid description/);
+  writeFileSync(entry, valid.replace("---\n# Title", "extra: field\n---\n# Title"));
+  assert.throws(verify, /Invalid skill metadata/);
 }
 
 function run(args: string[]) {
@@ -71,32 +117,6 @@ function run(args: string[]) {
   }
   assert.equal(result.status, 0, result.stdout + result.stderr);
   return result.stdout;
-}
-
-function checkLinks({ directory, skillRoot }: { directory: string; skillRoot: string }) {
-  for (const name of readdirSync(directory)) {
-    const path = join(directory, name);
-    if (statSync(path).isDirectory()) {
-      checkLinks({ directory: path, skillRoot });
-      continue;
-    }
-    const content = readFileSync(path, "utf8");
-    assert(!content.includes("/Users/"));
-    for (const match of content.matchAll(/\]\(([^)]+)\)/g)) {
-      const target = match[1]!;
-      assert(!isAbsolute(target) && !win32.isAbsolute(target));
-      if (target.includes("://") || target.startsWith("#")) {
-        continue;
-      }
-      const file = resolve(directory, target.split("#")[0]!);
-      const local = relative(skillRoot, file);
-      assert(
-        !isAbsolute(local) && local !== ".." && !local.startsWith(".." + sep),
-        "Reference escapes its skill distribution: " + path,
-      );
-      assert(statSync(file).isFile());
-    }
-  }
 }
 
 function compare({ source, installed }: { source: string; installed: string }) {

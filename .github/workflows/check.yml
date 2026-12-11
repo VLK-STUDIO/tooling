@@ -25,4 +25,4 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm exec fallow audit --base origin/main --format json --quiet
+      - run: pnpm check:changed
