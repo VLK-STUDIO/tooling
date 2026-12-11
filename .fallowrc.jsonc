@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "minimumVersion": "3.56.0",
+  "publicPackages": ["@vlkoss/oxc"],
+  "includeEntryExports": true,
+  "supportEntry": [
+    "docs/evaluations/workspace-archive/test.mjs",
+    "skills/vlk-verification/examples/readiness.mjs",
+  ],
+  // These exports are intentional examples supplied for agent and human review.
+  "overrides": [
+    {
+      "files": ["docs/evaluations/workspace-archive/**"],
+      "rules": { "unused-exports": "warn" },
+    },
+  ],
+  // These are intentional, repository-specific command/example dependencies.
+  // Playwright is installed only by consumers who run the optional readiness example.
+  // The skills CLI is used by the documented maintainer discovery/install commands.
+  "ignoreDependencies": ["@playwright/test", "skills"],
+}

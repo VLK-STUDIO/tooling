@@ -6,6 +6,8 @@ Use these defaults for new projects. Keep an adopting project's accepted stack. 
 
 Prefer TypeScript, Node.js, and pnpm. Use strict type checking and explicit public interfaces. Adopt `@vlkoss/oxc` lint and formatting presets with their supported Oxc cohort; read the published package guide before configuring them. The package's declared Node support takes precedence over an arbitrary runtime pin.
 
+Pair Oxc's file-level lint and formatting with Fallow's repository-level analysis for TypeScript and JavaScript. Pin Fallow as a root development dependency and configure each repository's workspaces, runtime/support entry points, and externally consumed public packages. Check `fallow list --workspaces`, `fallow list --entry-points`, and `fallow list --plugins` before acting on dead-code findings. Use full reports to triage existing issues and `fallow audit` in CI to gate introduced findings. Keep issue policy and any baseline project-specific. The CLI works across coding-agent hosts; add publisher-owned skills, MCP, or hooks only when the project's agents need them. The npm package requires Node.js 22 or later. See Fallow's [installation](https://fallow.tools/docs/installation/), [monorepo](https://fallow.tools/docs/guides/monorepo/), [adoption](https://fallow.tools/docs/guides/adopt/), and [coding-agent integration](https://fallow.tools/docs/start/first-agent/) guidance.
+
 Departures from VLK lint and formatting defaults are exceptional. Record the actual interoperability or project requirement and the narrowest exception. Preserve meaningful comments through the preset's specifically justified local exceptions. Resolve diagnostics at their cause.
 
 ## Web applications

@@ -24,6 +24,7 @@ The contributor toolchain is pinned:
 | Vitest / Vite                   | 5.1.2 / 8.4.0   |
 | Oxlint / @oxlint/plugins        | 1.95.0 / 1.95.0 |
 | Oxfmt                           | 0.80.0          |
+| Fallow                          | 3.56.0          |
 | skills CLI                      | 1.9.1           |
 | Effect, for the LSP test helper | 4.1.7           |
 | @types/node                     | 26.6.11         |
@@ -39,9 +40,9 @@ pnpm check
 
 pnpm fix runs safe lint fixes before formatting. Formatting still runs after unresolved lint errors, and the combined command retains failure. Fix the root cause of diagnostics; keep exceptions exact, local where required and specifically explained.
 
-pnpm check orchestrates strict types, rule/CLI/LSP tests, lint, formatting, native package boundaries, public-content checks, tarball consumers and skills discovery/installation. It builds required exports first. The distribution checks install temporary consumers outside the repository and require registry access. The Check workflow runs the same checks. A separate manually triggered release workflow stages a checked tarball for npm approval.
+pnpm check orchestrates strict types, rule/CLI/LSP tests, lint, formatting, native package boundaries, public-content checks, tarball consumers and skills discovery/installation. It builds required exports first. The distribution checks install temporary consumers outside the repository and require registry access. The Check workflow runs these checks plus Fallow's changed-code audit against `origin/main`, with full Git history available. A separate manually triggered release workflow stages a checked tarball for npm approval.
 
-For focused feedback, use pnpm typecheck, pnpm test, pnpm test:distribution, pnpm test:skills or pnpm check:public-content. pnpm lint:agent and pnpm lint:json emit structured diagnostics. [Editor setup](docs/editor-setup.md) uses the same pinned binaries and configuration as the CLI.
+For focused feedback, use pnpm typecheck, pnpm test, pnpm test:distribution, pnpm test:skills or pnpm check:public-content. pnpm analyze runs Fallow's full workspace report; `pnpm exec fallow audit --base origin/main --format json --quiet` checks introduced findings against the target branch. Keep the full report separate from `pnpm check` while existing findings are being triaged. pnpm lint:agent and pnpm lint:json emit structured diagnostics. [Editor setup](docs/editor-setup.md) uses the same pinned binaries and configuration as the CLI.
 
 Root TypeScript scripts are compiled separately: Node's native type stripping executes them without checking their types. Report the checks you actually ran and their limits; actual LSP protocol tests do not establish a manual VS Code extension-host/save result. [Validation notes](docs/validation.md) describe existing coverage.
 

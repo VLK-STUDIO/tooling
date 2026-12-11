@@ -10,7 +10,7 @@ export interface TextEdit {
   range: { start: Position; end: Position };
   newText: string;
 }
-export interface Diagnostic {
+interface Diagnostic {
   code: string;
   severity: number;
   message: string;

@@ -20,7 +20,7 @@ Verification's [agent-harness review](../skills/vlk-verification/references/agen
 
 ## Dependency licenses
 
-Oxlint, @oxlint/plugins, Oxfmt and the other development tools retain their own package license and notice metadata. Oxc dependencies use MIT licenses. Effect belongs to the development test harness and is not a runtime dependency of the published lint plugin. Install any optional framework or design skills from their original public publisher under the publisher's terms.
+Oxlint, @oxlint/plugins, Oxfmt, Fallow and the other development tools retain their own package license and notice metadata. Fallow is a root-only development analyzer under its MIT license; its agent skills and integration files remain publisher-owned and are not redistributed here. Oxc dependencies use MIT licenses. Effect belongs to the development test harness and is not a runtime dependency of the published lint plugin. Install any optional framework or design skills from their original public publisher under the publisher's terms.
 
 The authored rules, configurations, test harness and engineering guidance are licensed under [MIT](../LICENSE), copyright 2026 VLK Studio, with upstream attribution recorded above. The npm package carries its LICENSE file. Skill folders contain instructions and supporting resources without license metadata or license files; licensing and provenance are documented at repository level. Third-party dependencies retain their own terms.
 
