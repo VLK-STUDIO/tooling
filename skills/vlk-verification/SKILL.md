@@ -1,6 +1,6 @@
 ---
 name: vlk-verification
-description: Build or repair checks that show a project works. Use at setup, for delivery or product review, and when checks miss defects or no longer match the app.
+description: Build or repair project checks, review agent harnesses, and assess delivered workflows. Use at setup, for delivery or product review, and when checks or agent guidance miss defects.
 ---
 
 # Check that the project works
@@ -9,7 +9,7 @@ Use the project's requirements, language, stack and agreed quality criteria. Sta
 
 ## 1. Decide what would prove or disprove the claim
 
-Run existing commands and CI checks, and try the available runtime. For each important claim, name the expected result, the requirement behind it, the version and state being checked, and an observation that would show failure. Separate missing coverage from broken or ineffective checks.
+Choose existing checks and runtime observations that could disprove the current claim. At setup or for an explicit full audit, establish the broader baseline; for a change, include project-required checks and the affected workflow. For each important claim, name the expected result, the requirement behind it, the version and state being checked, and an observation that would show failure. Separate missing coverage from broken or ineffective checks.
 
 A green summary can mean nothing relevant ran. Check test discovery, readiness and the assertions. For delivery claims or review handoffs, read [evidence contract](references/evidence-contract.md).
 
@@ -20,6 +20,7 @@ Choose the references that answer the current question:
 - Many inputs or operation histories: [oracle testing](references/oracle-testing.md). Derive expected results from the contract, independently of the production algorithm.
 - Speed, latency, cost, regressions or evaluation comparisons: [measurement validity](references/measurement-validity.md).
 - Missing or stale instructions for launching and exercising the app: [project verification](references/project-verification.md).
+- Shared agent instructions, tools, routing, context handling or run limits: [agent harness review](references/agent-harness-review.md).
 
 ## 2. Make the check useful
 

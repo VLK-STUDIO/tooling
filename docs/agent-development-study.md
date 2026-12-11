@@ -1,6 +1,6 @@
 # Agent-driven development system study
 
-Studied on 5 December 2026. This is an original research and design record. The delivery-v1 candidate described below is experimental; proposed controls and experiments are not a general release policy. Existing project decisions and published package/skill contracts remain authoritative outside explicitly selected candidate trials.
+Initial study on 5 December 2026; follow-up research on 11 December 2026. This is an original research and design record. The delivery-v1 candidate described below is experimental; proposed controls and experiments are not a general release policy. Existing project decisions and published package/skill contracts remain authoritative outside explicitly selected candidate trials.
 
 ## Agreed purpose and autonomy
 
@@ -109,6 +109,8 @@ Every meaningful task assesses applicability across the principles. This is a co
 These hypotheses are composable: skill packaging and deterministic enforcement solve different problems. A new skill earns its place when an independent user request or another workflow needs its distinct procedure and result. A principle alone does not imply a new skill.
 
 Possible specialist outputs are a product task/interaction proposal, a threat model with concrete enforced boundaries, a working feedback capability, and an independent readiness review. Testing is one evidence method; Oracles belongs with model-based/property/mutation testing guidance unless a separate workflow demonstrates an independent need. Existing publisher skills supply version-matching implementation details rather than being copied into competing VLK instructions.
+
+The 11 December follow-up read Anthropic's [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) and its linked [Claude API harness audit](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md). It applied the transferable inventory and provenance method as a provider-neutral review reference in `vlk-verification` and narrowed two guidance lines that could trigger irrelevant verification on ordinary changes. No runtime or model settings changed. No cross-provider task trial was run, so the reference's invocation and behavioral value remain unmeasured.
 
 Host behavior matters: the portable Agent Skills format does not standardize every invocation control. Current Codex documentation uses agents/openai.yaml policy.allow_implicit_invocation; Claude and publisher collections may use different metadata. Verify actual supported hosts and installations rather than infer enforcement from a field name.
 

@@ -40,7 +40,7 @@ Read matching installed docs/types before version-sensitive integration. Follow 
 
 ## 4. Check the whole affected workflow
 
-Use installed vlk-verification for missing checks, runtime evidence or product review. Exercise success, denial, failure and recovery. State what ran: unit, protocol and simulated editor checks do not prove live-provider, deployment or extension-host save behavior.
+Use installed vlk-verification for missing checks, runtime evidence or product review. Choose evidence for affected requirements, including denial, failure or recovery when the change touches them. State what ran: unit, protocol and simulated editor checks do not prove live-provider, deployment or extension-host save behavior.
 
 Passing checks is the baseline. Review and refine the actual result for correctness, performance, design, usability, coding-agent experience and maintainability where they apply.
 

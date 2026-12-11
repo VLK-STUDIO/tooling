@@ -36,7 +36,7 @@ If repeated fixes fail the same check, **test the premise** before patching agai
 
 Keep a rerunnable probe when it makes diagnosis or future checks easier.
 
-Exercise the affected success, denial, failure, interruption and recovery paths. Check which inputs, files and boundaries the tests reached. Report missing prerequisites and distinguish helper, fixture, live-host and deployment evidence.
+Exercise success and the denied, failed, interrupted or recovery paths the change can affect. Check which inputs, files and boundaries the tests reached. Report missing prerequisites and distinguish helper, fixture, live-host and deployment evidence.
 
 ## 4. Review and explain the result
 

@@ -71,7 +71,7 @@ The package supports Node >=26.13.0 <27 with Oxlint/@oxlint/plugins 1.95.0 and O
 | Skill                                                  | Responsibility                                                                                                                         |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | [vlk-project-start](skills/vlk-project-start/SKILL.md) | A short guided setup selecting the project profile, stack, supporting skills, guidance, and initial feedback.                          |
-| [vlk-verification](skills/vlk-verification/SKILL.md)   | Working checks and observations that let agents evaluate correctness, performance, design, architecture, and their own output.         |
+| [vlk-verification](skills/vlk-verification/SKILL.md)   | Checks, workflow evidence and agent-harness reviews for correctness, performance, design, architecture and delivery quality.           |
 | [vlk-feedback](skills/vlk-feedback/SKILL.md)           | Actionable VLK tooling defect reports and improvement proposals from development incidents or requested session retrospectives.        |
 | [vlk-engineering](skills/vlk-engineering/SKILL.md)     | Cohesive modules, public contracts, truthful outcomes, first-class agent interfaces, and excellent product delivery.                   |
 | [vlk-council](skills/vlk-council/SKILL.md)             | Same-model independent alternatives or parallel specialist evaluations, followed by critique, accountable synthesis, and verification. |

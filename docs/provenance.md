@@ -16,6 +16,8 @@ The engineering product-craft and verification product-review references compose
 
 Engineering's problem-framing, premise-testing and change-impact methods, and verification's measurement, project-recipe and controlled-trial methods adapt the public pstack guidance inspected at [revision e47f6af1606775691aa53350127c70f156b16fd4](https://github.com/cursor/plugins/tree/e47f6af1606775691aa53350127c70f156b16fd4/pstack/skills). The [source survey](pstack-skill-study.md) records that review; the distributed references identify their sources. VLK supplies original portable instructions rather than upstream files, model settings, scripts or platform adapters.
 
+Verification's [agent-harness review](../skills/vlk-verification/references/agent-harness-review.md) also draws on Anthropic's [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) and its linked [Claude API harness audit](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md). VLK keeps the provider-specific benchmarks and API instructions upstream and adapts only the audit questions that apply across coding-agent hosts.
+
 ## Dependency licenses
 
 Oxlint, @oxlint/plugins, Oxfmt and the other development tools retain their own package license and notice metadata. Oxc dependencies use MIT licenses. Effect belongs to the development test harness and is not a runtime dependency of the published lint plugin. Install any optional framework or design skills from their original public publisher under the publisher's terms.
