@@ -11,6 +11,7 @@
     "//#format": { "dependsOn": ["//#lint:fix"], "cache": false },
     "//#format:check": { "dependsOn": ["@vlkoss/oxc#build"], "cache": false },
     "//#check:boundaries": { "cache": false },
+    "//#check:toolchain": { "cache": false },
     "//#check:public-content": { "cache": false },
     "//#test:distribution": { "dependsOn": ["@vlkoss/oxc#build"], "cache": false },
     "//#test:skills": { "cache": false },

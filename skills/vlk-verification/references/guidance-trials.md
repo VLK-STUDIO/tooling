@@ -13,8 +13,6 @@ Choose the trial type:
 
 Use isolated task environments and artifacts. A worktree isolates source, not ports, credentials, test state or external effects. Preserve host invocation policy and required disclosures. An unpublished candidate is an explicit experimental override; restoration/reinstallation must preserve or deliberately reapply its verified content.
 
-Completion: the baseline, candidate, requirements and permitted effects are identifiable, with exploratory and controlled evidence distinguished.
-
 ## Record corrections and attribution
 
 For a material intervention, retain task/stage, observable event, correction source, cause, actual fix and evidence that it helped. Use concise project records and sanitized artifacts; avoid logging every interaction.
@@ -22,8 +20,6 @@ For a material intervention, retain task/stage, observable event, correction sou
 Separate missed discovery, unclear guidance, missing tooling, implementation/library defects, unresolved product policy and contextual preferences. Correct the owner. A necessary decision or required approval is not friction to remove; a one-off preference is not a universal rule.
 
 Make each candidate revision explicit. Retain the usable implementation while testing a fresh replay rather than repeatedly rebuilding without a comparison question.
-
-Completion: observations identify a supported correction and its owning guidance, tool, code or product decision.
 
 ## Compare and promote
 

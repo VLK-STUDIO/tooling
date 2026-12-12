@@ -1,53 +1,29 @@
 # Choose evidence for the claim
 
-Use repeatable checks for stable requirements and inspectable evidence for judgment. A mechanical proxy proves the property it measures; combine it with a workflow review when the broader quality claim needs more.
+Use repeatable checks for stable requirements and inspectable artifacts for judgment. A proxy establishes the property it measures; broader claims need the corresponding workflow.
 
-## Working methods
+| Concern          | Deterministic or measured evidence                                | Judgment that remains                                    |
+| ---------------- | ----------------------------------------------------------------- | -------------------------------------------------------- |
+| Correctness      | Types, schemas, behavioral/contract tests                         | Whether the contract satisfies domain intent.            |
+| Architecture/DX  | Declared boundaries, packed consumers, real CLI/build paths       | Cohesion, interface depth and ease of change.            |
+| Agent usability  | Discovery, input/output contracts, allowed/denied actions         | Can the agent understand and complete the intended task? |
+| Performance      | Representative benchmarks, traces, bundle/query measurements      | Whether delay disrupts the user's task.                  |
+| UI/motion        | Content, geometry, keyboard/focus, accessibility and state checks | Hierarchy, purposeful motion and product fit.            |
+| Public discovery | Served content, metadata/links, JSON-LD validation                | Useful answers and observed discovery.                   |
+| AI capabilities  | Evaluation cases, contract checks, latency/cost measurements      | Semantic usefulness and user control.                    |
 
-| Concern             | Executable or measured evidence                                                       | Judgment and observation                                                         |
-| ------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Correctness         | Types, schemas, behavioral and contract tests                                         | Whether outcomes satisfy the actual domain requirement.                          |
-| Architecture and DX | Declared boundaries, public consumer fixtures, real CLI/build paths                   | Cohesion, interface depth, navigability, ease of change, and useful failures.    |
-| Agent usability     | Capability discovery, structured inputs/outcomes, agent action and permission cases   | Can an agent find, understand, perform, and confirm the intended workflow?       |
-| Performance         | Repeatable representative benchmarks, traces, bundle or query measurements            | Responsiveness and whether delays disrupt the task.                              |
-| UI, UX, and motion  | Keyboard/focus checks, accessibility checks, states, recordings, reduced-motion cases | Hierarchy, consistency, recovery, purposeful motion, and fit to the product.     |
-| Public discovery    | Rendered content, metadata, canonical/link checks, structured-data validation         | Clear answers, accurate entities, useful content, and observed discovery.        |
-| AI capabilities     | Representative evaluation cases, tool/contract checks, latency and cost measurements  | Task success, output usefulness, user control, and fit of the interaction model. |
+Define expected behavior independently of implementation. Give a check meaningful failure status and useful diagnostics. Bind observations to the actual revision, fixture, state and environment. A visible loading shell cannot establish loaded content; assert the intended value or outcome before its geometry. Use [product review](product-review.md) for UI evidence and [measurement validity](measurement-validity.md) for numbers.
 
-Record expected behavior and useful failure signals before implementing a check. Choose project-specific budgets and datasets from representative workflows. A script should return a meaningful failing status, identify the affected capability, and preserve the original diagnostic.
+## Choose the real boundary
 
-Bind runtime evidence to the fixture, state, environment and revision it actually evaluated. A visible shell is insufficient evidence of loaded content; assert the intended record, value or outcome before testing its geometry. Check loading, empty, failed and partially applied states as separately identified cases. For UI review, use [product review](product-review.md) for readiness, craft passes and artifact closure.
+For packages, use clean built/packed consumers; for CLIs, exercise configuration discovery, diagnostics, exit status and cleanup. Runtime type stripping requires a separate compilation check. Inspect whether actual navigation leads to the owner and whether failures guide investigation.
 
-## Human and agent interfaces
+For human and agent interfaces, exercise discovery, allowed/denied actions, cancellation and confirmed state through their public paths. Shared domain execution and current authorization remain authoritative. A bridge test cannot establish keyboard behavior or live WebMCP host operation; label the exercised layer.
 
-For backend MCP or other agent entry points, exercise discovery, valid and invalid requests, allowed and denied operations, observable state, and confirmed outcomes. Verify that the real interface reaches the shared domain path and current authorization. An agent-facing callback acknowledgement can differ from business completion.
+For public pages, inspect served content, canonical identities, links and intended indexability. Validate structured data against its vocabulary and visible facts. Crawling, indexing and answer citations require search-service observations beyond local markup.
 
-For UI SDK, check that relevant controls appear with meaningful names and usable actions, that choices can be discovered, and that agent changes reach the same state and validation as human changes. Verify final values and outcomes, including cancelled changes, instead of relying only on an action's success flag.
+For AI flows, evaluate representative intentions, unsupported requests, failures and recovery. Record model/provider, prompt/tool revision, cases and variability. Controlled providers can test contracts/state; live semantic claims need actual provider runs. One successful prompt does not establish general quality.
 
-Exercise keyboard, focus, pointer, and accessibility behavior through their own interfaces too. Agent actions do not establish that keyboard handling works. Bridge tests do not establish real browser WebMCP registration or host operation. Record which layer was exercised.
+## Close the evidence
 
-## Architecture and coding-agent DX
-
-Validate the public interfaces agents and other consumers use. For a package, exercise a clean built or packed consumer. For a CLI, inspect exit codes, structured diagnostics, configuration discovery, and cleanup. Keep type checking separate from execution when a runtime only strips types.
-
-Review whether module names and documentation lead to the owning capability, whether contracts expose the needed outcomes, and whether errors guide the next investigation. Use actual navigation or consumer tasks to reveal confusing interfaces.
-
-## Public pages
-
-Check the served or rendered public page, its meaningful text, metadata, canonical URL, internal links, and intended crawl/index settings. Validate Schema.org JSON-LD against relevant vocabulary and the chosen search service's requirements, and ensure it matches visible facts. Exercise the deployment path when a serving or templating claim depends on it.
-
-Use search-service observations for indexing, rich results, and answer-engine citations. Local markup checks establish technical properties; report observed discovery separately.
-
-## AI-native product flows
-
-Evaluate representative user intentions, useful outcomes, clarification, unsupported requests, uncertain output, failures, and recovery. Capture model/provider, prompt and tool revisions, the cases exercised, and the environment. Judge semantic outcomes and the user's task rather than incidental wording.
-
-Use controlled providers for repeatable contract and state tests, and actual provider runs for claims about live model quality when authorized and available. Report the sample and variability; deterministic fixtures and one successful prompt do not establish general quality.
-
-Compare interaction directions through working workflows. Inspect progress, previews, correction, cancellation, and confirmation where they matter. Combine behavioral checks, evaluation cases, measured responsiveness, and design review.
-
-## Feedback is complete when
-
-The agent can run the relevant method, recognize a material failure, inspect enough evidence to diagnose it, refine the result, and report the verified scope accurately. Run the applicable checks again after material changes. Expand verification when a new failure or unresolved claim requires it.
-
-Keep durable findings and regression fixtures discoverable. Give temporary outputs explicit ownership and retention decisions; retire links when their targets are removed. A retained artifact must remain accessible under the project's privacy and storage constraints.
+The result should support diagnosis and delivery within explicit limits. Rerun affected checks after material changes or unresolved failures, broadening only when the claim requires it. Keep regressions and findings discoverable. Give temporary outputs ownership and retention decisions, retire removed links and preserve privacy.

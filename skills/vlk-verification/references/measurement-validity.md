@@ -18,6 +18,8 @@ Compare like conditions: production/debug modes, versions, data, configuration, 
 
 For agent or AI evaluations, separate task correctness from stylistic judgment. Check case selection, actual guidance access and whether every assigned run completed the task. Track hard failures independently; a favorable aggregate score cannot offset privacy or authorization failures. Read [guidance trials](guidance-trials.md) for controlled instruction comparisons.
 
+For coding interactions, distinguish time to the first useful runnable draft from time to verified delivery. Count repeated checks, failures, tool/setup waits and human decision gaps separately. A faster draft with more corrective work is not necessarily a faster delivery; command durations alone cannot explain the entire interaction.
+
 ## Report the supported conclusion
 
 Give the outcome as improved, regressed, no measurable difference or inconclusive, with the unit, workload, revisions, sample, spread and known limiting mechanism. Link detailed runs rather than overloading the summary. State unavailable checks and alternative explanations; neither a plausible story nor a single good run establishes a general improvement.
