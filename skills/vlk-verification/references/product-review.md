@@ -22,6 +22,8 @@ For motion, assess purpose, frequency, input path, interruption, reversal and fr
 
 Try unfamiliar instrumentation on a small flow when its operation is uncertain. Record conditions that affect the comparison; controlled delay or CPU throttling establishes only that simulation. Preserve human outcome checks through the product interface and agent outcome checks through the capability's structured operation, across the flow's normal, cancelled and recovery paths.
 
+If an action navigates away before returning a result, use [independent outcome checks](project-verification.md) across the navigation.
+
 ## Close the review
 
 Review the final integrated experience against agreed criteria, including hierarchy, readability, responsiveness and truthful outcomes. Fix at the owning capability; keep contextual tradeoffs explicit.
