@@ -20,7 +20,7 @@ Test useful allowed behavior alongside denials so safety does not arise solely f
 
 Separate observed success, failure, blocked prerequisites and untested claims. Identify the boundary: helper, controlled provider, browser fixture, actual host or deployment. A screenshot does not prove a complete workflow; a helper test does not prove another adapter's authorization.
 
-Combine explicit criteria, inspectable artifacts and contextual judgment for UX/architecture. Use representative semantic outcomes and corrections for AI. For agent surfaces, exercise discovery, allowed/denied actions, cancellation and confirmed state.
+Combine explicit criteria, inspectable artifacts and contextual judgment for UX/architecture. Use representative semantic outcomes and corrections for AI. For product capabilities, identify both entry points and compare observed results under equivalent permissions. Include denials and recovery where relevant. Flag any outcome available to only one audience.
 
 Keep hard authority/privacy failures separate from aggregate scores. Numerical budgets must be accepted requirements or measured observations; read [measurement validity](measurement-validity.md) before a quantitative conclusion. Unmeasured targets remain proposals.
 

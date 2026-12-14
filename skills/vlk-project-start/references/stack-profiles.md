@@ -2,6 +2,8 @@
 
 Use these defaults for new projects. Keep an adopting project's accepted stack. Choose versions against current publisher guidance and installed APIs; a package's compatible runtime and dependency cohort constrain the choice. A preference earns a departure when concrete requirements justify it.
 
+For product workflows, prefer a supported structured interface such as MCP, WebMCP, a typed API or a CLI. Share domain rules and enforce current authorization across interfaces. One surface can serve both audiences when each can discover the operation, invoke it, and confirm the outcome. Keep build, check, and navigation paths discoverable for coding agents.
+
 ## TypeScript foundation
 
 Prefer TypeScript, Node.js, and pnpm. Use strict type checking and explicit public interfaces. Adopt `@vlkoss/oxc` lint and formatting presets with their supported Oxc cohort; read the published package guide before configuring them. The package's declared Node support takes precedence over an arbitrary runtime pin.
@@ -31,15 +33,13 @@ Keep mechanical rules in those configurations. Record accepted interoperability 
 
 Install Cue and its companion skill in every React web app using this profile. Use the [supporting-skill catalog](skill-catalog.md) for the publisher source and installation command. See frontend guidance for the Cue and UI SDK responsibilities.
 
-Treat agents as first-class users during feature design. Assess useful backend MCP surfaces, browser WebMCP support through UI SDK, and coding-agent DX. Shared domain operations and permissions govern every interface.
-
 For public pages, plan SEO and AEO/GEO, including truthful Schema.org JSON-LD that matches visible content. For AI capabilities, explore interaction models that make AI a distinctive, useful part of the product. Select the relevant design, discovery, and AI implementation guidance.
 
 ## Backend services
 
 Use the TypeScript foundation and Effect. Prefer PostgreSQL, Drizzle, Better Auth, and Permix when persistence, identity, and authorization are required; use their verified Effect integrations. Prefer Railway hosting and native IaC for supported services and resources.
 
-Choose HTTP, CLI, MCP tools/resources, or other entry points from consumers' workflows. An MCP surface should improve agent discovery or use. Give each interface the same authoritative domain path and typed outcomes.
+Use HTTP, a CLI, MCP tools and resources, or another discoverable entry point as the service's structured operation. Give every interface the same authoritative domain path and typed outcomes.
 
 Use Effect for in-process work. Select a durable queue or workflow engine when persistence, retries, ordering, or restart recovery require one. Establish the required delivery and idempotency semantics before choosing the engine.
 

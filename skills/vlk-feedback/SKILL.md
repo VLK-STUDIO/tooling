@@ -1,16 +1,12 @@
 ---
 name: vlk-feedback
-description: "Prepare actionable reports for observed VLK tooling defects, adoption friction or a requested development-session retrospective."
+description: "Prepare reports for observed VLK tooling defects, adoption friction or a requested development-session retrospective."
 ---
 
 # Improve VLK tooling
 
-Capture the task, affected package/skill, expected and actual behavior, impact and relevant revision/configuration. Preserve the project's intent and keep work moving through an authorized fix or workaround. Use vlk-verification for project checks; for a retrospective read [session review](references/session-review.md).
+For retrospectives use [session review](references/session-review.md). For an incident, verify what was active. Capture task, versions, expected and actual behavior, impact and workaround. Separate observations, supported causes and hypotheses.
 
-Separate observation, supported cause and improvement hypothesis. Verify that the VLK configuration or guidance was active. Attribute the problem to its owner: package/distribution, guidance, missing shared capability or application/dependency policy. A local preference belongs to its project.
+Find the earliest place to prevent recurrence. A local launch command belongs in the project. Broken installation across clean consumers belongs in VLK. Prefer a regression with a failing case and valid control. For guidance, name the behavior a trial should change. A single defect merits reporting even without a fix.
 
-Before proposing shared enforcement, identify its invariant, valid cases, exceptions and false-positive boundary. Prefer a code/configuration/check improvement over another reminder when it can prevent the failure. A defect needs no repeated incident or proposed fix to merit reporting.
-
-Search open and closed [VLK issues](https://github.com/VLK-STUDIO/tooling/issues) by symptom and affected capability. Distinguish duplicates, related decisions and regressions; disclose unavailable search. Prepare a concise report with evidence/reproduction limits, versions, cause/confidence, workaround and compatibility concerns.
-
-Use generic examples and public entry points; retain raw transcripts locally and sanitize private identifiers, paths and data. File or update an issue only within the user's request or existing contribution authority; otherwise leave a complete draft. Finish with evidence, owner, duplicate disposition and an issue URL or reviewable draft for each finding.
+Search open and closed [VLK issues](https://github.com/VLK-STUDIO/tooling/issues) by symptom. Distinguish duplicates and regressions or disclose unavailable search. Keep transcripts private. Prepare a sanitized draft with owner, reproduction limits, evidence and compatibility concerns. File or update only with authorization and return the issue link or draft.

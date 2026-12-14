@@ -18,7 +18,7 @@
     "test": "turbo run test",
     "check:boundaries": "turbo boundaries",
     "test:distribution": "pnpm --filter @vlkoss/oxc test:distribution",
-    "test:skills": "node scripts/test-skills.ts",
+    "test:skills": "node scripts/test-skills.ts && node docs/evaluations/calendar/trials.mjs",
     "check": "turbo run typecheck typecheck:root test lint format:check check:boundaries check:toolchain check:public-content test:distribution test:skills test:versioning --continue=dependencies-successful",
     "check:public-content": "node scripts/check-public-content.ts",
     "changeset": "changeset",

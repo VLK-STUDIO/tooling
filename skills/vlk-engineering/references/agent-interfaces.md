@@ -1,20 +1,25 @@
-# Agents are first-class users
+# Parity between people and agents
 
-For every meaningful app capability, consider people using the product, agents using it, and coding agents maintaining it. Include their workflows while designing the feature, its contracts, and its feedback.
+For every new or changed product capability, start with the outcome and the role entitled to it. Trace the task in both directions. What can a person do that an agent cannot? What can an agent do that a person cannot? Include reads, choices, corrections and recovery. A visual change alone needs no corresponding tool.
 
-## Design the agent workflow
+## Design both paths together
 
-Establish what an agent must discover, read, change, and confirm. Use domain names, descriptive schemas, discoverable allowed choices, observable state, and structured outcomes. Make validation failures, denials, unavailability, partial completion, and uncertain external outcomes distinguishable.
+- Identify how a person discovers the task, makes decisions and checks the result in the product without needing an agent.
+- Starting with the same task and permitted context, show how an agent finds the operation, obtains valid inputs, invokes it and verifies the result without driving the screen. Give operations domain names, input schemas and structured results. Expose relevant choices and identifiers within the caller's scope.
+- Reuse a supported API, CLI, MCP tool or other structured interface when it covers the task. A documented CLI with machine-readable output can serve both audiences. A private function or an endpoint only known to the implementer leaves a discovery gap.
+- Route both paths through the same domain rules. Enforce current permissions, delegation limits and data visibility at execution. If a person must approve, let the agent request approval, observe the decision and continue only as authorized. Read [security boundaries](security-boundaries.md) for sensitive actions.
 
-Choose actor identity and delegation from the project's policy. Agent entry points use the same domain operations, current authorization, and data visibility as other interfaces. Preserve useful minimal observations and operation ownership.
+For example, when adding rescheduling, a person can choose a booking and a new time in the calendar. An agent needs to find the booking, list available times and submit the change using the returned identifiers. If the slot fills, both paths must reveal the conflict and let the caller choose again. A successful change must appear in both the calendar and a fresh booking query. If the agent later gains an option to notify attendees, check that a person can make that choice too.
 
-Completion: an agent can identify the capability, understand its inputs and effects, perform the allowed operation, and inspect its actual outcome.
+## Verify the outcome
+
+Run the same acceptance scenario through each supported path from equivalent starting states. Compare the resulting state and side effects, including relevant denials, cancellation, partial success and uncertain outcomes. For shared state, read each change back through the other interface. Keep repeatable comparisons in the project's workflow tests.
+
+Treat a missing path as a delivery gap. Identify the affected task, any explicit project constraint and what remains unavailable. Screen automation exercises the human interface only.
 
 ## Backend MCP and other interfaces
 
-Assess MCP during feature design when tools, resources, or their discovery improve the agent workflow. A well-described API or CLI may already serve the consumer; choose the surface that makes the task clear and reliable. Record the reason for the choice.
-
-Expose meaningful domain capabilities through supported MCP primitives and public contracts. Tool descriptions and input/output schemas should explain useful actions and their results. Resources should provide relevant, scoped context. Keep the adapter thin and invoke the shared domain implementation.
+When the structured operation is MCP, expose the domain capability through supported MCP primitives and public contracts. Tool descriptions and input/output schemas should explain useful actions and their results. Resources should provide relevant, scoped context. Keep the adapter thin and invoke the shared domain implementation.
 
 Read matching SDK types and the current [MCP specification](https://modelcontextprotocol.io/specification/latest) before implementing protocol-sensitive behavior. Exercise discovery, requests, authorization, errors, cancellation, and completion at the real interface boundary.
 
@@ -24,7 +29,7 @@ Read the installed UI SDK framework index and the relevant component and agent p
 
 Give controls meaningful accessible names and discoverable choices. Expose custom primitive actions deliberately. Keep state changes and validation in supported change callbacks: agent API actions can bypass pointer and keyboard handlers. Ensure the app sees and can govern the resulting change.
 
-Build the browser agent bridge and supported WebMCP registration into the interface. Preserve the project's confirmation, sensitive-field, and visibility rules. Observe the final state and domain outcome after an action, including cancellation and partial success.
+For a browser agent interface, wire the bridge and supported WebMCP registration to the domain operations. Check that the exposed actions cover the complete task. Preserve the project's confirmation, sensitive-field, and visibility rules. Observe the final state and domain outcome after an action, including cancellation and partial success.
 
 Check human keyboard, focus, pointer, and accessibility behavior independently of agent actions. Verify control discovery and agent flows through the bridge. Verify WebMCP registration and operation in a supporting browser/host when claiming live WebMCP behavior; report bridge or simulated checks as the layer they actually establish.
 

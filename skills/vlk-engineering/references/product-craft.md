@@ -2,6 +2,14 @@
 
 Use this reference for UI direction, motion or recurring design corrections. The project owns its component system, tokens, personality and accepted behavior.
 
+## Start with the decision
+
+Identify what someone needs to recognize, decide and do next. Walk the shortest safe path with realistic data. Remove steps that only expose implementation details. Keep consequences visible before commitment and preserve useful input when the action fails.
+
+For example, when a chosen slot fills, keep the booking, date and timezone in view, explain what changed and offer nearby available times. Check whether a keyboard user can recover without restarting. Compare an unfamiliar first visit with the repeated task of an experienced user.
+
+Review the result at actual size. Can someone distinguish similar records, spot the primary action and understand what is final? Use hierarchy, spacing and the product's visual language to answer those questions before adding decoration.
+
 ## Select the missing capability
 
 Use [Emil Kowalski's publisher listings](https://skills.sh/emilkowalski/skills) to select a specialist whose task fits the observed gap. The [AI for UI index](https://aiforui.dev/skills) supplies live examples. Read the actual selected instructions, supporting resources and invocation policy; a website summary can omit constraints.

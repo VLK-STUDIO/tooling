@@ -1,16 +1,14 @@
 ---
 name: vlk-council
-description: "Compare independent approaches or specialist assessments when disagreement or uncertainty could change an important decision."
+description: "Compare independent approaches or specialist reviews when uncertainty could change an important decision."
 ---
 
-# Use independent perspectives
+# Resolve a consequential disagreement
 
-Choose the smallest useful group supported and authorized by the runtime. Use the current model unless another is requested or justified and authorized. If delegation is unavailable, assess the perspectives yourself and disclose that they were not independent.
+Identify which decision could change. Skip routine work. Use the smallest authorized group and the current model unless a different choice is authorized and justified. If delegation is unavailable, disclose that your own perspectives lack independence.
 
-Give participants the same goal, accepted constraints, sources, fixed artifact and criteria. For alternatives, name genuinely different strategies; for reviews, assign concrete concerns. Ask for findings or working artifacts with evidence and unresolved questions. Keep writable alternatives isolated and name one integration owner.
+Give everyone the same goal, constraints, sources, revision and criteria. Assign distinct strategies or review concerns. Isolate writable alternatives. Collect initial evidence before sharing preferences or other findings.
 
-Collect initial results before sharing preferred answers or other participants' reasoning. Independence reduces anchoring; agreement can still reflect a shared blind spot. Resolve consequential disagreements through contracts, source evidence, counterexamples or measurements. Preserve supported static findings when execution is unavailable.
+Resolve disagreement through contracts, counterexamples or measurements. Retain supported static findings when execution is unavailable. The user owns product preferences. One lead integrates the result, verifies the complete workflow and closes temporary alternatives.
 
-Choose a maintainable base or account for supported review findings. The user owns product preferences; the lead owns integration. Verify the integrated workflow against shared criteria, since individually passing pieces can fail together.
-
-Retain the chosen rationale and useful evidence, close owned alternatives, and report unresolved disagreements and limits. Finish once a reviewable integrated result addresses the material decision; routine work needs no council.
+Report the rationale, unresolved risks and what the extra review contributed, such as a reproduced defect or a decision reversed. Include observed cost where available. Reconsider repeated reviews that only restate the same reasoning.
