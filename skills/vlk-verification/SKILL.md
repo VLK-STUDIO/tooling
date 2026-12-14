@@ -11,6 +11,7 @@ For each changed product capability, verify the same task through the human inte
 
 Choose evidence appropriate to the delivery claim:
 
+- Broad audit or cleanup → [coverage and scope](references/evidence-contract.md#check-review-coverage).
 - Delivery claims or review handoffs: [evidence contract](references/evidence-contract.md).
 - Selecting checks versus human judgment: [evidence methods](references/evidence.md).
 - UI states, interaction and visual quality: [product review](references/product-review.md).
@@ -21,5 +22,7 @@ Choose evidence appropriate to the delivery claim:
 - Instruction experiments: [guidance trials](references/guidance-trials.md).
 
 Confirm the intended cases ran. For a bug, reproduce the failure and keep a regression. If detection is uncertain, try a plausible wrong result alongside a valid case. Preserve the original criterion when repairing checks.
+
+Run resource-intensive suites separately when contention can distort results. Reuse earlier evidence only when subsequent changes preserve the tested boundary.
 
 Report the revision, observed outcomes, failures and untested boundaries. Distinguish fixtures, public consumers and live hosts. Keep reusable evidence with its owner and close temporary resources.

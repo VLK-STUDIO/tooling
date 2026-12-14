@@ -106,6 +106,7 @@ The five skills select focused methods from the observed problem:
 
 | Request                                                                             | Skill and method                                                                                      |
 | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| "Review the whole repository and explain what remains unchecked."                   | vlk-engineering: [comprehensive review](skills/vlk-engineering/references/comprehensive-review.md).   |
 | "Clarify which problem this request describes before implementing it."              | vlk-engineering: [problem framing](skills/vlk-engineering/references/problem-framing.md).             |
 | "These fixes keep failing; test the assumption they share."                         | vlk-engineering: [development process](skills/vlk-engineering/references/development-process.md).     |
 | "What could this contract change break outside its callers?"                        | vlk-engineering: [change impact](skills/vlk-engineering/references/change-impact.md).                 |

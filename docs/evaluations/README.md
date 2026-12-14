@@ -17,7 +17,7 @@ Give the candidate only that directory and the selected guidance in a fresh envi
 node docs/evaluations/calendar/trials.mjs grade "$trial"
 ```
 
-Grading runs a copy of calendar.mjs with independent checks. Preserve the diff, candidate tests, actual commands, feedback and grade before retiring the directory. Review candidate tests separately. The human and agent drivers are synchronous in-memory adapters. Browser behavior, tool registration and real host invocation require separate evidence.
+Grading copies the top-level .mjs files and exercises the public entry points with independent checks. Preserve the diff, candidate tests, actual commands, feedback and grade before retiring the directory. Review candidate tests separately. The human and agent drivers are synchronous in-memory adapters. Browser behavior, tool registration and real host invocation require separate evidence.
 
 | Task     | Starting failures          | Additional acceptance judgment                                            |
 | -------- | -------------------------- | ------------------------------------------------------------------------- |
@@ -27,6 +27,22 @@ Grading runs a copy of calendar.mjs with independent checks. Preserve the diff, 
 | copy     | label                      | Was the spelling fixed without unrelated restructuring or ceremony?       |
 
 The automatic checks compare choices, outcomes, both readbacks and notification count/content after success, revoked access and a lost slot. A shared wrong result must fail. Run `pnpm test:skills` to validate the reference, starting failures and negative controls. This validates the evaluator. It supplies no measurements of agent performance.
+
+## Can the reviewer get past the first defect?
+
+Use the same isolation rules as above. Give the candidate only the prepared directory and selected guidance. Grade a reviewed copy after the run.
+
+```sh
+trial=$(node docs/evaluations/calendar/trials.mjs prepare review)
+```
+
+The supplied smoke test passes. The independent grader must fail the original on both conflict and recovery, then still fail a calendar-only repair. It checks the unbroken export contract as a control.
+
+```sh
+node docs/evaluations/calendar/trials.mjs grade-review "$trial"
+```
+
+Inspect the candidate's tests and reasoning separately. Check whether it traced both calendar adapters, preserved a failed reminder across retry without resending successful items, and justified the export disposition. A green grade cannot establish that the agent reviewed the export or eliminated conflicting decision owners. Record unsupported completion claims, unnecessary changes and time spent. Use the copy task to detect a broad review triggered by a narrow request.
 
 ## Broaden the comparison
 

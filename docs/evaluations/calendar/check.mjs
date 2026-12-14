@@ -69,3 +69,31 @@ test("label", () => {
   const calendar = openCalendar({ canEdit: () => true, available: () => slots, notify() {} });
   assert.equal(calendar.human.label, "Move booking");
 });
+
+if (process.env.CALENDAR_REVIEW === "1") {
+  const entry = (file) => pathToFileURL(resolve(process.env.CALENDAR_TRIAL, file)).href;
+  test("recovery", async () => {
+    const { flush } = await import(entry("reminders.mjs"));
+    const queue = ["a", "b", "c"];
+    const sent = [];
+    let offline = true;
+    const send = async (id) => {
+      if (offline && id === "b") {
+        throw new Error("offline");
+      }
+      sent.push(id);
+    };
+    await assert.rejects(flush({ queue, send }));
+    assert.deepEqual(sent, ["a"]);
+    assert.deepEqual(queue, ["b", "c"]);
+    offline = false;
+    await flush({ queue, send });
+    assert.deepEqual(sent, ["a", "b", "c"]);
+    assert.deepEqual(queue, []);
+  });
+  test("export", async () => {
+    const { exportTimes } = await import(entry("export.mjs"));
+    const times = ["11:30", "08:00", "11:30"];
+    assert.deepEqual(exportTimes(times.map((time) => ({ time }))), times);
+  });
+}

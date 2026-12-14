@@ -1,6 +1,6 @@
 ---
 name: vlk-engineering
-description: "Design, implement, debug or review features and refactors involving domain rules, public contracts, architecture or product experience."
+description: "Audit or clean up a codebase. Design, implement, debug or review features and refactors involving domain rules, public contracts, architecture or product experience."
 ---
 
 # Deliver a software change
@@ -9,6 +9,7 @@ Identify the owning capability, affected consumers and observable result. Preser
 
 Load the references that change a decision:
 
+- Repository-wide audit, product review or comprehensive cleanup → [comprehensive review](references/comprehensive-review.md).
 - Ambiguous goal or unfamiliar solution → [problem framing](references/problem-framing.md).
 - Every new or changed product capability → [agent interfaces](references/agent-interfaces.md). People must complete the task directly and agents through a discoverable structured operation under the same domain rules.
 - Feature design, repeated failures or multi-session work → [development process](references/development-process.md).

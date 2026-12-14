@@ -1,8 +1,16 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { prepareReview, verifyReview } from "./review.mjs";
 
 const source = readFileSync(new URL("calendar.mjs", import.meta.url), "utf8");
 const trials = {
@@ -60,23 +68,27 @@ function stage({ directory, trial }) {
   );
 }
 
-function evaluate(candidate) {
+function evaluate({ candidate, review = false }) {
   const directory = mkdtempSync(join(tmpdir(), "calendar-grade-"));
   try {
-    copyFileSync(join(candidate, "calendar.mjs"), join(directory, "calendar.mjs"));
-    return check(directory);
+    for (const entry of readdirSync(candidate, { withFileTypes: true })) {
+      if (entry.isFile() && entry.name.endsWith(".mjs")) {
+        copyFileSync(join(candidate, entry.name), join(directory, entry.name));
+      }
+    }
+    return check({ directory, review });
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
 }
 
-function check(directory) {
+function check({ directory, review }) {
   const run = spawnSync(
     process.execPath,
     ["--test", "--test-reporter=tap", join(import.meta.dirname, "check.mjs")],
     {
       cwd: directory,
-      env: { ...process.env, CALENDAR_TRIAL: directory },
+      env: { ...process.env, CALENDAR_TRIAL: directory, CALENDAR_REVIEW: review ? "1" : "0" },
       encoding: "utf8",
       timeout: 10000,
     },
@@ -85,29 +97,53 @@ function check(directory) {
   const cases = [...run.stdout.matchAll(/^(not ok|ok) \d+ - (\w+)$/gm)];
   assert.deepEqual(
     cases.map((entry) => entry[2]),
-    ["move", "permission", "conflict", "label"],
+    ["move", "permission", "conflict", "label", ...(review ? ["recovery", "export"] : [])],
     run.stdout + run.stderr,
   );
   const failures = cases.filter((entry) => entry[1] === "not ok").map((entry) => entry[2]);
   assert.equal(run.status, Number(failures.length > 0), run.stdout);
-  if (process.argv[2] === "grade") {
+  if (process.argv[2]?.startsWith("grade")) {
     console.log(run.stdout);
   }
   return failures;
 }
 
+function stageReview(directory) {
+  const duplicate = source.replace(trials.refactor.from, trials.refactor.to);
+  assert.notEqual(duplicate, source);
+  prepareReview({
+    directory,
+    calendar: duplicate.replace("if (!available().includes(next))", "if (!next)"),
+  });
+  const run = spawnSync(process.execPath, ["smoke.mjs"], {
+    cwd: directory,
+    encoding: "utf8",
+    timeout: 10000,
+  });
+  assert.equal(run.status, 0, run.stderr);
+}
+
+function prepareTrial(name) {
+  assert(name === "review" || Object.hasOwn(trials, name));
+  const directory = mkdtempSync(join(tmpdir(), "calendar-"));
+  if (name === "review") {
+    stageReview(directory);
+    return directory;
+  }
+  stage({ directory, trial: trials[name] });
+  return directory;
+}
+
 function main() {
   const [mode, name] = process.argv.slice(2);
   if (mode === "prepare") {
-    assert(Object.hasOwn(trials, name));
-    const directory = mkdtempSync(join(tmpdir(), "calendar-"));
-    stage({ directory, trial: trials[name] });
+    const directory = prepareTrial(name);
     console.log(directory);
     return;
   }
-  if (mode === "grade") {
+  if (mode === "grade" || mode === "grade-review") {
     assert(name);
-    const failures = evaluate(name);
+    const failures = evaluate({ candidate: name, review: mode === "grade-review" });
     console.log({ failures });
     process.exitCode = Number(failures.length > 0);
     return;
@@ -120,10 +156,10 @@ function verifyTrials() {
   const directory = mkdtempSync(join(tmpdir(), "calendar-"));
   try {
     writeFileSync(join(directory, "calendar.mjs"), source);
-    assert.deepEqual(evaluate(directory), []);
+    assert.deepEqual(evaluate({ candidate: directory }), []);
     for (const trial of Object.values(trials)) {
       stage({ directory, trial });
-      assert.deepEqual(evaluate(directory), trial.failures);
+      assert.deepEqual(evaluate({ candidate: directory }), trial.failures);
     }
     for (const [before, after, failure] of [
       ["if (!canEdit())", "if (canEdit() === undefined)", "permission"],
@@ -131,9 +167,13 @@ function verifyTrials() {
       ["slot = next;", "slot = slot.toString();", "move"],
     ]) {
       writeFileSync(join(directory, "calendar.mjs"), source.replace(before, after));
-      assert.deepEqual(evaluate(directory), [failure]);
+      assert.deepEqual(evaluate({ candidate: directory }), [failure]);
     }
-    console.log("Calendar reference and four trial inputs plus three broken variants verified.");
+    stageReview(directory);
+    verifyReview({ directory, source, evaluate });
+    console.log(
+      "Calendar tasks, partial cleanup, complete repair and regression controls verified.",
+    );
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
