@@ -150,7 +150,16 @@ async function consumer({ manager, archive }: { manager: "npm" | "pnpm"; archive
     args: [
       "--input-type=module",
       "-e",
-      'import assert from "node:assert/strict"; import plugin from "@vlkoss/oxc/plugin"; assert.equal(plugin.meta.name,"vlk"); assert.throws(()=>import.meta.resolve("effect")); assert.equal(typeof plugin.rules["no-comments"].create,"function");',
+      `
+        import assert from "node:assert/strict";
+        import plugin from "@vlkoss/oxc/plugin";
+        assert.equal(plugin.meta.name, "vlk");
+        assert.equal(typeof plugin.rules["no-comments"].create, "function");
+        assert.throws(() => import.meta.resolve("@vlkoss/oxc/dist/index.js"), {
+          code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+        });
+        assert.throws(() => import.meta.resolve("effect"));
+      `,
     ],
     cwd,
   });
@@ -244,6 +253,16 @@ async function consumer({ manager, archive }: { manager: "npm" | "pnpm"; archive
   });
   const reactDiagnostics = JSON.parse(reactResult.stdout).diagnostics as { code: string }[];
   assert(reactDiagnostics.some((diagnostic) => diagnostic.code === "react(jsx-key)"));
+  checkPluginAliases({ cwd, lint });
+}
+
+function checkPluginAliases({
+  cwd,
+  lint,
+}: {
+  cwd: string;
+  lint: (code: string) => { status: number | null; diagnostics: { code: string }[] };
+}) {
   for (const entry of [
     '"@vlkoss/oxc/plugin"',
     '{ name: "vlk", specifier: "@vlkoss/oxc/plugin" }',

@@ -70,10 +70,10 @@ The package supports Node >=26.13.0 <27 with Oxlint/@oxlint/plugins 1.95.0 and O
 
 | Skill                                                  | Responsibility                                                                                                                         |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [vlk-project-start](skills/vlk-project-start/SKILL.md) | A short guided setup selecting the project profile, stack, supporting skills, guidance, and initial feedback.                          |
+| [vlk-project-start](skills/vlk-project-start/SKILL.md) | Set up projects, adopt VLK, audit drift and update existing installations.                                                             |
 | [vlk-verification](skills/vlk-verification/SKILL.md)   | Checks, workflow evidence and agent-harness reviews for correctness, performance, design, architecture and delivery quality.           |
 | [vlk-feedback](skills/vlk-feedback/SKILL.md)           | Actionable VLK tooling defect reports and improvement proposals from development incidents or requested session retrospectives.        |
-| [vlk-engineering](skills/vlk-engineering/SKILL.md)     | Cohesive modules, public contracts, truthful outcomes, first-class agent interfaces, and excellent product delivery.                   |
+| [vlk-engineering](skills/vlk-engineering/SKILL.md)     | Cohesive modules, public contracts, truthful outcomes, parity between people and agents, and excellent product delivery.               |
 | [vlk-council](skills/vlk-council/SKILL.md)             | Same-model independent alternatives or parallel specialist evaluations, followed by critique, accountable synthesis, and verification. |
 
 Browse the [VLK collection on skills.sh](https://skills.sh/vlk-studio/tooling), then use its published CLI source identifier to install the relevant skills, for example:
@@ -88,9 +88,11 @@ Select the team's supported agents and the recommended Symlink method in the CLI
 npx skills add VLK-STUDIO/tooling --list
 ```
 
+For an existing repository, ask vlk-project-start to “Audit our VLK adoption without changing files. Trace one package from local checks through CI and identify anything our agents cannot discover.” The [adoption guide](skills/vlk-project-start/references/adoption.md) also covers applying updates while preserving local policy.
+
 Each skill includes its supporting references and adapts to the adopting project's vocabulary and decisions. The startup profiles prefer TypeScript/Node/pnpm, React/TanStack, UI SDK/Tailwind, Effect, PostgreSQL/Drizzle, Better Auth/Permix, and Railway with native IaC where relevant. In the React web profile, Cue handles every app-authored dialog and modal, and UI SDK handles popovers directly. Existing stack choices remain project-owned; application dependencies are optional and are not installed by the npm package. VLK lint and formatting are the TypeScript default, with exceptional departures requiring specific justification.
 
-The collection treats agents as first-class app users, covers public SEO/AEO/GEO and Schema.org JSON-LD, and encourages distinctive AI-native interaction design when products include AI. Passing checks is a baseline; agents review and refine actual output toward excellence for the agreed scope.
+The collection requires parity for each product capability: a person and an agent can complete the same outcome, the agent through a structured operation such as MCP, WebMCP, a typed API, or a CLI. It covers public SEO/AEO/GEO and Schema.org JSON-LD, and encourages distinctive AI-native interaction design when products include AI. Passing checks is a baseline; agents review and refine actual output toward excellence for the agreed scope.
 
 The [supporting-skill catalog](skills/vlk-project-start/references/skill-catalog.md) recommends Cue's first-party integration skill for dialog work, alongside publisher-maintained UI SDK, Emil Kowalski, and Matt Pocock skills through skills.sh. The catalog supports targeted discovery and installation during development. Emil's entries include exploration, gestures, motion creation/review, performance diagnosis and scoped preference retention, with explicit names and a reproducible installation example using the registry's publisher identifier.
 
@@ -104,11 +106,13 @@ The five skills select focused methods from the observed problem:
 
 | Request                                                                             | Skill and method                                                                                      |
 | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| "Review the whole repository and explain what remains unchecked."                   | vlk-engineering: [comprehensive review](skills/vlk-engineering/references/comprehensive-review.md).   |
 | "Clarify which problem this request describes before implementing it."              | vlk-engineering: [problem framing](skills/vlk-engineering/references/problem-framing.md).             |
 | "These fixes keep failing; test the assumption they share."                         | vlk-engineering: [development process](skills/vlk-engineering/references/development-process.md).     |
 | "What could this contract change break outside its callers?"                        | vlk-engineering: [change impact](skills/vlk-engineering/references/change-impact.md).                 |
 | "Check whether this measured speedup represents correct completed work."            | vlk-verification: [measurement validity](skills/vlk-verification/references/measurement-validity.md). |
 | "Make our verification recipe runnable and check whether it still matches the app." | vlk-verification: [project verification](skills/vlk-verification/references/project-verification.md). |
+| "Can a person and an agent each complete this capability?"                          | vlk-engineering: [agent interfaces](skills/vlk-engineering/references/agent-interfaces.md).           |
 
 Each method defines its useful terms where they affect a decision. Detailed references load when their triggers apply; project-specific commands and fixtures remain in the adopting project's records.
 

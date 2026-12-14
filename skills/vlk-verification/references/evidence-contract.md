@@ -16,11 +16,17 @@ For a defect, demonstrate the original failure and retain a useful regression af
 
 Test useful allowed behavior alongside denials so safety does not arise solely from blocking everything. Reuse existing methods when they establish the claim; add tests for meaningful evidence rather than low-impact implementation mirrors.
 
+## Check review coverage
+
+For a broad assignment, compare the handoff with the original scope. Pick an important area outside the largest diff. What evidence supports its disposition? A passing suite or a count of analyzer warnings alone cannot answer that question. If a fix affects a shared path, follow another consumer and check the same failure there.
+
+Distinguish what was inventoried, inspected, exercised and changed. Explain any consequential gaps and why remaining work was deferred. Preserve enough evidence to resume without repeating the investigation. For a narrow repair, keep the claim equally narrow.
+
 ## Report supported scope
 
 Separate observed success, failure, blocked prerequisites and untested claims. Identify the boundary: helper, controlled provider, browser fixture, actual host or deployment. A screenshot does not prove a complete workflow; a helper test does not prove another adapter's authorization.
 
-Combine explicit criteria, inspectable artifacts and contextual judgment for UX/architecture. Use representative semantic outcomes and corrections for AI. For agent surfaces, exercise discovery, allowed/denied actions, cancellation and confirmed state.
+Combine explicit criteria, inspectable artifacts and contextual judgment for UX/architecture. Use representative semantic outcomes and corrections for AI. For product capabilities, identify both entry points and compare observed results under equivalent permissions. Include denials and recovery where relevant. Flag any outcome available to only one audience.
 
 Keep hard authority/privacy failures separate from aggregate scores. Numerical budgets must be accepted requirements or measured observations; read [measurement validity](measurement-validity.md) before a quantitative conclusion. Unmeasured targets remain proposals.
 

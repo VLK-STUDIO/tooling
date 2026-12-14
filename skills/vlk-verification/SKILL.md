@@ -7,8 +7,11 @@ description: "Verify delivered workflows, build or repair project checks, or eva
 
 Identify the requirement, artifact/state under review and an observation that would disprove the claim. Use project-required checks and the complete affected workflow; a milestone or explicit full audit can require broader coverage.
 
+For each changed product capability, verify the same task through the human interface and a discoverable structured agent operation. Report any missing or untested path. Screen automation covers the human interface only.
+
 Choose evidence appropriate to the delivery claim:
 
+- Broad audit or cleanup → [coverage and scope](references/evidence-contract.md#check-review-coverage).
 - Delivery claims or review handoffs: [evidence contract](references/evidence-contract.md).
 - Selecting checks versus human judgment: [evidence methods](references/evidence.md).
 - UI states, interaction and visual quality: [product review](references/product-review.md).
@@ -18,10 +21,8 @@ Choose evidence appropriate to the delivery claim:
 - Agent instructions, tools, routing or limits: [harness review](references/agent-harness-review.md).
 - Instruction experiments: [guidance trials](references/guidance-trials.md).
 
-Automate stable requirements through the project's types, schemas, lint, dependency checks or behavioral tests. Confirm discovery and execution; a green result with no relevant cases supplies no evidence. For a defect, reproduce the original failure and retain a regression. Use a representative wrong outcome when the check's detection ability is uncertain, including valid cases alongside denials.
+Confirm the intended cases ran. For a bug, reproduce the failure and keep a regression. If detection is uncertain, try a plausible wrong result alongside a valid case. Preserve the original criterion when repairing checks.
 
-Use public behavior and actual state as the oracle. A helper, simulated provider, browser fixture and real host establish different boundaries. For judgment, use inspectable artifacts and explicit criteria; specialist skills remain optional and follow their publisher's invocation policy.
+Run resource-intensive suites separately when contention can distort results. Reuse earlier evidence only when subsequent changes preserve the tested boundary.
 
-Use narrow feedback while a draft is changing; reserve broad suites for a stable delivery candidate. Rerun for relevant changes or unresolved failures, not merely to refresh an unchanged result after report edits. Parallel suites need independent state/ports and adequate shared resources; serialize resource-sensitive runs when contention causes interference.
-
-Report passed, failed and unavailable evidence, with the covered revision and remaining gaps. Keep useful regressions and findings with their owner; close temporary artifacts. Finish when the claim is supported within explicit limits and another agent can find the relevant checks.
+Report the revision, observed outcomes, failures and untested boundaries. Distinguish fixtures, public consumers and live hosts. Keep reusable evidence with its owner and close temporary resources.

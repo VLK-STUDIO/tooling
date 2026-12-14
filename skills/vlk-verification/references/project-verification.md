@@ -14,6 +14,10 @@ Record the details a fresh agent needs, using the project's own names and comman
 - **Evidence:** capture the action, resulting state and relevant side effects. Identify the workflow, fixture, revision and environment. A dry-run name does not prove which effects are skipped; inspect them.
 - **Cleanup:** stop the specific resources this run created and clean disposable state, including after failed attempts. Keep retained evidence outside cleanup targets and confirm it survives. A process name does not establish ownership.
 
+For applications, keep one scenario with two drivers. The optional [Node parity example](../examples/parity.mjs) takes fresh sessions for each path. Adapt real controls and structured operations to choices, act and read. Normalize only presentation differences. Supply expected results from the product contract, including denials and recovery. Check independent readback and side effects even when both paths agree. Wire repeatable cases into existing checks and extend them whenever either path gains a choice.
+
+When submission can replace the document or disconnect the caller, arrange an independent observation before acting. A request proves dispatch. Check the destination and read back the intended state to establish completion. If the original callback disappears, reconcile through a fresh session or operation receipt before considering a retry. Never repeat a mutation solely because the reply was lost. Report unresolved effects separately from whether the host returned a result.
+
 When concurrent verification is possible, isolate ports, profiles and data. Otherwise serialize driving an owned instance rather than corrupting another session. Keep necessary credentials and private records out of shared evidence.
 
 Exercise one complete affected workflow using the recipe before calling it usable. Verify startup, health, actual behavior, cleanup and evidence retention. Report unavailable steps or a stand-in environment accurately; an unexercised recipe remains a draft.

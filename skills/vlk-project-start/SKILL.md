@@ -1,18 +1,16 @@
 ---
 name: vlk-project-start
-description: "Set up a project foundation by choosing its stack and agent capabilities, making the first workflow runnable and establishing executable feedback."
+description: "Set up a new project, adopt VLK in an existing repository, audit configuration drift or update an installation while preserving local decisions."
 ---
 
-# Start a project
+# Establish and maintain VLK
 
-Read existing code and decisions. Establish the product's first useful workflow, project type, constraints, supported agents and deployment needs. Preserve accepted choices; ask only about missing decisions that change setup. A planning request ends with decisions and a setup plan.
+Identify the intended workflow, project constraints, team agents and requested scope. Planning ends with a plan. An audit reports findings without modifying the project.
 
-Use [stack profiles](references/stack-profiles.md) to choose defaults and [skill catalog](references/skill-catalog.md) for missing capabilities. Verify compatible versions against publisher guidance and installed APIs. Install only useful skills, retaining their invocation policy, source revision and the team's agent targets.
+- New project → use [stack profiles](references/stack-profiles.md) for undecided choices. Build the smallest complete workflow in the real runtime. Keep dependencies with their consumers.
+- Existing project or upgrade → follow [adoption and drift checks](references/adoption.md). Preserve accepted choices, working commands and local overrides.
+- Missing specialist capability → select from the [skill catalog](references/skill-catalog.md). Verify compatibility, publisher, revision, invocation policy and team targets.
 
-Build the smallest complete runnable workflow using the project's real runtime and package manager. Keep dependencies with their consuming modules. Use the VLK TypeScript checks from the stack profile; project contracts determine exceptions.
+For applications, establish one scenario a person can complete directly and an agent can complete through a discoverable structured operation. Verify equivalent outcomes and permission checks. Route future feature changes to that example in a short AGENTS.md alongside build, fix and check commands.
 
-Make build, fix and check commands callable in CLI and CI. Encode mechanical policy in configuration and stable domain invariants in code/tests. Verify that commands discover their inputs, reject representative violations and preserve valid behavior. Use installed vlk-verification when checks or runtime evidence need design.
-
-Keep AGENTS.md as a short router to commands and conditional domain guidance. Always-read context should carry current policy and open decisions; keep historical timelines and test counts in dated references reached when needed. Store executable policy in its config, and judgments with their source and scope in existing decision records. Add instructions only for information the agent cannot obtain from the environment or for a demonstrated failure that code cannot prevent.
-
-For infrastructure, inspect an agreed plan before an authorized apply; setup preserves deployment and contribution authority. Finish when the foundation runs, feedback covers the first workflow and future agents can find the decisions and commands.
+Prove the checks run on relevant inputs locally and in CI where available. Keep policy in configuration and contextual decisions with their owner. Inspect infrastructure plans before authorized apply. Setup preserves deployment and publication boundaries.

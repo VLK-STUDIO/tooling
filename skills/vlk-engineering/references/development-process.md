@@ -2,7 +2,7 @@
 
 Use this reference for features, consequential decisions or work spanning sessions. Keep accepted requirements, proposals and deferred work distinguishable. A small understood change needs no extra artifact or specialist.
 
-Settle decisions that could invalidate implementation: the intended complete workflow, owning capability, public contract, permissions, state transitions and recovery. Expected behavior comes from the product contract. Use [problem framing](problem-framing.md) for ambiguity, [change impact](change-impact.md) for indirect consumers and [asynchronous state](asynchronous-state.md) for races or durable work.
+Settle decisions that could invalidate implementation: the intended complete workflow, owning capability, public contract, permissions, state transitions and recovery. For each capability the change adds or alters, write one acceptance scenario for [both people and agents](agent-interfaces.md). Name each entry point and the observable result both must produce. Expected behavior comes from the product contract. Use [problem framing](problem-framing.md) for ambiguity, [change impact](change-impact.md) for indirect consumers and [asynchronous state](asynchronous-state.md) for races or durable work.
 
 ## Get useful feedback before expensive refinement
 
@@ -15,6 +15,8 @@ Use existing checks and inspect actual state/effects at the affected boundary. R
 1. Name the assumption.
 2. Identify an observation that would differ if it were false.
 3. Make that observation and revise the explanation.
+
+For example, after a retry shows two receipts, compare operation IDs and stored effects before changing retry timing. One write with two rendered rows points to display state. Two writes require tracing request identity through persistence. Preserve the failing observation as a regression. Change an expectation only when independent evidence establishes a different contract.
 
 Check the finished integrated workflow against its criteria. Verify earlier when a later operation depends on the result's correctness or safety. Add independent review only when it can settle a material uncertainty and is authorized. Agreement is not evidence of correctness.
 

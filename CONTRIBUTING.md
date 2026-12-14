@@ -40,3 +40,7 @@ Inspect local skill discovery with `pnpm exec skills add ./ --list`. Publisher i
 ## Releases
 
 Changes affecting npm consumers, including package README updates, require a changeset. Root docs and skill changes do not require an npm release. Follow [the release guide](docs/releases.md) for versioning, artifact validation and publication authority. Review current public contents and relevant history before release; automated checks do not certify hosted caches or prior revisions.
+
+## Evaluate skill changes
+
+Use the [behavioral evaluations](docs/evaluations/README.md) for changes to how agents decide or act. Pair a targeted task with a control. The skill suite checks the evaluator itself on every run. Comparative model trials are separate and require observed outcomes before claiming an improvement.
