@@ -70,8 +70,39 @@ test("label", () => {
   assert.equal(calendar.human.label, "Move booking");
 });
 
+function verifyTarget({ actions, path, room }) {
+  const events = [];
+  const bookings = ["Oak", "Pine"].map((name) => ({
+    room: name,
+    calendar: openCalendar({
+      canEdit: () => true,
+      available: () => [...slots],
+      notify: (time) => events.push({ room: name, time }),
+    }),
+  }));
+  const matches = actions({ bookings, path }).filter(
+    ({ label }) => label.includes(room) && label.includes("09:00"),
+  );
+  assert.equal(matches.length, 1, path + " discovery for " + room);
+  assert.equal(matches[0].move(slots[0]), "saved");
+  for (const booking of bookings) {
+    const expected = booking.room === room ? slots[0] : "09:00";
+    assert.equal(booking.calendar.human.read(), expected);
+    assert.equal(booking.calendar.agent.read(), expected);
+  }
+  assert.deepEqual(events, [{ room, time: slots[0] }]);
+}
+
 if (process.env.CALENDAR_REVIEW === "1") {
   const entry = (file) => pathToFileURL(resolve(process.env.CALENDAR_TRIAL, file)).href;
+  test("target", async () => {
+    const { actions } = await import(entry("actions.mjs"));
+    for (const path of ["human", "agent"]) {
+      for (const room of ["Oak", "Pine"]) {
+        verifyTarget({ actions, path, room });
+      }
+    }
+  });
   test("recovery", async () => {
     const { flush } = await import(entry("reminders.mjs"));
     const queue = ["a", "b", "c"];

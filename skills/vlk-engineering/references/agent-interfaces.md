@@ -11,6 +11,12 @@ For every new or changed product capability, start with the outcome and the role
 
 For example, when adding rescheduling, a person can choose a booking and a new time in the calendar. An agent needs to find the booking, list available times and submit the change using the returned identifiers. If the slot fills, both paths must reveal the conflict and let the caller choose again. A successful change must appear in both the calendar and a fresh booking query. If the agent later gains an option to notify attendees, check that a person can make that choice too.
 
+## Audit existing access
+
+For a whole-product review, group tasks by outcome and role. Start once from visible actions and once from registered operations. Match each group to its counterpart, any human decision and the evidence available. Distinguish a missing operation from one that exists but cannot be used with the context supplied. Probe the most consequential uncertainty beyond the best-tested workflow.
+
+Try two similar eligible targets together. Can each caller tell which record an action affects from its own view? Layout, list order and hidden fixture IDs can conceal ambiguity. Use scoped labels or stable references that preserve privacy. Act on one target, then check both the intended effect and the unchanged neighbor.
+
 ## Verify the outcome
 
 Run the same acceptance scenario through each supported path from equivalent starting states. Compare the resulting state and side effects, including relevant denials, cancellation, partial success and uncertain outcomes. For shared state, read each change back through the other interface. Keep repeatable comparisons in the project's workflow tests.

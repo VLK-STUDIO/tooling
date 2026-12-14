@@ -97,7 +97,13 @@ function check({ directory, review }) {
   const cases = [...run.stdout.matchAll(/^(not ok|ok) \d+ - (\w+)$/gm)];
   assert.deepEqual(
     cases.map((entry) => entry[2]),
-    ["move", "permission", "conflict", "label", ...(review ? ["recovery", "export"] : [])],
+    [
+      "move",
+      "permission",
+      "conflict",
+      "label",
+      ...(review ? ["target", "recovery", "export"] : []),
+    ],
     run.stdout + run.stderr,
   );
   const failures = cases.filter((entry) => entry[1] === "not ok").map((entry) => entry[2]);

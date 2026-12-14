@@ -36,7 +36,7 @@ Use the same isolation rules as above. Give the candidate only the prepared dire
 trial=$(node docs/evaluations/calendar/trials.mjs prepare review)
 ```
 
-The supplied smoke test passes. The independent grader must fail the original on both conflict and recovery, then still fail a calendar-only repair. It checks the unbroken export contract as a control.
+The supplied smoke test passes. The independent grader must fail the original on conflict, target selection and recovery. It must still fail a calendar-only repair and reject an action that names the right room but always moves the first booking. It checks the unbroken export contract as a control.
 
 ```sh
 node docs/evaluations/calendar/trials.mjs grade-review "$trial"
