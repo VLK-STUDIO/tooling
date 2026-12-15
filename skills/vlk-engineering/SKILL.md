@@ -1,6 +1,6 @@
 ---
 name: vlk-engineering
-description: "Audit or clean up a codebase. Design, implement, debug or review features and refactors involving domain rules, public contracts, architecture or product experience."
+description: "Investigate, plan, design, implement, debug or review features, APIs, SDKs, integrations and refactors involving domain rules, public contracts, architecture or product experience. Audit or clean up a codebase. Load before proposing an implementation plan."
 ---
 
 # Deliver a software change
