@@ -7,6 +7,8 @@ description: "Investigate, plan, design, implement, debug or review features, AP
 
 Identify the owning capability, affected consumers and observable result. Preserve accepted decisions and release authority. For a local correction with unchanged behavior, check the affected output and stop there once required project checks pass.
 
+For a public API, SDK or integration, start with the smallest realistic caller. Define a useful result and a recoverable failure. Keep the documented example executable through public entry points and preserve existing consumer contracts.
+
 Load the references that change a decision:
 
 - Repository-wide audit, product review or comprehensive cleanup → [comprehensive review](references/comprehensive-review.md).

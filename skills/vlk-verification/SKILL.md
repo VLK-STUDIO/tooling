@@ -9,6 +9,10 @@ Identify the requirement, artifact/state under review and an observation that wo
 
 For each changed product capability, verify the same task through the human interface and a discoverable structured agent operation. Report any missing or untested path. Screen automation covers the human interface only.
 
+For a local correction with unchanged behavior, verify the affected output and run required project checks. Expand coverage when the change or a failure warrants it.
+
+For a changed public API, SDK or integration, run the documented example from a separate consumer using public entries and explicit fixtures. Type-check it where applicable. Observe a useful result, trigger a realistic failure, verify the diagnostic and retry after correction. For missing required configuration, check that validation precedes external calls and reveals no secrets. Keep existing public consumer tests intact and distinguish them from tests coupled to private wiring.
+
 Choose evidence appropriate to the delivery claim:
 
 - Broad audit or cleanup → [coverage and scope](references/evidence-contract.md#check-review-coverage).
