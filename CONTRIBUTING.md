@@ -33,7 +33,7 @@ Read installed matching docs/types for version-sensitive changes. Turbo's index 
 
 ## Guidance changes
 
-Give a document a distinct decision to support. Keep entrypoints as short triggers into relevant references. Move enforceable rules into configuration, trusted code or tests; retain domain intent, compatibility judgments and information absent from the environment. Evaluate removed procedures as behavioral hypotheses, with proportional representative tasks and explicit evidence limits.
+Give a document a distinct decision to support. Keep entrypoints as short triggers into relevant references. Move enforceable rules into configuration, trusted code or tests; retain domain intent, compatibility judgments and information absent from the environment. Record who chose each rule in the [decision record](docs/guidance-decisions.md), and test agents' proposals as the [guidance trials](skills/vlk-verification/references/guidance-trials.md) reference describes. Say in [UPGRADING.md](UPGRADING.md) what projects must change, or that they need to change nothing.
 
 Inspect local skill discovery with `pnpm exec skills add ./ --list`. Publisher instructions remain upstream; inspect their invocation policy and distribution rights before selecting or installing them. Keep private project data and raw transcripts out of distributed artifacts.
 
