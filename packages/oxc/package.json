@@ -1,6 +1,6 @@
 {
   "name": "@vlkoss/oxc",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "VLK Studio Oxlint rules and composable Oxc lint and formatting presets",
   "homepage": "https://github.com/VLK-STUDIO/tooling#readme",
   "bugs": {
