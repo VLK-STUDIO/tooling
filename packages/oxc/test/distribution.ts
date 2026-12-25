@@ -187,6 +187,17 @@ async function consumer({ manager, archive }: { manager: "npm" | "pnpm"; archive
       result.diagnostics.some((diagnostic) => diagnostic.code === "vlk(justified-suppressions)"),
     );
   }
+  assert.equal(
+    lint(
+      "// Why: the runtime compares two items.\nexport const order = [2, 1].sort((left, right) => left - right);",
+    ).status,
+    0,
+  );
+  assert(
+    lint(
+      "export function read(key: string, environment: string) { return key + environment; }",
+    ).diagnostics.some((diagnostic) => diagnostic.code === "vlk(single-parameter-functions)"),
+  );
   const blanket = lint("/* oxlint-disable -- Broad exception. */\nexport const value = 1;");
   assert.equal(blanket.status, 1);
   assert(
@@ -235,7 +246,7 @@ async function consumer({ manager, archive }: { manager: "npm" | "pnpm"; archive
   assert.equal(readFileSync(join(cwd, "ignored.ts"), "utf8"), unformatted);
   writeFileSync(
     join(cwd, "oxlint.config.ts"),
-    'import { defineConfig } from "oxlint"; import vlk from "@vlkoss/oxc/lint-config"; import react from "@vlkoss/oxc/react-config"; export default defineConfig({ extends: [vlk, react], rules: { "max-params": ["error", { max: 2 }] } });',
+    'import { defineConfig } from "oxlint"; import vlk from "@vlkoss/oxc/lint-config"; import react from "@vlkoss/oxc/react-config"; export default defineConfig({ extends: [vlk, react], rules: { "vlk/single-parameter-functions": "off" } });',
   );
   assert.equal(
     lint("export function compare(left: number, right: number) { return left - right; }").status,

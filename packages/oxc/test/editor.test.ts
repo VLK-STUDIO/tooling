@@ -139,6 +139,7 @@ it("matches CLI custom diagnostics and safe-fix-then-format output through the e
     output.diagnostics.map((item) => item.code).sort(),
   );
   expect(diagnostics.map((item) => item.code)).toContain("vlk(no-comments)");
+  expect(diagnostics.map((item) => item.code)).toContain("vlk(single-parameter-functions)");
   const actions = (await linter.request({
     method: "textDocument/codeAction",
     params: {

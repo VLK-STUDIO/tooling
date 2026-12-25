@@ -54,29 +54,51 @@ Local Oxlint rules/overrides and formatter properties follow the shared choices 
 
 ## Rules
 
-| Rule                              | Behavior                                                                                                                         |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| vlk/no-else                       | Reject every else and else-if keyword; permit a specifically justified local exception                                           |
-| vlk/no-comments                   | Reject ordinary JS/TS/JSX/JSDoc comments; preserve narrow machine-directive, shebang and attached exact purity-marker allowances |
-| vlk/justified-suppressions        | Require exact named rules and a nonempty -- reason; no-else/no-comments require disable-line or disable-next-line                |
-| vlk/single-parameter-signatures   | Check TS method/call/construct signatures, ignoring an explicit this parameter                                                   |
-| unicorn/no-abusive-eslint-disable | Reject unnamed disables even when they suppress custom-rule diagnostics                                                          |
+| Rule                              | Behavior                                                                                                                                     |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| vlk/no-else                       | Reject every else and else-if keyword; permit a specifically justified local exception                                                       |
+| vlk/no-comments                   | Reject comments except a stated reason (Why: ...), a described @ts-expect-error, lint directives, shebangs and attached exact purity markers |
+| vlk/justified-suppressions        | Require exact named rules and a nonempty -- reason; no-else/no-comments require disable-line or disable-next-line                            |
+| vlk/single-parameter-functions    | Limit functions your project designs to one parameter, ignoring this; reject rest tuples that hide several                                   |
+| vlk/single-parameter-signatures   | Check TS method/call/construct signatures, ignoring an explicit this parameter                                                               |
+| unicorn/no-abusive-eslint-disable | Reject unnamed disables even when they suppress custom-rule diagnostics                                                                      |
 
-The preset also sets correctness to error, typescript/no-explicit-any, max-params max 1, curly all, max-lines max 700 counting physical blank/comment lines, import/first and unused-disable detection as error. The usual final newline is not an extra physical line. Export placement, cohesive module design and object versus tuple inputs remain review guidance.
+The preset also sets correctness to error, typescript/no-explicit-any, curly all, max-lines max 700 counting physical blank/comment lines, import/first and unused-disable detection as error. The usual final newline is not an extra physical line. Export placement, cohesive module design and object versus tuple inputs remain review guidance.
+
+### Parameters
+
+The limit covers functions whose shape is yours. A function keeps the parameters its receiver fixes when you pass it as an argument or JSX value, assign it to a member, override a base method, or give it a named type through an annotation, satisfies or a return type. React's useCallback, useEffectEvent and cache, and Effect.fn, return the function you wrote, so the limit still applies inside them.
 
 ```ts
-// oxlint-disable-next-line max-params -- Array.sort requires separate left and right inputs.
-const compare = (left: number, right: number) => left - right;
+const ordered = items.sort((left, right) => left.position - right.position);
+
+const compare: Comparator = (left, right) => left.position - right.position;
+
+function rename({ id, name }: { id: string; name: string }) {}
 ```
 
+A named type you own can still hide several parameters, and the rule cannot tell who owns it. Review those.
+
+### Comments
+
+Start a comment with Why: when it records a reason or outside constraint the code cannot show. Directly following // lines continue it. Describe every @ts-expect-error.
+
 ```ts
-// oxlint-disable-next-line vlk/no-comments -- Records a provider guarantee that naming cannot express.
-// A timeout may follow a committed mutation.
+// Why: a provider timeout can follow a committed change,
+// so a retry must read the state back first.
+```
+
+The rule checks the form. Review whether the comment states a reason or only narrates the code.
+
+### Exceptions
+
+```ts
+// oxlint-disable-next-line vlk/no-else -- Both branches assign the outcome before returning.
 ```
 
 Use exact canonical vlk rule names with the preset. A plugin-only config may load @vlkoss/oxc/plugin directly (inferred vlk) or with { name: "vlk", specifier: "@vlkoss/oxc/plugin" }. Explicit alternative aliases work when all rule names and suppressions use that alias; the justification rule derives its namespace from Oxlint's context. Enable the justification and native no-abusive-eslint-disable rules when manually assembling a plugin-only policy. Do not combine an alternative registration with the preset's canonical registration.
 
-Rule enforcement is a coding feedback policy, not a protection against someone who changes config or disables the policy rule itself. The reason's truth and quality require review. No callback/test/adapter exemptions or unsafe comment-removal fixes are included.
+Rule enforcement is a coding feedback policy, not a protection against someone who changes config or disables the policy rule itself. The reason's truth and quality require review. No test exemptions or unsafe comment-removal fixes are included.
 
 ## Tool and editor compatibility
 
