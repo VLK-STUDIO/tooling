@@ -19,13 +19,13 @@ The lint preset also requires braces, limits files to 700 physical lines, reject
 Install the published package with its compatible Oxc tools:
 
 ```sh
-pnpm add -D --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
+pnpm add -D --save-exact @vlkoss/oxc@0.2.0 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
 With npm:
 
 ```sh
-npm install --save-dev --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
+npm install --save-dev --save-exact @vlkoss/oxc@0.2.0 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
 Create oxlint.config.ts in your project:
