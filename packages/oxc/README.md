@@ -5,13 +5,13 @@ VLK Studio's Oxlint plugin and composable lint/formatter presets, available on [
 See the [changelog](CHANGELOG.md) for versioned changes.
 
 ```sh
-pnpm add -D --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
+pnpm add -D --save-exact @vlkoss/oxc@0.2.0 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
 With npm:
 
 ```sh
-npm install --save-dev --save-exact @vlkoss/oxc@0.1.0 oxlint@1.95.0 oxfmt@0.80.0
+npm install --save-dev --save-exact @vlkoss/oxc@0.2.0 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
 For companion agent guidance, install [vlk-engineering from skills.sh](https://skills.sh/vlk-studio/tooling/vlk-engineering):
