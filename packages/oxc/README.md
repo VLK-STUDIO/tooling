@@ -5,13 +5,13 @@ VLK Studio's Oxlint plugin and composable lint/formatter presets, available on [
 See the [changelog](CHANGELOG.md) for versioned changes.
 
 ```sh
-pnpm add -D --save-exact @vlkoss/oxc@0.2.0 oxlint@1.95.0 oxfmt@0.80.0
+pnpm add -D --save-exact @vlkoss/oxc@0.2.1 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
 With npm:
 
 ```sh
-npm install --save-dev --save-exact @vlkoss/oxc@0.2.0 oxlint@1.95.0 oxfmt@0.80.0
+npm install --save-dev --save-exact @vlkoss/oxc@0.2.1 oxlint@1.95.0 oxfmt@0.80.0
 ```
 
 For companion agent guidance, install [vlk-engineering from skills.sh](https://skills.sh/vlk-studio/tooling/vlk-engineering):
@@ -67,7 +67,7 @@ The preset also sets correctness to error, typescript/no-explicit-any, curly all
 
 ### Parameters
 
-The limit covers functions whose shape is yours. A function keeps the parameters its receiver fixes when you pass it as an argument or JSX value, assign it to a member, override a base method, or give it a named type through an annotation, satisfies or a return type. React's useCallback, useEffectEvent and cache, and Effect.fn, return the function you wrote, so the limit still applies inside them.
+The limit covers functions whose shape is yours. A function keeps the parameters its receiver fixes when you pass it as an argument or JSX value, assign it to a member, override a base method, or give it a named type through an annotation, satisfies or a return type. React's useCallback, useEffectEvent and cache, and Effect.fn, return the function you wrote, so the limit still applies to it. The callbacks that follow it in Effect.fn keep the parameters Effect passes.
 
 ```ts
 const ordered = items.sort((left, right) => left.position - right.position);

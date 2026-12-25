@@ -20,6 +20,7 @@ createRuleTester().run("no-comments", noComments, {
       code: "const view = <div>{/* Why: Safari ignores this gap. */}</div>;",
     },
     "// @ts-expect-error The published types omit this option.\nread({ retry: true });",
+    "// Why: rate limits.\n// @ts-expect-error The published types omit this option.\nread({ retry: true });",
   ],
   invalid: [
     { code: "// Read the value.\nconst value = read();", errors: [{ messageId: "expressInCode" }] },
@@ -37,6 +38,10 @@ createRuleTester().run("no-comments", noComments, {
     { code: "// @ts-ignore\nread();", errors: [{ messageId: "expressInCode" }] },
     { code: "// @ts-ignore The types are wrong.\nread();", errors: 1 },
     { code: "// @ts-expect-error\nread();", errors: 1 },
+    { code: "// Why: rate limits.\n// @ts-ignore\nread();", errors: 1 },
+    { code: "// Why: rate limits.\n/// @ts-ignore\nread();", errors: 1 },
+    { code: "// Why: rate limits.\n// @ts-expect-error\nread();", errors: 1 },
+    { code: "/* Why: rate limits.\n * @ts-ignore */\nread();", errors: 1 },
     { code: "// @ts-expect-error --\nread();", errors: 1 },
     { code: "// Why:\nread();", errors: 1 },
     { code: "// Why does this work?\nread();", errors: 1 },

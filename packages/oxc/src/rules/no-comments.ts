@@ -50,7 +50,11 @@ function isPureAnnotation(comment: Comment) {
 }
 
 function statesReason(comment: Comment) {
-  return comment.type !== "Shebang" && /^[\s*]*Why: *\S/.test(comment.value);
+  return (
+    comment.type !== "Shebang" &&
+    /^[\s*]*Why: *\S/.test(comment.value) &&
+    !hasTypeDirective(comment)
+  );
 }
 
 function continuesReason({ comment, reason }: { comment: Comment; reason: Comment }) {
@@ -58,8 +62,13 @@ function continuesReason({ comment, reason }: { comment: Comment; reason: Commen
     comment.type === "Line" &&
     reason.type === "Line" &&
     comment.loc.start.line === reason.loc.end.line + 1 &&
-    comment.loc.start.column === reason.loc.start.column
+    comment.loc.start.column === reason.loc.start.column &&
+    !hasTypeDirective(comment)
   );
+}
+
+function hasTypeDirective(comment: Comment) {
+  return /^[\s/*]*@ts-(?:ignore|nocheck|expect-error)\b/m.test(comment.value);
 }
 
 function isExplainedTypeError(comment: Comment) {

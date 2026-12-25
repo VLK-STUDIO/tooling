@@ -43,7 +43,8 @@ function hasRestTuple(node: FunctionNode) {
   if (last?.type !== "RestElement") {
     return false;
   }
-  const type = last.typeAnnotation?.typeAnnotation;
+  const annotation = last.typeAnnotation?.typeAnnotation;
+  const type = annotation?.type === "TSTypeOperator" ? annotation.typeAnnotation : annotation;
   return type?.type === "TSTupleType" && type.elementTypes.length > 1;
 }
 
@@ -58,7 +59,7 @@ function hasExternalShape(node: FunctionNode) {
     return false;
   }
   if (parent.type === "CallExpression" || parent.type === "NewExpression") {
-    return isArgument({ call: parent, node: child }) && !keepsShape(parent);
+    return isExternalArgument({ call: parent, node: child });
   }
   if (parent.type === "ArrowFunctionExpression") {
     return returnsNamedType(parent);
@@ -103,14 +104,19 @@ function declaresShape(node: ESTree.Node) {
   }
 }
 
-function isArgument({
+function isExternalArgument({
   call,
   node,
 }: {
   call: ESTree.CallExpression | ESTree.NewExpression;
   node: ESTree.Node;
 }) {
-  return call.arguments.some((argument) => argument === node);
+  const isArgument = call.arguments.some((argument) => argument === node);
+  return isArgument && !(keepsShape(call) && node === ownFunction(call));
+}
+
+function ownFunction(call: ESTree.CallExpression | ESTree.NewExpression) {
+  return call.arguments.find((argument) => argument.type !== "ObjectExpression");
 }
 
 function keepsShape(call: ESTree.CallExpression | ESTree.NewExpression) {
