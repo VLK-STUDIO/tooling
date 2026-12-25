@@ -1,18 +1,22 @@
-# Adopt or audit an existing project
+# Adopt, audit or update an existing project
 
-Start at the workspace root and follow one real consumer through its package scripts, inherited configuration and CI. Compare against the project's chosen VLK components. A skills-only installation can be complete.
+Follow one real package from its scripts and configuration through CI. Report each gap with evidence, its likely effect and the smallest fix. Separate deliberate differences from mistakes. Installing only the skills, or only the lint package, is a valid setup.
 
-## Establish what runs
+## Make sure agents load the skills
 
-- Resolve the runtime, package manager, lockfile, workspace boundaries and actual dependency versions. Compare the installed Oxc cohort and Node range with the matching package guide. Trace presets through local overrides and ignores to a representative source file.
-- Inspect project and user skill locations for the intended hosts. Resolve links, shadowing copies, missing resources and source revisions where recorded. Ask the host to list available skills when possible. Distinguish files present, host discovery and observed invocation.
-- Follow the documented commands from a fresh consumer's working directory. Compare CI filters, cache inputs and test discovery. Check whether a changed package and its dependents actually run. Record unavailable evidence separately.
-- For architecture checks, trace a supported public import and a forbidden internal import through the configured resolver. Verify the second fails for the intended boundary. A graph with no configured boundaries cannot establish this property.
+1. Name the installed engineering skill in the project's AGENTS.md, for example: "For investigation, planning, implementation and review, use the vlk-engineering skill." Codex 0.176 and later show agents only a skill's name and path by default, so its description cannot trigger it. Claude reads CLAUDE.md, which can import AGENTS.md.
+2. Run `npx skills list --json` and confirm each skill lists every agent the team uses. Codex reads .agents/skills. Claude Code needs links in .claude/skills.
+3. Give each agent one ordinary task that does not mention a skill, and confirm from the session that it opens the file.
 
-Report each material gap with evidence, likely effect and the smallest correction. Separate intentional departures and unknowns. For example, a pnpm workspace can load the right preset at its root while a nested config excludes the entire app.
+## Make sure checks run
 
-## Apply an authorized change
+- Compare installed versions with the package guide. Trace the presets through local overrides and ignore patterns to a real source file.
+- In a disposable copy, add a deliberate violation, such as an explicit any, and run the project's own command. Confirm it fails and that CI covers the same files.
+- For a package boundary, confirm that a public import works and a private one is rejected.
 
-Capture existing failures first. Preserve local edits and pins, update coupled dependencies together and review the lockfile. Compare skill sources before replacing local customizations. Keep generated files and existing debt out of unrelated rewrites.
+## Update
 
-In a disposable copy, run a valid case and a deliberate violation through the project's real command. For example, add an explicit any to an included TypeScript file, confirm the expected diagnostic and restore the valid case. Check formatting separately. Re-run the affected workflow and report what changed, residual drift and how to undo the change. Never leave probes in the project.
+- Read what changed since the installed revision and apply only what affects this project. An update is not a reason for a general audit.
+- Compare skill sources before replacing local edits. Update packages that must match together, then review the lockfile.
+- Count lint suppressions per rule. If the same exemption keeps recurring, report it upstream instead of suppressing it again.
+- Run the affected checks and the loading check above. Report what changed, what the project still has to do and how to undo it.

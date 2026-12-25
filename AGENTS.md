@@ -6,4 +6,6 @@ Use focused feedback while iterating. On the settled implementation run `pnpm fi
 
 Read version-matching installed docs/types for integration changes: Turbo's index is `node_modules/turbo/docs/README.md`; Effect's test-helper source is under `packages/oxc/node_modules/effect`. Oxc changes require actual language-server and packed-consumer checks. Report the boundary exercised; protocol checks do not establish extension-host saves.
 
+[Who chose each rule](docs/guidance-decisions.md) separates the maintainer's choices from agents' proposals. Change a maintainer's choice only when the maintainer asks. Record new rules there, and add an [upgrade note](UPGRADING.md) when projects must act.
+
 Keep portable skills in `skills/<name>`, npm APIs in `packages/`, and third-party guidance with its publisher. Review public contents and history before release; release authority follows [docs/releases.md](docs/releases.md).

@@ -227,7 +227,6 @@ export function applyTextEdits({ text, edits }: { text: string; edits: TextEdit[
     end: offset({ text, position: edit.range.end }),
     text: edit.newText,
   }));
-  // oxlint-disable-next-line max-params -- Array.sort compares two edits to apply replacements from the end.
   replacements.sort((left, right) => right.start - left.start);
   for (const edit of replacements) {
     text = text.slice(0, edit.start) + edit.text + text.slice(edit.end);

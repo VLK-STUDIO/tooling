@@ -62,10 +62,21 @@ it("accepts zero/one parameter and rejects multiple inputs in implementations an
     lint({
       code: "export function read(key: string, environment: string) { return key + environment; }",
     }).codes,
-  ).toContain("eslint(max-params)");
+  ).toContain("vlk(single-parameter-functions)");
   expect(
     lint({ code: "export interface Port { read(key: string, environment: string): void; }" }).codes,
   ).toContain("vlk(single-parameter-signatures)");
+});
+
+it("accepts callbacks whose parameters a library fixes and rejects rest tuples", () => {
+  expect(
+    lint({ code: "export const order = [2, 1].sort((left, right) => left - right);" }),
+  ).toMatchObject({ status: 0 });
+  expect(
+    lint({
+      code: "export const order = [2, 1].sort((...pair: [number, number]) => pair[0] - pair[1]);",
+    }).codes,
+  ).toContain("vlk(single-parameter-functions)");
 });
 
 it("requires braces for conditions and loops", () => {
@@ -109,7 +120,7 @@ it("accepts a local justified else and rejects missing or blanket explanations",
 
 it("reports a stale exception after the violation is removed", () => {
   const result = lint({
-    code: "// oxlint-disable-next-line max-params -- External callback requires two inputs.\nexport function read(input: string) { return input; }",
+    code: "// oxlint-disable-next-line vlk/single-parameter-functions -- External callback requires two inputs.\nexport function read(input: string) { return input; }",
   });
   expect(result.status).toBe(1);
   expect(
@@ -145,6 +156,19 @@ it("rejects ordinary comments and accepts comment-like strings", () => {
       code: "export const View = () => <div>{/* Explanation. */}</div>;",
     }).codes,
   ).toContain("vlk(no-comments)");
+});
+
+it("accepts comments that state a reason and described type exceptions", () => {
+  expect(
+    lint({
+      code: "// Why: a provider timeout can follow a committed change,\n// so a retry must read the state back first.\nexport const value = 1;",
+    }).status,
+  ).toBe(0);
+  expect(
+    lint({
+      code: "// @ts-expect-error The published types omit this option.\nexport const value: string = 1;",
+    }).status,
+  ).toBe(0);
 });
 
 it("accepts local justified comment exceptions and rejects broad or unexplained ones", () => {

@@ -7,7 +7,7 @@ export const noComments = defineRule({
     schema: [],
     messages: {
       expressInCode:
-        "Express this explanation through clear names, types, or smaller functions. If the comment preserves essential external or security reasoning, suppress this no-comments rule locally with a specific -- explanation.",
+        "Express this through clear names, types, or smaller functions. If it records a reason or outside constraint the code cannot show, start the comment with Why: and state it.",
     },
   },
   create(context) {
@@ -23,11 +23,18 @@ export const noComments = defineRule({
       CallExpression: recordPureAnnotations,
       NewExpression: recordPureAnnotations,
       "Program:exit"() {
+        let reason: Comment | undefined;
         for (const comment of context.sourceCode.getAllComments()) {
+          if (statesReason(comment) || (reason && continuesReason({ comment, reason }))) {
+            reason = comment;
+            continue;
+          }
+          reason = undefined;
           if (
             comment.type === "Shebang" ||
             parseLintDirective(comment.value) !== undefined ||
-            pureAnnotations.has(comment.range[0])
+            pureAnnotations.has(comment.range[0]) ||
+            isExplainedTypeError(comment)
           ) {
             continue;
           }
@@ -40,4 +47,21 @@ export const noComments = defineRule({
 
 function isPureAnnotation(comment: Comment) {
   return comment.type === "Block" && /^[@#]__PURE__$/.test(comment.value.trim());
+}
+
+function statesReason(comment: Comment) {
+  return comment.type !== "Shebang" && /^[\s*]*Why: *\S/.test(comment.value);
+}
+
+function continuesReason({ comment, reason }: { comment: Comment; reason: Comment }) {
+  return (
+    comment.type === "Line" &&
+    reason.type === "Line" &&
+    comment.loc.start.line === reason.loc.end.line + 1 &&
+    comment.loc.start.column === reason.loc.start.column
+  );
+}
+
+function isExplainedTypeError(comment: Comment) {
+  return /^\s*@ts-expect-error\b[^\p{L}]*\p{L}/u.test(comment.value);
 }

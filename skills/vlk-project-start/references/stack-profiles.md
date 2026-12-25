@@ -1,60 +1,41 @@
 # Preferred stack profiles
 
-Use these defaults for new projects. Keep an adopting project's accepted stack. Choose versions against current publisher guidance and installed APIs; a package's compatible runtime and dependency cohort constrain the choice. A preference earns a departure when concrete requirements justify it.
-
-For product workflows, prefer a supported structured interface such as MCP, WebMCP, a typed API or a CLI. Share domain rules and enforce current authorization across interfaces. One surface can serve both audiences when each can discover the operation, invoke it, and confirm the outcome. Keep build, check, and navigation paths discoverable for coding agents.
+Defaults for new projects, chosen by the maintainer. Keep an existing project's accepted stack. Depart from a default when a concrete requirement justifies it, and record why. Choose versions from current publisher guidance.
 
 ## TypeScript foundation
 
-Prefer TypeScript, Node.js, and pnpm. Use strict type checking and explicit public interfaces. Adopt `@vlkoss/oxc` lint and formatting presets with their supported Oxc cohort; read the published package guide before configuring them. The package's declared Node support takes precedence over an arbitrary runtime pin.
+TypeScript, Node.js and pnpm, with strict type checking. Use `@vlkoss/oxc` for lint and formatting with its matching Oxc versions. Leaving it out needs a specific reason and is not encouraged. Read the package guide before configuring it.
 
-Use Fallow for the repository graph alongside TypeScript and Oxc checks. Pin it at the root and configure actual entry points and externally consumed packages before acting on findings. Gate introduced issues through a project check command in CLI/CI; use full reports for existing debt. Keep policy and baselines local. Read [installation](https://fallow.tools/docs/installation/), [monorepo adoption](https://fallow.tools/docs/guides/monorepo/) and [agent integration](https://fallow.tools/docs/start/first-agent/) guidance; publisher hooks/MCP/skills are optional.
-
-Keep mechanical rules in those configurations. Record accepted interoperability departures and preserve essential external guarantees through the package's justified exceptions.
+Use [Fallow](https://fallow.tools/docs/installation/) to find dead and duplicated code. Configure the real entry points and outside consumers first, then fail CI only on newly introduced findings.
 
 ## Web applications
 
-| Concern                          | Default                                 | Selection discipline                                                                                  |
-| -------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Framework                        | React and TanStack Start                | Use the project's routing and rendering needs to configure it.                                        |
-| Server state and forms           | TanStack Query and Form                 | Prefer them for their respective responsibilities.                                                    |
-| Additional frontend capabilities | The relevant TanStack suite             | Inspect DB, Table, Virtual, and other packages when a feature can benefit; install the useful subset. |
-| Component behavior               | UI SDK                                  | Use its components and compose its behaviors for human and agent interaction.                         |
-| Dialog and modal flows           | Cue (React)                             | Define and open every app-authored dialog and modal through Cue. Render the card with UI SDK.         |
-| Popover flows                    | UI SDK                                  | Use UI SDK directly for popovers by default.                                                          |
-| Styling                          | Tailwind CSS and semantic design tokens | Use shadcn/ui as a styling reference while preserving UI SDK behavior and agent contracts.            |
-| Backend logic                    | Effect                                  | Prefer services/layers, schema-first contracts, typed failures, and scoped resources.                 |
-| Database                         | PostgreSQL on Railway                   | Configure resources for the actual storage and recovery requirements.                                 |
-| ORM                              | Drizzle with Effect integration         | Verify the selected driver's queries, transactions, and adapter compatibility.                        |
-| Authentication                   | Better Auth with Effect integration     | Preserve the supported Web/Promise boundary and verify the database adapter.                          |
-| Authorization                    | Permix with Effect integration          | Derive rules from the current actor/resource policy and keep actor state isolated.                    |
-| Hosting and supported resources  | Railway                                 | Prefer Railway wherever it supports the requirement; justify other infrastructure.                    |
-| Infrastructure as code           | Railway native TypeScript IaC           | Use its current project-level authoring and plan/apply workflow.                                      |
+| Concern                | Default                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| Framework              | React and TanStack Start                                                                               |
+| Server state and forms | TanStack Query, and TanStack Form for every form                                                       |
+| More capabilities      | DB, Table, Virtual and other TanStack packages when a feature benefits                                 |
+| Component behavior     | UI SDK, including its WebMCP support                                                                   |
+| Dialogs and modals     | Cue opens every app-authored dialog and modal. UI SDK renders the card. Install the Cue skill with it. |
+| Popovers               | UI SDK directly                                                                                        |
+| Styling                | Tailwind CSS and semantic tokens, with shadcn/ui as the visual reference                               |
+| Backend logic          | Effect                                                                                                 |
+| Database and ORM       | PostgreSQL and Drizzle, with the Effect integration                                                    |
+| Authentication         | Better Auth, with the Effect integration                                                               |
+| Authorization          | Permix, with the Effect integration                                                                    |
+| Hosting                | Railway wherever it supports the need, configured through its TypeScript infrastructure as code        |
+| Background work        | Effect in the process. A durable queue or workflow engine when work must survive a restart.            |
 
-Install Cue and its companion skill in every React web app using this profile. Use the [supporting-skill catalog](skill-catalog.md) for the publisher source and installation command. See frontend guidance for the Cue and UI SDK responsibilities.
-
-For public pages, plan SEO and AEO/GEO, including truthful Schema.org JSON-LD that matches visible content. For AI capabilities, explore interaction models that make AI a distinctive, useful part of the product. Select the relevant design, discovery, and AI implementation guidance.
+Build public pages for search and AI answers, with Schema.org JSON-LD. When the product includes AI, make it a distinctive part of the experience.
 
 ## Backend services
 
-Use the TypeScript foundation and Effect. Prefer PostgreSQL, Drizzle, Better Auth, and Permix when persistence, identity, and authorization are required; use their verified Effect integrations. Prefer Railway hosting and native IaC for supported services and resources.
-
-Use HTTP, a CLI, MCP tools and resources, or another discoverable entry point as the service's structured operation. Give every interface the same authoritative domain path and typed outcomes.
-
-Use Effect for in-process work. Select a durable queue or workflow engine when persistence, retries, ordering, or restart recovery require one. Establish the required delivery and idempotency semantics before choosing the engine.
+Use the same TypeScript, Effect, database, authentication and Railway defaults where the service needs them. Give agents a structured way in, such as a typed API, CLI or MCP server, on the same domain rules.
 
 ## Libraries and CLIs
 
-Use the TypeScript foundation when it fits the target ecosystem. Define public exports, dependency ownership, and supported consumers. For npm packages, verify built JavaScript/declarations and clean tarball consumers. For CLIs, verify invocation, structured diagnostics, exit status, and cancellation.
+Use the TypeScript foundation. Define public exports and supported consumers. Test the packed package from a clean project. For a CLI, check errors, exit status and cancellation. Add React, Effect or a database only when the capability needs it.
 
-Add React, Effect, persistence, hosting, or other application dependencies only when the capability requires them. Other languages and runtimes follow the same feedback and agent-usability principles through their native tools.
+## Sources
 
-## Current integration sources
-
-- [TanStack Start](https://tanstack.com/start/latest/docs/framework/react/overview) and the relevant package documentation.
-- [UI SDK](https://ui-sdk.dev/llms.txt); prefer its installed framework docs and types.
-- [Cue](https://cue.vlkstudio.com/docs) for every app-authored dialog and modal; read its installed version-matched docs and integration skill.
-- [Effect](https://effect.website/docs), [Drizzle](https://orm.drizzle.team/docs/overview), [Better Auth's Effect integration](https://www.better-auth.com/docs/integrations/effect), and [Permix's Effect integration](https://permix.letstri.dev/docs/integrations/effect).
-- [Railway infrastructure as code](https://docs.railway.com/infrastructure-as-code).
-
-Verify the integration at the real boundary. A documented Effect HTTP handler does not establish that an authentication database adapter accepts an Effect-returning Drizzle client. Preserve resource ownership and transactional semantics when adapting supported APIs.
+[TanStack Start](https://tanstack.com/start/latest/docs/framework/react/overview), [UI SDK](https://ui-sdk.dev/llms.txt), [Cue](https://cue.vlkstudio.com/docs), [Effect](https://effect.website/docs), [Drizzle](https://orm.drizzle.team/docs/overview), [Better Auth with Effect](https://www.better-auth.com/docs/integrations/effect), [Permix with Effect](https://permix.letstri.dev/docs/integrations/effect) and [Railway infrastructure as code](https://docs.railway.com/infrastructure-as-code). Prefer the documentation and types installed with the version in use, and check integrations at the real boundary.

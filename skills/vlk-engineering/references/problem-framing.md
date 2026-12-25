@@ -1,19 +1,19 @@
-# Frame the problem precisely
+# Name the problem
 
-Use this method when a request admits materially different interpretations, repeated workarounds suggest a missing concept, or an unfamiliar pattern could change the implementation. An understood small task needs no vocabulary exercise.
+## When a request is vague
 
-## Name the observable problem
+Describe the problem in precise, established terms before choosing a solution. A known term brings known solutions and tests with it: optimistic UI, idempotency, progressive disclosure, information scent, deadlock freedom. Define it in plain words the first time, and use only terms that change a decision.
 
-Start from the user's words and raw evidence: current code, actual interactions, failures and relevant decisions. State the actor, desired outcome, observed friction and smallest complete affected workflow. If multiple problems fit, name the plausible interpretations and the observation that distinguishes them before choosing a design.
+If two readings would lead to different products, show the smallest example of each and ask which one is meant. Look for evidence in the code or the running product before asking anything else.
 
-Use established vocabulary when it changes what can be requested or tested. Define unfamiliar terms at their point of use and connect them to the observed problem. Borrow a pattern only when its mechanism fits; inspect a primary source for a consequential unfamiliar claim.
+## When fixes keep failing
 
-## Deepen the method within scope
+Stop patching. The attempts probably share a wrong assumption.
 
-Identify the raw evidence a practitioner would inspect, the uncertainty an experiment can settle and the observation that would reject the result. Improve that method before expanding features. Prototypes can settle behavior or feasibility; the user retains product and preference choices that evidence cannot decide.
+1. Name the assumption.
+2. Find an observation that would differ if it were false.
+3. Make that observation, then revise the explanation.
 
-Restate the request using the useful terms, explicit constraints and acceptance evidence. Distinguish clarified meaning from proposed requirements. A framing-only request ends with that reviewable statement; implementation continues only within the existing assignment.
+For example, a retry shows two receipts. Compare the stored effects before changing the retry. One write shown twice is a display problem. Two writes mean the request lost its identity.
 
-Completion: the problem and acceptance are distinguishable from plausible alternatives, and every introduced concept changes a concrete decision or check.
-
-The vocabulary and scope-preserving methods adapt [reframe](https://github.com/cursor/plugins/blob/e47f6af1606775691aa53350127c70f156b16fd4/pstack/skills/reframe/SKILL.md) and [sharpen](https://github.com/cursor/plugins/blob/e47f6af1606775691aa53350127c70f156b16fd4/pstack/skills/sharpen/SKILL.md). VLK preserves project intent and execution authority; upstream instruction files are not distributed.
+Keep the failing case as a regression test.

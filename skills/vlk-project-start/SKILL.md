@@ -3,14 +3,19 @@ name: vlk-project-start
 description: "Set up a new project, adopt VLK in an existing repository, audit configuration drift or update an installation while preserving local decisions."
 ---
 
-# Establish and maintain VLK
+# Set up and maintain a VLK project
 
-Identify the intended workflow, project constraints, team agents and requested scope. Planning ends with a plan. An audit reports findings without modifying the project.
+Ask only the few questions that change the setup. A plan ends with a plan, and an audit changes no files.
 
-- New project → use [stack profiles](references/stack-profiles.md) for undecided choices. Build the smallest complete workflow in the real runtime. Keep dependencies with their consumers.
-- Existing project or upgrade → follow [adoption and drift checks](references/adoption.md). Preserve accepted choices, working commands and local overrides.
-- Missing specialist capability → select from the [skill catalog](references/skill-catalog.md). Verify compatibility, publisher, revision, invocation policy and team targets.
+- New project → choose defaults from [stack profiles](references/stack-profiles.md). Deliver something that runs, with skills, guidance and checks configured.
+- Existing project, audit or update → follow [adoption](references/adoption.md). Keep accepted choices, working commands and local overrides.
+- Missing specialist knowledge → choose from the [skill catalog](references/skill-catalog.md).
 
-For applications, establish one scenario a person can complete directly and an agent can complete through a discoverable structured operation. Verify equivalent outcomes and permission checks. Route future feature changes to that example in a short AGENTS.md alongside build, fix and check commands.
+For a new application, include:
 
-Prove the checks run on relevant inputs locally and in CI where available. Keep policy in configuration and contextual decisions with their owner. Inspect infrastructure plans before authorized apply. Setup preserves deployment and publication boundaries.
+- One real scenario that a person can complete and an agent can complete through a structured operation, with the same permissions and result.
+- Checks that run locally and in CI, proven to fail on a deliberate mistake. Extend them with each feature.
+- If it handles personal data, a short record of what is kept, why, for how long, who receives it and how a person is deleted.
+- A short AGENTS.md that names the installed engineering skill, the commands to run, fix and check the project, and the documents that hold its decisions.
+
+Review infrastructure plans before applying them. Deploying and publishing follow the project's own rules.

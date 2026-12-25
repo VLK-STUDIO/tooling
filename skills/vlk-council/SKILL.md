@@ -5,10 +5,12 @@ description: "Compare independent approaches or specialist reviews when uncertai
 
 # Resolve a consequential disagreement
 
-Identify which decision could change. Skip routine work. Use the smallest authorized group and the current model unless a different choice is authorized and justified. If delegation is unavailable, disclose that your own perspectives lack independence.
+Start a council on your own when a decision is costly to reverse and you are uncertain, or when competing directions or specialist knowledge could change it. Skip routine work. Respect any limits the user or host sets on delegation, and say so when no independent agent is available.
 
-Give everyone the same goal, constraints, sources, revision and criteria. Assign distinct strategies or review concerns. Isolate writable alternatives. Collect initial evidence before sharing preferences or other findings.
+1. Name the decision that could change.
+2. Give everyone the same request, constraints, sources, revision and criteria. Label every assumption the user did not make, and show them the brief before an expensive trial.
+3. Give each member a different approach or concern. Use the current model unless the user asks for a mix. Isolate alternatives that write code.
+4. Collect independent findings first, then let members challenge each other.
+5. Settle disagreements with contracts, counterexamples or measurements. Agreement between agents says nothing about what the user prefers. The user decides that.
 
-Resolve disagreement through contracts, counterexamples or measurements. Retain supported static findings when execution is unavailable. The user owns product preferences. One lead integrates the result, verifies the complete workflow and closes temporary alternatives.
-
-Report the rationale, unresolved risks and what the extra review contributed, such as a reproduced defect or a decision reversed. Include observed cost where available. Reconsider repeated reviews that only restate the same reasoning.
+One lead combines the result, checks the complete workflow and removes the alternatives. Report the decision, the remaining risk and what the council changed. If it only repeated the first answer, say that too.

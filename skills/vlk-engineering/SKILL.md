@@ -5,23 +5,30 @@ description: "Investigate, plan, design, implement, debug or review features, AP
 
 # Deliver a software change
 
-Identify the owning capability, affected consumers and observable result. Preserve accepted decisions and release authority. For a local correction with unchanged behavior, check the affected output and stop there once required project checks pass.
+Aim for an excellent result, whatever the size of the task. Passing checks is where quality starts. A small fix needs no research, council or extra documents: make it, run the project's required checks and stop.
 
-For a public API, SDK or integration, start with the smallest realistic caller. Define a useful result and a recoverable failure. Keep the documented example executable through public entry points and preserve existing consumer contracts.
+## Before building
 
-Load the references that change a decision:
+Before building something people will call or operate, show the user the smallest real use with every optional part left out. Point out anything they or their users must supply or do that the closest comparable product does not require. Include an optional part only if this release needs it, and say what waiting costs. Continue unless a wrong guess would mean a rebuild.
 
-- Repository-wide audit, product review or comprehensive cleanup → [comprehensive review](references/comprehensive-review.md).
-- Ambiguous goal or unfamiliar solution → [problem framing](references/problem-framing.md).
-- Every new or changed product capability → [agent interfaces](references/agent-interfaces.md). People must complete the task directly and agents through a discoverable structured operation under the same domain rules.
-- Feature design, repeated failures or multi-session work → [development process](references/development-process.md).
-- Module boundaries, names, complexity or exceptions → [quality](references/quality.md).
-- Public contracts, persistence or indirect consumers → [change impact](references/change-impact.md).
-- Races, retries or partial success → [asynchronous state](references/asynchronous-state.md).
-- Identity, delegation, sensitive data or untrusted inputs → [security boundaries](references/security-boundaries.md). Enforce current actor and resource permissions at execution.
-- Effect → [backend](references/backend.md). React/TanStack → [frontend](references/frontend.md). Check installed versions and types.
-- Interaction or visual direction → [product craft](references/product-craft.md). Search visibility → [public discovery](references/public-discovery.md). Model-driven behavior → [AI experiences](references/ai-native-experiences.md).
+Keep the documented example executable through public entry points and preserve existing consumer contracts.
 
-Keep related behavior behind a cohesive contract. Encode stable invariants in types, schemas, trusted code or tests. Check changed modules for dead code and duplication against real consumers.
+- Get a working draft confirmed first. Then clean up, cover edge cases, polish and run the full checks. Security and privacy apply from the first draft.
+- When you delegate, pass on the user's request, exclusions and target. List your own assumptions as assumptions, apart from decisions the user made.
+- When a decision is costly to reverse, say what an established product or the library's documentation does, with a link, and where you differ.
 
-Review the integrated diff and exercise the complete affected workflow, including both product paths and relevant denial, failure or recovery. Use focused feedback while iterating and broad checks on the settled change. Resolve material findings and report observed results, limitations and remaining risks.
+## Load what the change needs
+
+- Stack, code structure, interface, public page or AI feature → [studio choices](references/choices.md). The project's accepted decisions come first.
+- Any new or changed product capability → [agent interfaces](references/agent-interfaces.md). People and agents must both be able to complete it.
+- Personal data → [privacy](references/privacy.md). An email address, a log line or an analytics event can be personal data.
+- Permissions, untrusted content, stored data, retries or anything other code depends on → [risk questions](references/risk-questions.md).
+- A vague request, or fixes that keep failing → [problem framing](references/problem-framing.md).
+- A repository-wide review or cleanup → [comprehensive review](references/comprehensive-review.md).
+
+## Before calling it done
+
+- Finished means the checks pass, you reviewed the actual result, and each weak point is fixed or explained.
+- Keep exploratory implementations out of the delivered change.
+- When a clear requirement can be checked automatically, add the check to the project. Prefer a check to another written rule.
+- Start the handoff with where the change is, how to try it and what remains untested. Follow the project's rules for pushing and releasing. Ask if it has none.
