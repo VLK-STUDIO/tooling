@@ -59,10 +59,7 @@ function hasExternalShape(node: FunctionNode) {
     return false;
   }
   if (parent.type === "CallExpression" || parent.type === "NewExpression") {
-    return (
-      isArgument({ call: parent, node: child }) &&
-      !(keepsShape(parent) && child === ownFunction(parent))
-    );
+    return isExternalArgument({ call: parent, node: child });
   }
   if (parent.type === "ArrowFunctionExpression") {
     return returnsNamedType(parent);
@@ -107,14 +104,15 @@ function declaresShape(node: ESTree.Node) {
   }
 }
 
-function isArgument({
+function isExternalArgument({
   call,
   node,
 }: {
   call: ESTree.CallExpression | ESTree.NewExpression;
   node: ESTree.Node;
 }) {
-  return call.arguments.some((argument) => argument === node);
+  const isArgument = call.arguments.some((argument) => argument === node);
+  return isArgument && !(keepsShape(call) && node === ownFunction(call));
 }
 
 function ownFunction(call: ESTree.CallExpression | ESTree.NewExpression) {
