@@ -4,7 +4,7 @@ Follow one real package from its scripts and configuration through CI. Report ea
 
 ## Make sure agents load the skills
 
-1. Name the installed engineering skill in the project's AGENTS.md, for example: "For investigation, planning, implementation and review, use the vlk-engineering skill." Codex 0.176 and later show agents only a skill's name and path by default, so its description cannot trigger it. Claude reads CLAUDE.md, which can import AGENTS.md.
+1. Name the installed engineering skill in the project's AGENTS.md, for example: "For investigation, planning, implementation and review, use the vlk-engineering skill." Codex 0.176 and later show agents only a skill's name and path by default, so its description cannot trigger it. Claude Code 2.1.277 and later reads AGENTS.md by default when no CLAUDE.md or CLAUDE.local.md exists in the working directory or above it. If one does, import AGENTS.md from it. See [how Claude loads AGENTS.md](https://code.claude.com/docs/en/memory).
 2. Run `npx skills list --json` and confirm each skill lists every agent the team uses. Codex reads .agents/skills. Claude Code needs links in .claude/skills.
 3. Give each agent one ordinary task that does not mention a skill, and confirm from the session that it opens the file.
 

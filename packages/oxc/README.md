@@ -67,7 +67,7 @@ The preset also sets correctness to error, typescript/no-explicit-any, curly all
 
 ### Parameters
 
-The limit covers functions whose shape is yours. A function keeps the parameters its receiver fixes when you pass it as an argument or JSX value, assign it to a member, override a base method, or give it a named type through an annotation, satisfies or a return type. React's useCallback, useEffectEvent and cache, and Effect.fn, return the function you wrote, so the limit still applies inside them.
+The limit covers functions whose shape is yours. A function keeps the parameters its receiver fixes when you pass it as an argument or JSX value, assign it to a member, override a base method, or give it a named type through an annotation, satisfies or a return type. React's useCallback, useEffectEvent and cache, and Effect.fn, return the function you wrote, so the limit still applies to it. The callbacks that follow it in Effect.fn keep the parameters Effect passes.
 
 ```ts
 const ordered = items.sort((left, right) => left.position - right.position);

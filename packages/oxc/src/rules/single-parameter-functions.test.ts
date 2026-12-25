@@ -18,11 +18,16 @@ createRuleTester().run("single-parameter-functions", singleParameterFunctions, {
     "export default { fetch(request, environment) {} } satisfies Handler;",
     "function closing(input: Input): CloseHandler { if (input) { return (open, details) => {}; } return ignore; }",
     "const closing = (input: Input): CloseHandler => (open, details) => {};",
+    'const read = Effect.fn("read")(function* (key: string) {}, (effect, key) => effect);',
+    "const read = Effect.fn(function* (key: string) {}, (effect, key) => effect, (effect, key) => effect);",
+    "const read = Effect.fnUntraced(function* (key: string) {}, (effect, key) => effect);",
     "socket.onclose = (code, reason) => {};",
     "class Local extends Base { override read(key: string, environment: string) {} }",
     "class Local { compare: Comparator = (left, right) => left - right; }",
     "function open(...inputs: string[]) {}",
     "open((...inputs: [Input]) => {});",
+    "open((...inputs: readonly [Input]) => {});",
+    "function open(...inputs: readonly string[]) {}",
     "function forward(...inputs: Parameters<typeof open>) {}",
     "declare function external(left: string, right: string): void;",
     {
@@ -88,11 +93,23 @@ createRuleTester().run("single-parameter-functions", singleParameterFunctions, {
       errors: [{ messageId: "encapsulate" }],
     },
     {
+      code: 'const read = Effect.fn("read")(function* (key: string, environment: string) {}, (effect, key) => effect);',
+      errors: [{ messageId: "encapsulate" }],
+    },
+    {
+      code: "const read = Effect.fn({ self: this }, function* (key: string, environment: string) {});",
+      errors: [{ messageId: "encapsulate" }],
+    },
+    {
       code: "const total = ((left: number, right: number) => left + right)(1, 2);",
       errors: [{ messageId: "encapsulate" }],
     },
     {
       code: "function read(...inputs: [key: string, environment: string]) {}",
+      errors: [{ messageId: "declareDirectly" }],
+    },
+    {
+      code: "function read(...inputs: readonly [key: string, environment: string]) {}",
       errors: [{ messageId: "declareDirectly" }],
     },
     {
